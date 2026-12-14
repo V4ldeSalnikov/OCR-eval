@@ -4,7 +4,7 @@ import test from 'node:test';
 import { paretoPoints } from '../src/lib/ocr-pareto.ts';
 import { modelParameters } from '../src/data/ocr-parameters.ts';
 import { rankModels } from '../src/lib/ocr-results.ts';
-import { benchmarks } from '../src/data/ocr-benchmarks.ts';
+import { allBenchmarks as benchmarks } from '../src/data/ocr-benchmarks.ts';
 
 const samples = ['one', 'two'].map(id => ({ id, task: 'line-recognition', dataset_id: id, selected_samples: 10 }));
 const model = id => ({ id, name: id, family: '', reference: '', supported_tasks: ['line-recognition'] });
@@ -33,7 +33,7 @@ test('unknown sizes and incomplete runs never become zero-sized or partially ave
 });
 
 test('published plot values match existing mean and per-task scores for every benchmark and metric', () => {
-  const data = JSON.parse(readFileSync(new URL('../public/results.json', import.meta.url)));
+  const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
   for (const benchmark of benchmarks) {
     const selected = data.sample_sets.filter(s => benchmark.sampleIds.includes(s.id));
     for (const metric of ['cer', 'wer']) for (const tasks of [selected, ...selected.map(s => [s])]) {

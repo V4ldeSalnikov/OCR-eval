@@ -16,7 +16,7 @@ test('model releases retain their individual evidence and distinguish partial fr
 });
 
 test('all published models have one complete, sourced and dated evidence record', () => {
-  const snapshot = JSON.parse(readFileSync(new URL('../public/results.json', import.meta.url)));
+  const snapshot = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
   assert.deepEqual(Object.keys(modelOpenness).sort(), snapshot.models.map(m => m.id).sort());
   for (const [id, value] of Object.entries(modelOpenness)) {
     assert.deepEqual(Object.keys(value).sort(), ['checks', 'reviewed']);

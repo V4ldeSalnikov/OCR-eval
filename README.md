@@ -32,6 +32,16 @@ uv run main.py --model Qwen/Qwen2-VL-2B-Instruct --dataset oj4ocrmt-danish --tas
 
 Models and datasets are downloaded as needed on the first run.
 
+For Pleias, use `PleIAs/Pleias-OCR` or `PleIAs/Pleias-OCR-Extended` for automatic
+recognition on CPU. For cropped handwritten lines, `PleIAs/Pleias-OCR-Handwriting`
+and `PleIAs/Pleias-OCR-Handwriting-LM` select the Latin handwriting reader directly.
+The latter enables the Engram language model. Both are ScandiOCR configurations
+of the same Extended checkpoint. The adapters load the bundled Python code and
+weights from pinned Pleias revisions.
+
+LightOnOCR supports lines and pages with `lightonai/LightOnOCR-2-1B`,
+`lightonai/LightOnOCR-3-0.8B`, `lightonai/LightOnOCR-3-1B` and `lightonai/LightOnOCR-3-4B`.
+
 - `--model`: the model to evaluate.
 - `--dataset`: the dataset to use.
 - `--task`: `line-recognition` for cropped text lines, or `page-transcription` for whole pages. The model and dataset must support the chosen task.

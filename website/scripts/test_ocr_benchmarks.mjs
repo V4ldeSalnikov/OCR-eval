@@ -55,9 +55,25 @@ test('hosted evaluations appear in every benchmark with verified aggregate score
     for (const item of group.examples) {
       const example = JSON.parse(readFileSync(new URL(`../public/examples/${item.id}.json`, import.meta.url)));
       for (const modelId of Object.keys(expected)) assert.equal(example.predictions[modelId].inference_status, 'success');
-      predictions += Object.keys(example.predictions).length;
+      // The v1 index and current catalogue share images. Count only the archived models here.
+      predictions += snapshot.models.filter(model => Object.hasOwn(example.predictions, model.id)).length;
     }
   }
   assert.equal(predictions, index.counts.predictions);
   assert.equal(predictions, 2220);
+});
+
+test('current examples include every evaluated model for their task', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
+  const index = JSON.parse(readFileSync(new URL('../public/examples/catalog.json', import.meta.url)));
+  let predictions = 0;
+  for (const group of index.groups) {
+    const models = data.results.filter(r => r.sample_set_id === group.sample_set_id).map(r => r.model_id).sort();
+    for (const { id } of group.examples) {
+      const example = JSON.parse(readFileSync(new URL(`../public/examples/${id}.json`, import.meta.url)));
+      assert.deepEqual(Object.keys(example.predictions).sort(), models);
+      predictions += models.length;
+    }
+  }
+  assert.equal(predictions, index.counts.predictions);
 });

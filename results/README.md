@@ -1,6 +1,6 @@
 # Published results
 
-All model reports are now available in [resultsScandiOCReval](https://github.com/V4ldeSalnikov/resultsScandiOCReval): 22 model configurations, 222 task reports and 140,494 predictions.
+The [resultsScandiOCReval repository](https://github.com/V4ldeSalnikov/resultsScandiOCReval) contains 30 model configurations, 307 task reports and 187,530 predictions.
 
 The original hosted-model bundles below remain here to preserve existing links. New publications belong in the separate results repository.
 

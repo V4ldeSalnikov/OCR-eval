@@ -48,6 +48,25 @@ export const modelOpenness: Record<string, Openness> = {
   }),
 };
 
+const lightOnReport = 'https://huggingface.co/blog/lightonai/lightonocr-3';
+for (const version of ['2-1B', '3-0.8B', '3-1B', '3-4B']) {
+  const id = `lightonai/LightOnOCR-${version}`;
+  const report = version === '2-1B' ? 'https://arxiv.org/abs/2601.14251' : lightOnReport;
+  modelOpenness[id] = { ...release(id, 'Apache-2.0', report), reviewed: '2026-12-15' };
+}
+for (const suffix of ['', '-Extended', '-Handwriting', '-Handwriting-LM']) {
+  // The standalone readers use the Latin handwriting checkpoint in the Extended release.
+  const id = 'PleIAs/Pleias-OCR' + (suffix ? '-Extended' : '');
+  const profile = release(id, 'MIT', undefined, {
+    data: evidence('partial', 'Pleias publishes part of its synthetic training data. The complete training mixture has not been verified.',
+      hf(id), 'https://huggingface.co/datasets/PleIAs/synth-ocr'),
+    ...(suffix.startsWith('-Handwriting') ? {
+      weights: evidence('yes', 'The Latin handwriting recogniser is distributed with Pleias-OCR-Extended.',
+        `${hf(id)}/blob/main/onnx/rec_hw_latin.onnx`),
+    } : {}),
+  });
+  modelOpenness['PleIAs/Pleias-OCR' + suffix] = { ...profile, reviewed: '2026-12-15' };
+}
 for (const size of ['2B', '7B']) {
   const id = `Qwen/Qwen2-VL-${size}-Instruct`;
   modelOpenness[id] = release(id, 'Apache-2.0', 'https://arxiv.org/abs/2409.12191');

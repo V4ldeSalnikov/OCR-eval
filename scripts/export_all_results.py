@@ -25,6 +25,9 @@ SETTINGS = {'attention_implementation', 'chat_template_options', 'do_sample', 'd
             'output', 'per_task_settings', 'postprocessing', 'prompt', 'prompt_caching',
             'reasoning', 'sdk_version', 'service_tier', 'store', 'system_prompt',
             'table_format', 'thinking', 'user_prompt'}
+LIGHTON_SETTINGS = {'use_cache', 'max_image_edge', 'checkpoint_key_mapping'}
+PLEIAS_SETTINGS = {'model_repo', 'checkpoint', 'onnxruntime', 'device', 'threads', 'pipeline',
+                   'config', 'input', 'routing', 'decoder', 'language_model', 'beam_width', 'hw_engram_lru'}
 PROVENANCE = {'batch_size', 'model_revision', 'started_at', 'finished_at', 'code_revision',
               'implementation_sha256', 'runtime_guards', 'failure_policy', 'gpu_memory',
               'runtime_settings', 'usage_info', 'estimated_cost_usd'}
@@ -75,6 +78,23 @@ def report_path(model_id, sample_set_id):
     return f"reports/{model_id.replace('/', '--')}/{sample_set_id}.json"
 
 
+def results_dir(run):
+    # Hugging Face jobs save their completed local and cloud predictions together.
+    cloud = run / 'outputs/results'
+    return cloud if cloud.is_dir() else run / 'results'
+
+
+def public_settings(report):
+    if report.get('inference_settings') is None:
+        return None
+    fields = SETTINGS
+    if report['model'].startswith('PleIAs/'):
+        fields = fields | PLEIAS_SETTINGS
+    elif report['model'].startswith('lightonai/'):
+        fields = fields | LIGHTON_SETTINGS
+    return {k: v for k, v in report['inference_settings'].items() if k in fields}
+
+
 def export(snapshot_path, output, ocr_root=ROOT):
     snapshot = read(snapshot_path)
     samples = {s['id']: s for s in snapshot['sample_sets']}
@@ -87,7 +107,7 @@ def export(snapshot_path, output, ocr_root=ROOT):
         assert row['status'] == 'completed'
         sample = samples[row['sample_set_id']]
         run = ocr_root / 'runs' / row['run_id']
-        folder = run / 'results' / row['model_id'].replace('/', '--') / sample['id']
+        folder = results_dir(run) / row['model_id'].replace('/', '--') / sample['id']
         raw = read(folder / 'report.json')
         state = read(folder / 'status.json')
         assert state['status'] == 'completed'
@@ -136,8 +156,7 @@ def export(snapshot_path, output, ocr_root=ROOT):
             'reference_type': sample['reference_type'], 'seed': manifest['seed'],
             'sampling_method': manifest['sampling_method'],
             **{k: v for k, v in row.items() if k in PROVENANCE},
-            'inference_settings': ({k: v for k, v in raw['inference_settings'].items() if k in SETTINGS}
-                                   if raw.get('inference_settings') is not None else None),
+            'inference_settings': public_settings(raw),
             'cases': cases,
         }
         rel = report_path(*identity)

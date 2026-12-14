@@ -1,11 +1,15 @@
 import type { ParameterCount } from '../lib/ocr-pareto';
 
-// Architecture-derived estimates, reviewed 2026-10-24 using Transformers 5.15.0.
+// Architecture-derived estimates using Transformers 5.15.0.
 // Shared parameters are counted once. Active counts exclude nn.Embedding tables
 // and Gemma's audio-only modules. Vision encoders and projectors are included.
 // Source configs are pinned below; the counting recipe is in methodology/#model-size.
 const count = (total: number, active: number, revision: string): ParameterCount => ({ total, active, revision });
 export const modelParameters: Record<string, ParameterCount> = {
+  'lightonai/LightOnOCR-2-1B': count(1005647872, 850065408, 'be7c41313c30e940fe5571de59e5fabc779e00c8'),
+  'lightonai/LightOnOCR-3-0.8B': count(852985920, 596936768, '36d8636925327c671bd8e479c517a004f7566bd9'),
+  'lightonai/LightOnOCR-3-1B': count(1005647872, 850065408, '23d544085c886bbdace647bcfab91203299417e2'),
+  'lightonai/LightOnOCR-3-4B': count(4539265536, 3901207040, 'b71010f095dc3735de7ee6b9969bff8f8f50b39a'),
   'Riksarkivet/trocr-base-handwritten-hist-swe-2': count(384864768, 333393408, 'aa79fcb1850bf3155ebc442570d6c6bfc0ac8100'),
   'Sprakbanken/TrOCR-norhand-v3': count(333921792, 281924096, 'd22eebb5312ac5190b1b1744c5727faa0d3f353d'),
   'stepfun-ai/GOT-OCR-2.0-hf': count(560528640, 405024000, 'd3017ef2c2c1395888c8d635c5e0508bcb0ac78d'),

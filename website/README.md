@@ -26,13 +26,15 @@ The website builds from its checked-in snapshot and does not need API credential
 To publish the completed reports from the local frozen runs, from the evaluator root:
 
 ```sh
-python scripts/publish_danish_fraktur.py --output ../resultsScandiOCReval
+python scripts/publish_lighton_pleias.py --output ../resultsScandiOCReval
 ```
 
-This verifies saved references, sample counts and scores, exports public fields, and
+This adds four LightOnOCR and four Pleias configurations to the current catalogue.
+It verifies saved references, sample counts and scores, exports public fields, and
 updates the report links in the website catalogue and exports the examples. It
 preserves the archived v1 task lists and snapshot. The website uses the current
 task lists in `allBenchmarks`, with Danish Fraktur included in the main and Danish
-tables. It does not run model inference.
+tables. It does not run model inference. To rebuild from the archived v1 snapshot,
+run `python scripts/publish_danish_fraktur.py` first, then the command above.
 The scripts in `website/scripts/` rebuild aggregate snapshots and the example gallery
 from the original local runs; use `--help` for their arguments.

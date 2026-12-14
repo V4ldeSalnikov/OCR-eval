@@ -19,7 +19,9 @@ if not records:
 for model_id, expected_total, expected_active, revision in records:
     config = transformers.AutoConfig.from_pretrained(model_id, revision=revision, trust_remote_code=False)
     with torch.device("meta"):
-        model = getattr(transformers, config.architectures[0])(config)
+        # LightOn's 1B configs spell the Transformers class with uppercase OCR.
+        architecture = config.architectures[0].replace("LightOnOCR", "LightOnOcr")
+        model = getattr(transformers, architecture)(config)
     model.tie_weights()
     embeddings = {id(p) for module in model.modules() if isinstance(module, torch.nn.Embedding) for p in module.parameters()}
     total = sum(p.numel() for p in model.parameters())
