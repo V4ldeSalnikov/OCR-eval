@@ -4,7 +4,7 @@ import { datasetDescriptions, languageNames } from '../data/ocr-datasets';
 import { allBenchmarks as benchmarks, inputDescription } from '../data/ocr-benchmarks';
 import { modelOpenness } from '../data/ocr-openness';
 import { criteria, opennessIcon, statusLabels, opennessAnchor, type Evidence } from '../lib/ocr-openness';
-import { modelParameters, totalParameters } from '../data/ocr-parameters';
+import { modelParameters } from '../data/ocr-parameters';
 import { paretoPoints, type ParameterAxis } from '../lib/ocr-pareto';
 import { renderPareto } from './ocr-pareto';
 
@@ -223,7 +223,7 @@ function render() {
   if (showSize) {
     const plotSamples = sizeTask === 'overall' ? samples : samples.filter(sample => sample.id === sizeTask);
     parameterSelect.value = parameterAxis;
-    const allPoints = paretoPoints(data, plotSamples, metric, parameterAxis === 'total' ? totalParameters : modelParameters, parameterAxis);
+    const allPoints = paretoPoints(data, plotSamples, metric, modelParameters, parameterAxis);
     // Search hides points but never promotes a dominated model onto the frontier.
     const plotted = allPoints.filter(point => `${point.model.name} ${point.model.id} ${point.model.family}`.toLowerCase().includes(query));
     renderPareto(plotted, allPoints, metric, sizeTask === 'overall', parameterAxis);

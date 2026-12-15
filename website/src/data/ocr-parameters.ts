@@ -1,6 +1,8 @@
 import type { ParameterCount } from '../lib/ocr-pareto';
 import graniteRoutes from './granite-routes.json' with { type: 'json' };
+import openOCRRoutes from './openocrv2-routes.json' with { type: 'json' };
 import routes from './pleias-routes.json' with { type: 'json' };
+import smallRoutes from './small-ocr-routes.json' with { type: 'json' };
 
 // Pinned inference architectures, verified by the scripts in website/scripts.
 // Shared parameters are counted once. Active counts exclude nn.Embedding tables
@@ -9,7 +11,14 @@ import routes from './pleias-routes.json' with { type: 'json' };
 const count = (total: number, active: number, revision: string): ParameterCount => ({ total, active, revision });
 const onnx = (total: number, active: ParameterCount['active'], revision: string, source: string): ParameterCount =>
   ({ total, active, revision, source });
+const profiled = (total: number, profile: { tasks: ParameterCount['active']; revision: string }, source = 'README.md'): ParameterCount =>
+  ({ total, active: profile.tasks, revision: profile.revision, source });
+const indra = smallRoutes['datalab-to/indra-ocr'];
+const openOCRRevision = '8737eab03a270d2707c0b8ae7ad62b21b55650c7';
+
 export const modelParameters: Record<string, ParameterCount> = {
+  'Yesianrohn/OpenOCRv2-CTC': { total: 31335311, active: openOCRRoutes['Yesianrohn/OpenOCRv2-CTC'], revision: openOCRRevision, source: 'README.md' },
+  'Yesianrohn/OpenOCRv2-AR': { total: 46018090, active: openOCRRoutes['Yesianrohn/OpenOCRv2-AR'], revision: openOCRRevision, source: 'README.md' },
   'ibm-granite/granite-docling-v2-500m': { total: 543529218, active: graniteRoutes, revision: '5c755096c2bda47ca448794fb842f758dd959a58' },
   'PaddlePaddle/PaddleOCR-VL-1.8': count(905601648, 798855664, '104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5'),
   // Hosted model sizes refer to their public architecture, independently of the API version.
@@ -48,13 +57,8 @@ export const modelParameters: Record<string, ParameterCount> = {
   'Qwen/Qwen3.5-2B': count(2213241664, 1702323008, '15852e8c16360a2fea060d615a32b45270f8a8fc'),
   'Qwen/Qwen3.5-4B': count(4539265536, 3901207040, '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a'),
   'datalab-to/chandra-ocr-2': count(4539265536, 3901207040, 'af93b47dba1b47b6640c86ccf487ed2260ab9a09'),
-};
-
-// These pipelines choose different readers for each image. Only the total is known.
-export const totalParameters: Record<string, ParameterCount> = {
-  ...modelParameters,
-  'datalab-to/indra-ocr': onnx(16906959, {}, 'a04fa100e778192aa54d040a983983c6d3ee4ce5', 'https://huggingface.co/datalab-to/indra-ocr/tree/a04fa100e778192aa54d040a983983c6d3ee4ce5'),
-  'llamaindex/OCRia-nano-1.0': onnx(8100000, {}, 'fcc83535ef41d3d67684cec5878c29a3d880e976', 'README.md'),
-  'llamaindex/OCRia-nano-1.5': onnx(32000000, {}, 'acdb19905831e1ab757e9c52d2c41acdf93ad9e7', 'README.md'),
-  'nvidia/nemotron-ocr-v2': { total: 83853044, active: {}, revision: '0e83e83f17943524b90afa6c0fd82ac2bc1a40ca', source: 'README.md' },
+  'datalab-to/indra-ocr': profiled(16906959, indra, `https://huggingface.co/datalab-to/indra-ocr/tree/${indra.revision}`),
+  'llamaindex/OCRia-nano-1.0': profiled(8100000, smallRoutes['llamaindex/OCRia-nano-1.0']),
+  'llamaindex/OCRia-nano-1.5': profiled(32000000, smallRoutes['llamaindex/OCRia-nano-1.5']),
+  'nvidia/nemotron-ocr-v2': profiled(83853044, smallRoutes['nvidia/nemotron-ocr-v2']),
 };

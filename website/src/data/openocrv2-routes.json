@@ -1,0 +1,102 @@
+{
+  "Yesianrohn/OpenOCRv2-CTC": {
+    "line-recognition/danish-typewritten": {
+      "samples": 1000,
+      "activeSum": 21973541000
+    },
+    "line-recognition/historical-danish": {
+      "samples": 1000,
+      "activeSum": 21973541000
+    },
+    "line-recognition/modern-danish": {
+      "samples": 977,
+      "activeSum": 21468149557
+    },
+    "line-recognition/norhand": {
+      "samples": 1000,
+      "activeSum": 21973541000
+    },
+    "line-recognition/riksarkivet-ood": {
+      "samples": 1000,
+      "activeSum": 21973541000
+    },
+    "line-recognition/swedish-fraktur": {
+      "samples": 1000,
+      "activeSum": 21973541000
+    },
+    "page-transcription/historical-danish": {
+      "samples": 100,
+      "activeSum": 3133531100
+    },
+    "page-transcription/modern-danish": {
+      "samples": 100,
+      "activeSum": 3133531100
+    },
+    "page-transcription/nasjonalt-vitenarkiv": {
+      "samples": 100,
+      "activeSum": 3133531100
+    },
+    "page-transcription/oj4ocrmt-danish": {
+      "samples": 100,
+      "activeSum": 3133531100
+    },
+    "page-transcription/oj4ocrmt-swedish": {
+      "samples": 100,
+      "activeSum": 3133531100
+    },
+    "page-transcription/danish-fraktur": {
+      "samples": 20,
+      "activeSum": 626706220
+    }
+  },
+  "Yesianrohn/OpenOCRv2-AR": {
+    "line-recognition/danish-typewritten": {
+      "samples": 1000,
+      "activeSum": 29096512000
+    },
+    "line-recognition/historical-danish": {
+      "samples": 1000,
+      "activeSum": 29096512000
+    },
+    "line-recognition/modern-danish": {
+      "samples": 977,
+      "activeSum": 28427292224
+    },
+    "line-recognition/norhand": {
+      "samples": 1000,
+      "activeSum": 29096512000
+    },
+    "line-recognition/riksarkivet-ood": {
+      "samples": 1000,
+      "activeSum": 29096512000
+    },
+    "line-recognition/swedish-fraktur": {
+      "samples": 1000,
+      "activeSum": 29096512000
+    },
+    "page-transcription/historical-danish": {
+      "samples": 100,
+      "activeSum": 3845828200
+    },
+    "page-transcription/modern-danish": {
+      "samples": 100,
+      "activeSum": 3845828200
+    },
+    "page-transcription/nasjonalt-vitenarkiv": {
+      "samples": 100,
+      "activeSum": 3845828200
+    },
+    "page-transcription/oj4ocrmt-danish": {
+      "samples": 100,
+      "activeSum": 3845828200
+    },
+    "page-transcription/oj4ocrmt-swedish": {
+      "samples": 100,
+      "activeSum": 3845828200
+    },
+    "page-transcription/danish-fraktur": {
+      "samples": 20,
+      "activeSum": 769165640
+    }
+  }
+}

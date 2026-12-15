@@ -1,0 +1,74 @@
+{
+  "datalab-to/indra-ocr": {
+    "revision": "a04fa100e778192aa54d040a983983c6d3ee4ce5",
+    "components": {"det": 90568, "hw": 46449, "math_dec_init": 333504, "math_dec_step_kv": 2517867, "math_enc": 2456928, "math_span": 48753, "math_span_img": 132785, "mathcls": 46449, "order": 743714, "orient": 89589, "rec": 1250310, "rec_cjk": 2535398, "rec_hw": 1258550, "rec_rtl": 1194572, "rec_world": 1398392, "rotcls": 14081, "script": 46644, "tsr_refine": 114530, "tsr_rel": 873541, "tsr_split": 372736},
+    "tasks": {
+      "line-recognition/danish-typewritten": {"samples": 1000, "activeSum": 1773921706, "graphUses": {"det": 1000, "hw": 922, "math_dec_init": 4, "math_dec_step_kv": 4, "math_enc": 4, "math_span_img": 1, "mathcls": 922, "order": 178, "orient": 1000, "rec": 910, "rec_cjk": 5, "rec_hw": 16, "rec_rtl": 9, "rec_world": 92, "script": 922, "tsr_refine": 1, "tsr_rel": 1, "tsr_split": 1}, "replayDifferences": 0},
+      "line-recognition/historical-danish": {"samples": 1000, "activeSum": 2857507504, "graphUses": {"det": 1000, "hw": 702, "math_dec_init": 36, "math_dec_step_kv": 36, "math_enc": 36, "math_span_img": 15, "mathcls": 702, "order": 590, "orient": 1000, "rec": 543, "rec_cjk": 29, "rec_hw": 654, "rec_rtl": 280, "rec_world": 20, "script": 702, "tsr_refine": 7, "tsr_rel": 7, "tsr_split": 7}, "replayDifferences": 0},
+      "line-recognition/modern-danish": {"samples": 977, "activeSum": 4142713073, "graphUses": {"det": 977, "hw": 963, "math_dec_init": 194, "math_dec_step_kv": 194, "math_enc": 194, "math_span_img": 9, "mathcls": 963, "order": 752, "orient": 977, "rec": 896, "rec_cjk": 95, "rec_hw": 372, "rec_rtl": 145, "rec_world": 145, "script": 963, "tsr_refine": 27, "tsr_rel": 27, "tsr_split": 27}, "replayDifferences": 0},
+      "line-recognition/norhand": {"samples": 1000, "activeSum": 4072196934, "graphUses": {"det": 1000, "hw": 949, "math_dec_init": 25, "math_dec_step_kv": 25, "math_enc": 25, "math_span_img": 20, "mathcls": 949, "order": 832, "orient": 1000, "rec": 774, "rec_cjk": 155, "rec_hw": 888, "rec_rtl": 356, "rec_world": 68, "script": 949, "tsr_refine": 5, "tsr_rel": 5, "tsr_split": 5}, "replayDifferences": 0},
+      "line-recognition/riksarkivet-ood": {"samples": 1000, "activeSum": 3517985352, "graphUses": {"det": 1000, "hw": 897, "math_dec_init": 37, "math_dec_step_kv": 37, "math_enc": 37, "math_span_img": 1, "mathcls": 897, "order": 662, "orient": 1000, "rec": 631, "rec_cjk": 67, "rec_hw": 871, "rec_rtl": 122, "rec_world": 231, "script": 897}, "replayDifferences": 0},
+      "line-recognition/swedish-fraktur": {"samples": 1000, "activeSum": 2505435501, "graphUses": {"det": 1000, "hw": 963, "math_dec_init": 5, "math_dec_step_kv": 5, "math_enc": 5, "math_span_img": 2, "mathcls": 963, "order": 465, "orient": 1000, "rec": 686, "rec_cjk": 37, "rec_hw": 534, "rec_rtl": 18, "rec_world": 118, "script": 963, "tsr_refine": 6, "tsr_rel": 6, "tsr_split": 6}, "replayDifferences": 0},
+      "page-transcription/danish-fraktur": {"samples": 20, "activeSum": 101948698, "graphUses": {"det": 20, "hw": 20, "mathcls": 20, "order": 20, "orient": 20, "rec": 20, "rec_cjk": 1, "rec_hw": 20, "rec_world": 20, "script": 20}, "replayDifferences": 0},
+      "page-transcription/historical-danish": {"samples": 100, "activeSum": 769545036, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 4, "math_dec_step_kv": 4, "math_enc": 4, "math_span_img": 4, "mathcls": 100, "order": 100, "orient": 100, "rec": 98, "rec_cjk": 45, "rec_hw": 100, "rec_rtl": 95, "rec_world": 58, "script": 100, "tsr_refine": 62, "tsr_rel": 62, "tsr_split": 62}, "replayDifferences": 0},
+      "page-transcription/modern-danish": {"samples": 100, "activeSum": 400979672, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 10, "math_dec_step_kv": 10, "math_enc": 10, "mathcls": 100, "order": 96, "orient": 100, "rec": 91, "rec_cjk": 1, "rec_hw": 48, "rec_rtl": 10, "rec_world": 38, "script": 100, "tsr_refine": 2, "tsr_rel": 2, "tsr_split": 2}, "replayDifferences": 0},
+      "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 304092950, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 1, "math_dec_step_kv": 1, "math_enc": 1, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 9, "rec_hw": 6, "rec_world": 8, "script": 100, "tsr_refine": 19, "tsr_rel": 19, "tsr_split": 19}, "replayDifferences": 0},
+      "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 301528718, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 7, "math_dec_step_kv": 7, "math_enc": 7, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 3, "rec_hw": 6, "rec_world": 4, "script": 100, "tsr_refine": 9, "tsr_rel": 9, "tsr_split": 9}, "replayDifferences": 0},
+      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 298500038, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 7, "math_dec_step_kv": 7, "math_enc": 7, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 5, "rec_hw": 3, "rec_rtl": 1, "rec_world": 2, "script": 100, "tsr_refine": 7, "tsr_rel": 7, "tsr_split": 7}, "replayDifferences": 0}
+    }
+  },
+  "llamaindex/OCRia-nano-1.0": {
+    "revision": "fcc83535ef41d3d67684cec5878c29a3d880e976",
+    "components": {"det": 82073, "rec_cjk": 1266214, "rec_latin": 797784, "rec_rtl": 707460, "rec_world": 975344, "router": 38054, "tablenet": 4268063},
+    "tasks": {
+      "line-recognition/danish-typewritten": {"samples": 1000, "activeSum": 1734871099, "graphUses": {"det": 1000, "rec_cjk": 21, "rec_latin": 982, "rec_rtl": 22, "rec_world": 35, "router": 989, "tablenet": 177}, "replayDifferences": 0},
+      "line-recognition/historical-danish": {"samples": 1000, "activeSum": 2593518021, "graphUses": {"det": 1000, "rec_cjk": 353, "rec_latin": 860, "rec_rtl": 357, "rec_world": 29, "router": 914, "tablenet": 249}, "replayDifferences": 0},
+      "line-recognition/modern-danish": {"samples": 977, "activeSum": 4071173427, "graphUses": {"det": 977, "rec_cjk": 206, "rec_latin": 934, "rec_rtl": 408, "rec_world": 101, "router": 973, "tablenet": 600}, "replayDifferences": 0},
+      "line-recognition/norhand": {"samples": 1000, "activeSum": 2647425998, "graphUses": {"det": 1000, "rec_cjk": 372, "rec_latin": 896, "rec_rtl": 356, "rec_world": 16, "router": 959, "tablenet": 252}, "replayDifferences": 0},
+      "line-recognition/riksarkivet-ood": {"samples": 1000, "activeSum": 2769750007, "graphUses": {"det": 1000, "rec_cjk": 420, "rec_latin": 915, "rec_rtl": 312, "rec_world": 65, "router": 955, "tablenet": 259}, "replayDifferences": 0},
+      "line-recognition/swedish-fraktur": {"samples": 1000, "activeSum": 2587719407, "graphUses": {"det": 1000, "rec_cjk": 37, "rec_latin": 980, "rec_rtl": 15, "rec_world": 116, "router": 1000, "tablenet": 355}, "replayDifferences": 0},
+      "page-transcription/danish-fraktur": {"samples": 20, "activeSum": 104985694, "graphUses": {"det": 20, "rec_cjk": 1, "rec_latin": 20, "router": 20, "tablenet": 20}, "replayDifferences": 0},
+      "page-transcription/historical-danish": {"samples": 100, "activeSum": 609809219, "graphUses": {"det": 100, "rec_cjk": 43, "rec_latin": 100, "rec_rtl": 58, "router": 100, "tablenet": 99}, "replayDifferences": 0},
+      "page-transcription/modern-danish": {"samples": 100, "activeSum": 514200372, "graphUses": {"det": 100, "rec_cjk": 4, "rec_latin": 100, "rec_rtl": 8, "rec_world": 2, "router": 100, "tablenet": 96}, "replayDifferences": 0},
+      "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 528248106, "graphUses": {"det": 100, "rec_cjk": 3, "rec_latin": 100, "rec_world": 6, "router": 100, "tablenet": 100}, "replayDifferences": 0},
+      "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 524078846, "graphUses": {"det": 100, "rec_cjk": 3, "rec_latin": 100, "rec_rtl": 1, "rec_world": 1, "router": 100, "tablenet": 100}, "replayDifferences": 0},
+      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 522544748, "graphUses": {"det": 100, "rec_cjk": 2, "rec_latin": 100, "rec_rtl": 2, "router": 100, "tablenet": 100}, "replayDifferences": 0}
+    }
+  },
+  "llamaindex/OCRia-nano-1.5": {
+    "revision": "acdb19905831e1ab757e9c52d2c41acdf93ad9e7",
+    "components": {"det": 454017, "rec_cjk": 5097446, "rec_latin": 4561875, "rec_rtl": 4371300, "rec_world": 10516528, "router": 38054, "tablenet": 6282192, "tablenet_axial": 432003},
+    "tasks": {
+      "line-recognition/danish-typewritten": {"samples": 1000, "activeSum": 5549477684, "graphUses": {"det": 1000, "rec_cjk": 24, "rec_latin": 976, "rec_rtl": 16, "rec_world": 16, "router": 986, "tablenet": 39}, "replayDifferences": 0},
+      "line-recognition/historical-danish": {"samples": 1000, "activeSum": 7787288937, "graphUses": {"det": 1000, "rec_cjk": 155, "rec_latin": 899, "rec_rtl": 208, "rec_world": 11, "router": 921, "tablenet": 220}, "replayDifferences": 0},
+      "line-recognition/modern-danish": {"samples": 977, "activeSum": 7946398670, "graphUses": {"det": 977, "rec_cjk": 80, "rec_latin": 953, "rec_rtl": 202, "rec_world": 31, "router": 975, "tablenet": 239}, "replayDifferences": 0},
+      "line-recognition/norhand": {"samples": 1000, "activeSum": 8434482153, "graphUses": {"det": 1000, "rec_cjk": 187, "rec_latin": 973, "rec_rtl": 180, "rec_world": 13, "router": 996, "tablenet": 259}, "replayDifferences": 0},
+      "line-recognition/riksarkivet-ood": {"samples": 1000, "activeSum": 8590942114, "graphUses": {"det": 1000, "rec_cjk": 82, "rec_latin": 932, "rec_rtl": 83, "rec_world": 131, "router": 969, "tablenet": 269}, "replayDifferences": 0},
+      "line-recognition/swedish-fraktur": {"samples": 1000, "activeSum": 6611524895, "graphUses": {"det": 1000, "rec_cjk": 40, "rec_latin": 979, "rec_rtl": 33, "rec_world": 105, "router": 999, "tablenet": 32}, "replayDifferences": 0},
+      "page-transcription/danish-fraktur": {"samples": 20, "activeSum": 226722760, "graphUses": {"det": 20, "rec_latin": 20, "router": 20, "tablenet": 20}, "replayDifferences": 0},
+      "page-transcription/historical-danish": {"samples": 100, "activeSum": 1216000096, "graphUses": {"det": 100, "rec_cjk": 10, "rec_latin": 100, "rec_rtl": 6, "router": 100, "tablenet": 100, "tablenet_axial": 12}, "replayDifferences": 0},
+      "page-transcription/modern-danish": {"samples": 100, "activeSum": 1133926693, "graphUses": {"det": 100, "rec_cjk": 2, "rec_latin": 99, "rec_rtl": 5, "rec_world": 1, "router": 100, "tablenet": 94}, "replayDifferences": 0},
+      "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 1204834435, "graphUses": {"det": 100, "rec_cjk": 1, "rec_latin": 100, "rec_world": 6, "router": 100, "tablenet": 100, "tablenet_axial": 7}, "replayDifferences": 0},
+      "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 1165089975, "graphUses": {"det": 100, "rec_cjk": 3, "rec_latin": 100, "rec_rtl": 1, "rec_world": 1, "router": 100, "tablenet": 100, "tablenet_axial": 3}, "replayDifferences": 0},
+      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 1165521978, "graphUses": {"det": 100, "rec_cjk": 3, "rec_latin": 100, "rec_rtl": 1, "rec_world": 1, "router": 100, "tablenet": 100, "tablenet_axial": 4}, "replayDifferences": 0}
+    }
+  },
+  "nvidia/nemotron-ocr-v2": {
+    "revision": "0e83e83f17943524b90afa6c0fd82ac2bc1a40ca",
+    "components": {"detector": 45344704, "recognizer": 36047655, "relational": 2287190},
+    "tasks": {
+      "line-recognition/danish-typewritten": {"samples": 1000, "activeSum": 83564544465, "graphUses": {"detector": 1000, "recognizer": 997, "relational": 997}, "replayDifferences": 271},
+      "line-recognition/historical-danish": {"samples": 1000, "activeSum": 82146155200, "graphUses": {"detector": 1000, "recognizer": 960, "relational": 960}, "replayDifferences": 207},
+      "line-recognition/modern-danish": {"samples": 977, "activeSum": 81601579993, "graphUses": {"detector": 977, "recognizer": 973, "relational": 973}, "replayDifferences": 396},
+      "line-recognition/norhand": {"samples": 1000, "activeSum": 83104526325, "graphUses": {"detector": 1000, "recognizer": 985, "relational": 985}, "replayDifferences": 314},
+      "line-recognition/riksarkivet-ood": {"samples": 1000, "activeSum": 83104526325, "graphUses": {"detector": 1000, "recognizer": 985, "relational": 985}, "replayDifferences": 205},
+      "line-recognition/swedish-fraktur": {"samples": 1000, "activeSum": 83487874775, "graphUses": {"detector": 1000, "recognizer": 995, "relational": 995}, "replayDifferences": 397},
+      "page-transcription/danish-fraktur": {"samples": 20, "activeSum": 1673590980, "graphUses": {"detector": 20, "recognizer": 20, "relational": 20}, "replayDifferences": 19},
+      "page-transcription/historical-danish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 99},
+      "page-transcription/modern-danish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 73},
+      "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 85},
+      "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 99},
+      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 98}
+    }
+  }
+}

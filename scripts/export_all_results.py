@@ -98,6 +98,12 @@ def public_settings(report):
                            'liteparse', 'ocr_backend', 'output_format', 'keep_headers_footers', 'num_workers',
                            'quiet', 'continue_on_page_error', 'torch', 'transformers', 'merge_level', 'checkpoint',
                            'batch_size', 'decode', 'fine_route', 'use_cache'}
+    elif report['model'] in {'Yesianrohn/OpenOCRv2-CTC', 'Yesianrohn/OpenOCRv2-AR'}:
+        fields = fields | {'model', 'revision', 'device', 'gpu', 'torch', 'transformers', 'opencv', 'numpy',
+                           'pillow', 'checkpoint', 'recognizer', 'detector', 'batch_size', 'recognition_batch_size',
+                           'micro_batch_size', 'detector_input', 'detector_score_threshold', 'nms_threshold',
+                           'lines', 'pages', 'reading_order', 'drop_score', 'deduplicate', 'max_text_length',
+                           'component_sizes'}
     elif report['model'].startswith('Tesseract/'):
         fields = fields | {'engine', 'language', 'oem', 'psm', 'traineddata_sha256'}
     elif report['model'] == 'stepfun-ai/GOT-OCR-2.0-hf':
@@ -154,6 +160,10 @@ def export(snapshot_path, output, ocr_root=ROOT):
             if item['inference_status'] == 'failed':
                 assert item['prediction'] == ''
             item['image_sha256'] = frozen['image_sha256']
+            if model in {'Yesianrohn/OpenOCRv2-CTC', 'Yesianrohn/OpenOCRv2-AR'}:
+                item['active_parameters'] = case['active_parameters']
+                if sample['task'] == 'page-transcription':
+                    item['detected_regions'] = case['detected_regions']
             fields = CASE_METADATA | FRAKTUR_METADATA if sample['dataset_id'] == 'danish-fraktur' else CASE_METADATA
             item['metadata'] = {k: v for k, v in frozen['metadata'].items() if k in fields}
             pred = scoring_text(item['prediction'], dataset_id)

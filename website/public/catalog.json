@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T17:46:11.867685+00:00",
+  "generated_at": "2026-12-15T20:14:08.946964+00:00",
   "run": {
-    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + fraktur_completion_20261215 + small_ocr_20261215",
-    "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e, 7cf539bf56a1244707294b664edd5ec5eea05a98",
+    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + fraktur_completion_20261215 + small_ocr_20261215 + openocrv2_20261215",
+    "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e, 7cf539bf56a1244707294b664edd5ec5eea05a98, b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
     "seed": 20260917,
     "targets": {
       "line-recognition": 1000,
@@ -11,18 +11,18 @@
     },
     "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
-      "models": 50,
+      "models": 52,
       "datasets": 10,
       "sample_sets": 12,
-      "jobs": 560,
-      "completed": 560,
+      "jobs": 584,
+      "completed": 584,
       "running": 0,
       "pending": 0,
       "failed": 0,
       "blocked": 0,
-      "successful_samples": 315060,
+      "successful_samples": 328054,
       "failed_samples": 2670,
-      "recorded_samples": 317730
+      "recorded_samples": 330724
     },
     "warnings": []
   },
@@ -681,6 +681,32 @@
       "reference": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
       "license": "Apache-2.0",
       "notes": "Standalone recognizer with the OCR prompt, without a separate layout detector.",
+      "warnings": []
+    },
+    {
+      "id": "Yesianrohn/OpenOCRv2-CTC",
+      "name": "Yesianrohn/OpenOCRv2 CTC",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "OpenOCRv2",
+      "reference": "https://huggingface.co/Yesianrohn/OpenOCRv2",
+      "license": "Apache-2.0",
+      "notes": "CTC recognition on line crops and layout-ordered detection and recognition on pages.",
+      "warnings": []
+    },
+    {
+      "id": "Yesianrohn/OpenOCRv2-AR",
+      "name": "Yesianrohn/OpenOCRv2 AR",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "OpenOCRv2",
+      "reference": "https://huggingface.co/Yesianrohn/OpenOCRv2",
+      "license": "Apache-2.0",
+      "notes": "Autoregressive recognition on line crops and layout-ordered detection and recognition on pages.",
       "warnings": []
     }
   ],
@@ -37776,6 +37802,1766 @@
         "fraktur-reference-review"
       ],
       "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.3256564997553417,
+        "wer": 0.7725022914757104
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:50:50.789433+00:00",
+      "finished_at": "2026-12-15T19:51:46.462663+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.012245556698743167,
+        "wer": 0.07746755800235942
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:50:50.708882+00:00",
+      "finished_at": "2026-12-15T19:51:14.935762+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.20469341408024225,
+        "wer": 0.5628551136363636
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:50:50.768311+00:00",
+      "finished_at": "2026-12-15T19:51:35.269384+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.6370692872247792,
+        "wer": 0.9719727469804893
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:50:50.846778+00:00",
+      "finished_at": "2026-12-15T19:52:06.685983+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.07529045832952154,
+        "wer": 0.2987215909090909
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:50:50.867460+00:00",
+      "finished_at": "2026-12-15T19:52:15.068851+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.3972928752045218,
+        "wer": 0.8436786855317207
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:50:50.739138+00:00",
+      "finished_at": "2026-12-15T19:51:25.538893+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.2691121244635193,
+        "wer": 0.6313233508700931
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:50:52.251925+00:00",
+      "finished_at": "2026-12-15T19:54:24.221595+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.6113384569318295,
+        "wer": 1.0481946874502943
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:50:51.960288+00:00",
+      "finished_at": "2026-12-15T19:54:03.229637+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.030808304822820463,
+        "wer": 0.08589511754068715
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:50:53.972451+00:00",
+      "finished_at": "2026-12-15T19:56:53.413100+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.02753415236752957,
+        "wer": 0.07377647918188458
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:50:54.694515+00:00",
+      "finished_at": "2026-12-15T19:58:13.501128+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.24527439977303656,
+        "wer": 0.24020986214937248
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:50:53.272412+00:00",
+      "finished_at": "2026-12-15T19:55:33.519657+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-CTC",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.08132615471805044,
+        "wer": 0.34463435135892406
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:50:54.999255+00:00",
+      "finished_at": "2026-12-15T19:58:19.399083+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-CTC",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ctc",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 21973541,
+            "active": 21973541
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-CTC/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.28210732343826456,
+        "wer": 0.7129239230064162
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:51:11.919826+00:00",
+      "finished_at": "2026-12-15T19:53:09.420830+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.008190602997841393,
+        "wer": 0.05098964477651068
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:51:11.678470+00:00",
+      "finished_at": "2026-12-15T19:51:59.018961+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.18022710068130204,
+        "wer": 0.5060369318181818
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:51:11.869703+00:00",
+      "finished_at": "2026-12-15T19:52:44.590241+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.5569846995895011,
+        "wer": 0.9746051409104987
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:51:11.984514+00:00",
+      "finished_at": "2026-12-15T19:53:46.553762+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.07336931662244991,
+        "wer": 0.28806818181818183
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:51:12.092666+00:00",
+      "finished_at": "2026-12-15T19:54:11.691056+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.35531012940651496,
+        "wer": 0.7843450479233227
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-15T19:51:11.760940+00:00",
+      "finished_at": "2026-12-15T19:52:21.971807+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.263412017167382,
+        "wer": 0.5900445163901255
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:51:14.306852+00:00",
+      "finished_at": "2026-12-15T19:58:35.750351+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.6085520843730245,
+        "wer": 1.0467631620804836
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:51:13.762404+00:00",
+      "finished_at": "2026-12-15T19:57:45.676391+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.08416133889700336,
+        "wer": 0.1420534458509142
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:51:19.237251+00:00",
+      "finished_at": "2026-12-15T20:05:19.336399+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.07622904656382043,
+        "wer": 0.13493222952682413
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:51:21.346442+00:00",
+      "finished_at": "2026-12-15T20:09:11.482315+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.24729879834393617,
+        "wer": 0.23928399972567038
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:51:16.936545+00:00",
+      "finished_at": "2026-12-15T20:01:25.494476+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "openocrv2_20261215",
+      "model_id": "Yesianrohn/OpenOCRv2-AR",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.07948427316520261,
+        "wer": 0.33959092182684225
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T19:51:22.101069+00:00",
+      "finished_at": "2026-12-15T20:09:28.098408+00:00",
+      "model_revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+      "inference_settings": {
+        "model": "Yesianrohn/OpenOCRv2-AR",
+        "checkpoint": "Yesianrohn/OpenOCRv2",
+        "revision": "8737eab03a270d2707c0b8ae7ad62b21b55650c7",
+        "recognizer": "rec_ar",
+        "device": "cuda",
+        "dtype": "float32",
+        "gpu": "NVIDIA L4",
+        "torch": "2.9.1+cu128",
+        "transformers": "5.22.2",
+        "opencv": "5.0.0",
+        "numpy": "2.2.6",
+        "pillow": "12.3.0",
+        "batch_size": {
+          "line-recognition": 32,
+          "page-transcription": 1
+        },
+        "recognition_batch_size": 32,
+        "micro_batch_size": 8,
+        "detector": "det",
+        "detector_input": 1600,
+        "detector_score_threshold": 0.2,
+        "nms_threshold": 0.5,
+        "lines": "BGR crops directly to recognizer",
+        "pages": "RGB pages to detector and recognizer",
+        "reading_order": "layout",
+        "drop_score": 0.0,
+        "deduplicate": false,
+        "max_text_length": 100,
+        "component_sizes": {
+          "detector": {
+            "total": 9361770,
+            "active": 9361770
+          },
+          "recognizer": {
+            "total": 36656320,
+            "active": 29096512
+          }
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "d76065a6dd57cacf95c244129e624690a0cb9857f9cce9cdd7688ea7306106d0",
+        "gpu.py": "c2359babb801383d500045c56b660c5d3fe089c3075d4a806c4b828dcab63362"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/danish-fraktur.json"
     }
   ],
   "warnings": [
@@ -38186,6 +39972,31 @@
         "successful_samples": 38931,
         "failed_samples": 51,
         "recorded_samples": 38982
+      }
+    },
+    {
+      "id": "openocrv2_20261215",
+      "git_commit": "b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+      "seed": 20260917,
+      "targets": {
+        "line-recognition": 1000,
+        "page-transcription": 100
+      },
+      "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
+      "warnings": [],
+      "counts": {
+        "models": 2,
+        "datasets": 10,
+        "sample_sets": 12,
+        "jobs": 24,
+        "completed": 24,
+        "running": 0,
+        "pending": 0,
+        "failed": 0,
+        "blocked": 0,
+        "successful_samples": 12994,
+        "failed_samples": 0,
+        "recorded_samples": 12994
       }
     }
   ]

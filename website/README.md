@@ -29,6 +29,7 @@ To publish the completed reports from the local frozen runs, from the evaluator 
 python scripts/publish_lighton_pleias.py --output ../resultsScandiOCReval
 python scripts/publish_openrouter.py --output ../resultsScandiOCReval
 python scripts/publish_small_ocr.py --output ../resultsScandiOCReval
+python scripts/publish_small_ocr.py --run openocrv2_20261215 --output ../resultsScandiOCReval
 python scripts/publish_danish_fraktur.py --complete --output ../resultsScandiOCReval
 ```
 
@@ -39,7 +40,7 @@ updates the report links in the website catalogue and exports the examples. It
 preserves the archived v1 task lists and snapshot. The website uses the current
 task lists in `allBenchmarks`, with Danish Fraktur included in the main and Danish
 tables. It does not run model inference. To rebuild from the archived v1 snapshot,
-run `python scripts/publish_danish_fraktur.py` first, then the four commands above.
+run `python scripts/publish_danish_fraktur.py` first, then the commands above.
 The scripts in `website/scripts/` rebuild aggregate snapshots and the example gallery
 from the original local runs; use `--help` for their arguments.
 
@@ -51,6 +52,7 @@ configurations. The Pleias check reads the pinned ONNX weights without inference
 ```sh
 uv run website/scripts/check_parameter_counts.py
 uv run website/scripts/check_pleias_parameters.py
+python website/scripts/check_small_ocr_parameters.py
 ```
 
 For an offline Pleias check, add `--checkpoints runs/pleias_20261214/checkpoints`
@@ -63,3 +65,28 @@ against the saved prediction. Each `graphUses` value counts images that ran
 that graph. The check multiplies these frequencies by the graph sizes without
 embedding tables to verify `activeSum`. The plot divides by the image count
 for each task, then averages over the selected tasks.
+
+The [Indra, OCRia Nano and Nemotron counts](src/data/small-ocr-routes.json)
+use the same averaging rule. We traced Indra's ONNX sessions and LiteParse's
+per-model calls, including the table networks, on the frozen inputs.
+For Nemotron we traced the detector, recogniser and grouping network and
+used each image's region count to exclude batch padding. `replayDifferences`
+counts transcripts that differed from the saved predictions. Scores always
+use the original predictions.
+
+Indra and both OCRia versions reproduced all 6,497 saved outputs each.
+The Nemotron replay used an L4 with the original L40S batch sizes. It
+returned 2,263 different transcripts and detected regions in 6,415 images.
+One of the 82 detector-only images had a nonempty original prediction.
+The active count describes this replay, so the exact original count may differ.
+
+The third check verifies the revisions, sample counts and arithmetic offline.
+To recount the component weights, install `onnx` and `torch` and pass the
+original checkpoint directory as an argument, e.g. `runs/small_ocr_20261215`.
+The counts exclude lookup tables, quantisation metadata and duplicate
+exports of the same network.
+
+The [OpenOCRv2 counts](src/data/openocrv2-routes.json) are checked against the
+per-image active parameters in the published CTC and AR reports. The detector
+is included in both model totals and runs only on pages. The recogniser runs
+on each line crop and on pages with at least one detected region.

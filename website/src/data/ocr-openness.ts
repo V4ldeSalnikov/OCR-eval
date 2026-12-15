@@ -85,6 +85,11 @@ modelOpenness[nemotron] = { ...release(nemotron, 'NVIDIA Open Model License', un
 
 modelOpenness['ibm-granite/granite-docling-v2-500m'] = { ...release('ibm-granite/granite-docling-v2-500m', 'Apache-2.0', 'https://arxiv.org/abs/2611.37727'), reviewed: '2026-12-15' };
 modelOpenness['PaddlePaddle/PaddleOCR-VL-1.8'] = { ...release('PaddlePaddle/PaddleOCR-VL-1.8', 'Apache-2.0', 'https://arxiv.org/abs/2612.04209'), reviewed: '2026-12-15' };
+for (const variant of ['CTC', 'AR']) {
+  modelOpenness[`Yesianrohn/OpenOCRv2-${variant}`] = {
+    ...release('Yesianrohn/OpenOCRv2', 'Apache-2.0', 'https://arxiv.org/abs/2612.19433'), reviewed: '2026-12-15',
+  };
+}
 const lightOnReport = 'https://huggingface.co/blog/lightonai/lightonocr-3';
 for (const version of ['2-1B', '3-0.8B', '3-1B', '3-4B']) {
   const id = `lightonai/LightOnOCR-${version}`;
