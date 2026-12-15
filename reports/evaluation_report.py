@@ -4,6 +4,7 @@ from pathlib import Path
 
 from pydantic_evals import Case, Dataset
 
+from metrics.metrics import scoring_text
 from models.model_interface import OCROutput, OCRModel
 from tasks.task_interface import OCRTask
 
@@ -15,17 +16,17 @@ def build_evaluation_report(
     batch_size: int,
     results: list[tuple[Case, OCROutput]],
 ) -> dict:
-    predictions = [output.text for _, output in results]
-    references = [case.expected_output for case, _ in results]
+    predictions = [scoring_text(output.text, dataset.name) for _, output in results]
+    references = [scoring_text(case.expected_output, dataset.name) for case, _ in results]
     case_results = [
         {
             "name": case.name,
             "reference": case.expected_output,
             "prediction": output.text,
-            **task.calculate_metrics(output.text, case.expected_output),
+            **task.calculate_metrics(prediction, reference),
             "metadata": case.metadata,
         }
-        for case, output in results
+        for (case, output), prediction, reference in zip(results, predictions, references, strict=True)
     ]
 
     report = {

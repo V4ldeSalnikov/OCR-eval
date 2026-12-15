@@ -1,11 +1,11 @@
-import { type Metric, type SampleSet, type Snapshot } from '../lib/ocr-results';
+import { rankModels, type Metric, type SampleSet, type Snapshot } from '../lib/ocr-results';
 import { matrixRows, type Aggregation, type MatrixRow } from '../lib/ocr-matrix';
 import { datasetDescriptions, languageNames } from '../data/ocr-datasets';
 import { allBenchmarks as benchmarks, inputDescription } from '../data/ocr-benchmarks';
 import { modelOpenness } from '../data/ocr-openness';
 import { criteria, opennessIcon, statusLabels, opennessAnchor, type Evidence } from '../lib/ocr-openness';
 import { modelParameters } from '../data/ocr-parameters';
-import { paretoPoints } from '../lib/ocr-pareto';
+import { paretoPoints, type ParameterAxis } from '../lib/ocr-pareto';
 import { renderPareto } from './ocr-pareto';
 
 const element = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -15,6 +15,8 @@ const aggregationSelect = element<HTMLSelectElement>('aggregation-select');
 const metricButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-metric]')];
 const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
 const sizeTaskSelect = element<HTMLSelectElement>('size-task');
+const parameterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-parameters]')];
+let parameterAxis: ParameterAxis = 'total';
 let view: 'table' | 'size' = 'table', sizeTask = 'overall';
 let data: Snapshot, benchmark = benchmarks[0], metric: Metric = 'wer', aggregation: Aggregation = 'mean';
 let sortKey = 'overall', descending = false;
@@ -53,6 +55,7 @@ function overallLabel() { return aggregation === 'mean' ? `Mean ${metric.toUpper
 function saveSelection(push = false) {
   const params = new URLSearchParams({ benchmark: benchmark.id, metric, aggregation });
   if (view === 'size') params.set('view', 'size');
+  if (parameterAxis === 'active') params.set('parameters', 'active');
   if (sizeTask !== 'overall') params.set('size_task', sizeTask);
   if (sortKey !== 'overall') params.set('sort', sortKey);
   if (descending !== (sortKey === 'overall' && aggregation === 'win-rate')) params.set('direction', descending ? 'desc' : 'asc');
@@ -218,15 +221,16 @@ function render() {
   text('table-status', 'No models match your search.');
   if (showSize) {
     const plotSamples = sizeTask === 'overall' ? samples : samples.filter(sample => sample.id === sizeTask);
-    const allPoints = paretoPoints(data, plotSamples, metric, modelParameters);
+    parameterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.parameters === parameterAxis)));
+    const allPoints = paretoPoints(data, plotSamples, metric, modelParameters, parameterAxis);
     // Search hides points but never promotes a dominated model onto the frontier.
     const plotted = allPoints.filter(point => `${point.model.name} ${point.model.id} ${point.model.family}`.toLowerCase().includes(query));
-    renderPareto(plotted, metric, sizeTask === 'overall');
+    renderPareto(plotted, metric, sizeTask === 'overall', parameterAxis);
     if (sizeTask !== 'overall') text('selection-description', `1 dataset · ${plotSamples[0].task === 'line-recognition' ? 'Cropped lines' : 'Full pages'} · ${metric.toUpperCase()} (%)`);
     text('size-count', `${plotted.length} models · ${sizeTask === 'overall' ? `Mean ${metric.toUpperCase()}` : metric.toUpperCase()} · Parameter estimates`);
-    const unknown = data.models.filter(model => !modelParameters[model.id] && plotSamples.every(sample => model.supported_tasks.includes(sample.task)));
+    const unknown = rankModels(data, plotSamples, null, metric).filter(row => !allPoints.some(p => p.model.id === row.model.id));
     element('size-omissions').hidden = !unknown.length;
-    text('size-unknown', unknown.map(model => model.name).join(' · '));
+    text('size-unknown', unknown.map(row => row.model.name).join(' · '));
   }
 }
 function restoreSelection() {
@@ -241,6 +245,7 @@ function restoreSelection() {
   metric = params.get('metric') === 'cer' ? 'cer' : 'wer';
   aggregation = ['borda', 'win-rate'].includes(params.get('aggregation') ?? '') ? params.get('aggregation') as Aggregation : 'mean';
   view = params.get('view') === 'size' ? 'size' : 'table';
+  parameterAxis = params.get('parameters') === 'active' ? 'active' : 'total';
   sizeTask = params.get('size_task') ?? 'overall';
   const requested = params.get('sort') ?? params.get('sample') ?? `${params.get('task') ?? 'line-recognition'}/${params.get('dataset') ?? ''}`;
   sortKey = benchmark.sampleIds.includes(requested) ? requested : 'overall';
@@ -257,6 +262,7 @@ async function start() {
   metricButtons.forEach(button => button.addEventListener('click', () => { metric = button.dataset.metric as Metric; render(); saveSelection(true); }));
   viewButtons.forEach(button => button.addEventListener('click', () => { view = button.dataset.view as typeof view; render(); saveSelection(true); }));
   sizeTaskSelect.addEventListener('change', () => { sizeTask = sizeTaskSelect.value; render(); saveSelection(true); });
+  parameterButtons.forEach(button => button.addEventListener('click', () => { parameterAxis = button.dataset.parameters as ParameterAxis; render(); saveSelection(true); }));
   search.addEventListener('input', () => { render(); saveSelection(); });
   window.addEventListener('popstate', restoreSelection);
 }

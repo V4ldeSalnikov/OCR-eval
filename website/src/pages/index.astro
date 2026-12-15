@@ -57,7 +57,13 @@ import '../styles/ocr-matrix.css';
       <div class="table-footer"><span id="visible-models" aria-live="polite"></span><span>Bold = best task score · Click a score for examples · — = unavailable</span></div>
       </div>
       <section id="size-view" aria-label="Performance by model size" hidden>
-        <div class="size-caption"><p>Lower error, fewer parameters.</p><div class="size-legend"><span><i class="frontier"></i>Pareto frontier</span><span><i></i>Other models</span></div></div>
+        <div class="size-caption">
+          <div class="metric-switch" role="group" aria-label="Parameter count">
+            <button type="button" data-parameters="total" aria-pressed="true">Total parameters</button>
+            <button type="button" data-parameters="active" aria-pressed="false">Active parameters</button>
+          </div>
+          <div class="size-legend"><span><i class="frontier"></i>Pareto frontier</span><span><i></i>Other models</span></div>
+        </div>
         <div class="size-layout"><div id="size-chart"></div><aside id="size-detail" aria-label="Selected model details" aria-live="polite"></aside></div>
         <div class="size-footer"><span id="size-count"></span><a href="/OCR-eval/methodology/#model-size">About parameter estimates →</a></div>
         <details class="size-omissions" id="size-omissions"><summary>Models without parameter estimates</summary><p id="size-unknown"></p></details>

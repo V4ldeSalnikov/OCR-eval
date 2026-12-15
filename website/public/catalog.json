@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T23:13:02.560954+00:00",
+  "generated_at": "2026-12-14T23:35:48.704716+00:00",
   "run": {
     "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215",
     "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141",
@@ -9,7 +9,7 @@
       "line-recognition": 1000,
       "page-transcription": 100
     },
-    "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure.",
+    "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
       "models": 30,
       "datasets": 10,
@@ -1006,8 +1006,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.14415424023419632,
-        "wer": 0.4211647727272727
+        "cer": 0.12889946025066326,
+        "wer": 0.36164772727272726
       },
       "batch_size": 16,
       "model_revision": "aa79fcb1850bf3155ebc442570d6c6bfc0ac8100",
@@ -1172,8 +1172,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.17926081785746958,
-        "wer": 0.5007102272727273
+        "cer": 0.17514408562803038,
+        "wer": 0.48863636363636365
       },
       "batch_size": 16,
       "model_revision": "d22eebb5312ac5190b1b1744c5727faa0d3f353d",
@@ -1343,8 +1343,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 1.1267267404629038,
-        "wer": 1.3438920454545455
+        "cer": 1.1265666453206478,
+        "wer": 1.34375
       },
       "batch_size": 4,
       "model_revision": "d3017ef2c2c1395888c8d635c5e0508bcb0ac78d",
@@ -1656,8 +1656,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.0655703961211234,
-        "wer": 0.25696022727272727
+        "cer": 0.05980697099990852,
+        "wer": 0.23494318181818183
       },
       "batch_size": 2,
       "model_revision": "2e85a62840ccac27daa451df36c736c4636b8628",
@@ -1955,8 +1955,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.1364696734059098,
-        "wer": 0.4323863636363636
+        "cer": 0.12695544780898363,
+        "wer": 0.4041193181818182
       },
       "batch_size": 2,
       "model_revision": "c5630abae1d940eafe0697512a0325494b02ab42",
@@ -2119,8 +2119,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.13347360717226237,
-        "wer": 0.3886363636363636
+        "cer": 0.12075747873021682,
+        "wer": 0.33636363636363636
       },
       "batch_size": 2,
       "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
@@ -2591,8 +2591,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.2889488610374165,
-        "wer": 0.45340909090909093
+        "cer": 0.2791830573598024,
+        "wer": 0.41321022727272727
       },
       "batch_size": 2,
       "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
@@ -3113,8 +3113,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.307268319458421,
-        "wer": 0.4580965909090909
+        "cer": 0.2994693989570945,
+        "wer": 0.4269886363636364
       },
       "batch_size": 2,
       "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
@@ -3663,8 +3663,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.0708306650809624,
-        "wer": 0.27372159090909093
+        "cer": 0.05797731223126887,
+        "wer": 0.2177556818181818
       },
       "batch_size": 1,
       "model_revision": "eed13092ef92e448dd6875b2a00151bd3f7db0ac",
@@ -4424,8 +4424,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.17777422010794985,
-        "wer": 0.48480113636363636
+        "cer": 0.17768273716951788,
+        "wer": 0.48465909090909093
       },
       "batch_size": 8,
       "model_revision": null,
@@ -4723,7 +4723,7 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.17198792425212697,
+        "cer": 0.171919312048303,
         "wer": 0.4342329545454545
       },
       "batch_size": 8,
@@ -8391,8 +8391,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.5021269783185436,
-        "wer": 0.813778409090909
+        "cer": 0.5014408562803038,
+        "wer": 0.8134943181818182
       },
       "batch_size": 1,
       "model_revision": "482adb537c021c86670beed01cd58990d01e72e4",
@@ -8491,8 +8491,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.08267770560790412,
-        "wer": 0.30170454545454545
+        "cer": 0.06781172811270698,
+        "wer": 0.24630681818181818
       },
       "batch_size": 1,
       "model_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
@@ -8588,8 +8588,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.7296679169334919,
-        "wer": 1.0482954545454546
+        "cer": 0.7286616046107401,
+        "wer": 1.0478693181818182
       },
       "batch_size": 1,
       "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
@@ -8681,8 +8681,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.06595919860945934,
-        "wer": 0.2703125
+        "cer": 0.050475711279846305,
+        "wer": 0.2044034090909091
       },
       "batch_size": 1,
       "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
@@ -8783,8 +8783,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.1010429054981246,
-        "wer": 0.29261363636363635
+        "cer": 0.08519348641478364,
+        "wer": 0.22443181818181818
       },
       "batch_size": 1,
       "model_revision": "af93b47dba1b47b6640c86ccf487ed2260ab9a09",
@@ -8884,8 +8884,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.061224956545604246,
-        "wer": 0.2512784090909091
+        "cer": 0.046130271704327146,
+        "wer": 0.1846590909090909
       },
       "batch_size": 1,
       "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
@@ -8986,8 +8986,8 @@
       "selected_samples": 1000,
       "target_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.06721708901289909,
-        "wer": 0.2636363636363636
+        "cer": 0.051985179763974015,
+        "wer": 0.19744318181818182
       },
       "batch_size": 1,
       "model_revision": "ee0ef6023621cff504d758262d4e04895a5af4a2",
@@ -13166,8 +13166,8 @@
       "failed_samples": 0,
       "selected_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.0817857469581923,
-        "wer": 0.2701704545454545
+        "cer": 0.0682920135394749,
+        "wer": 0.21306818181818182
       },
       "batch_size": 1,
       "started_at": "2026-10-01T18:17:33.370112+00:00",
@@ -13662,8 +13662,8 @@
       "failed_samples": 0,
       "selected_samples": 1000,
       "corpus_metrics": {
-        "cer": 0.0499954258530784,
-        "wer": 0.20923295454545454
+        "cer": 0.03320830665080962,
+        "wer": 0.1262784090909091
       },
       "batch_size": 1,
       "started_at": "2026-10-02T08:29:17.349439+00:00",
@@ -14533,8 +14533,8 @@
       "successful_samples": 20,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.02521960895437801,
-        "wer": 0.10927430652843934
+        "cer": 0.024747331633134976,
+        "wer": 0.10759316335107873
       },
       "batch_size": 1,
       "started_at": "2026-11-04T18:16:16.099271+00:00",
@@ -15160,8 +15160,8 @@
       "successful_samples": 978,
       "failed_samples": 22,
       "corpus_metrics": {
-        "cer": 0.18582471868996434,
-        "wer": 0.39019886363636364
+        "cer": 0.17306284877870276,
+        "wer": 0.3392045454545455
       },
       "batch_size": 1,
       "started_at": "2026-11-23T05:05:47.699691+00:00",
@@ -16448,8 +16448,8 @@
       "successful_samples": 1000,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.07746317811728112,
-        "wer": 0.28806818181818183
+        "cer": 0.06376360808709176,
+        "wer": 0.23423295454545454
       },
       "batch_size": 1,
       "started_at": "2026-11-20T01:03:45.133153+00:00",
@@ -17748,8 +17748,8 @@
       "successful_samples": 989,
       "failed_samples": 11,
       "corpus_metrics": {
-        "cer": 0.08919586497118287,
-        "wer": 0.28025568181818183
+        "cer": 0.07542768273716952,
+        "wer": 0.22642045454545454
       },
       "batch_size": 1,
       "started_at": "2026-11-25T14:05:05.984595+00:00",
@@ -19072,8 +19072,8 @@
       "successful_samples": 1000,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.06474704967523556,
-        "wer": 0.25142045454545453
+        "cer": 0.05026987466837435,
+        "wer": 0.18764204545454546
       },
       "batch_size": 1,
       "started_at": "2026-11-25T19:16:59.226725+00:00",
@@ -20360,7 +20360,7 @@
       "successful_samples": 1000,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.07483304363736164,
+        "cer": 0.07469581922971366,
         "wer": 0.29644886363636364
       },
       "batch_size": 1,
@@ -21067,8 +21067,8 @@
       "successful_samples": 20,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.05936525928024936,
-        "wer": 0.2841131969739423
+        "cer": 0.027533767828468877,
+        "wer": 0.1319697394228075
       },
       "batch_size": 1,
       "started_at": "2026-12-14T22:19:20.749490+00:00",
@@ -21576,8 +21576,8 @@
       "successful_samples": 1000,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.07462720702588967,
-        "wer": 0.29573863636363634
+        "cer": 0.0744899826182417,
+        "wer": 0.29545454545454547
       },
       "batch_size": 1,
       "started_at": "2026-12-14T22:11:19.762399+00:00",
@@ -22283,8 +22283,8 @@
       "successful_samples": 20,
       "failed_samples": 0,
       "corpus_metrics": {
-        "cer": 0.05936525928024936,
-        "wer": 0.2841131969739423
+        "cer": 0.027533767828468877,
+        "wer": 0.1319697394228075
       },
       "batch_size": 1,
       "started_at": "2026-12-14T22:18:41.711256+00:00",

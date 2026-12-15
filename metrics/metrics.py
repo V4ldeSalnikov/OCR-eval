@@ -26,3 +26,12 @@ def wer(model_output: str | list[str], ground_truth: str | list[str]) -> float:
         normalize_texts(model_output),
     )
 
+
+# Swedish Fraktur's source name differs from its registry key.
+FRAKTUR_DATASETS = {"danish-fraktur", "swedish-fraktur", "swedish-fraktur-lines"}
+
+
+def scoring_text(text: str, dataset_id: str) -> str:
+    """Keep the original transcription for display and fold long s only for Fraktur scores."""
+    return text.replace("ſ", "s") if dataset_id in FRAKTUR_DATASETS else text
+

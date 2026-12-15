@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from metrics.metrics import cer, wer
+from metrics.metrics import FRAKTUR_DATASETS, cer, scoring_text, wer
 
 REPOSITORY = 'https://github.com/V4ldeSalnikov/resultsScandiOCReval'
 SECRET = re.compile(r'(?<![A-Za-z0-9_])(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|mstrl_[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|hf_[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9_.-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
@@ -97,6 +97,9 @@ def public_settings(report):
 
 def export(snapshot_path, output, ocr_root=ROOT):
     snapshot = read(snapshot_path)
+    policy = ' On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.'
+    if policy not in snapshot['run']['metric_policy']:
+        snapshot['run']['metric_policy'] += policy
     samples = {s['id']: s for s in snapshot['sample_sets']}
     datasets = {d['id']: d for d in snapshot['datasets']}
     manifests, published, seen = {}, [], set()
@@ -106,13 +109,13 @@ def export(snapshot_path, output, ocr_root=ROOT):
         seen.add(identity)
         assert row['status'] == 'completed'
         sample = samples[row['sample_set_id']]
+        dataset_id = sample['dataset_id']
         run = ocr_root / 'runs' / row['run_id']
         folder = results_dir(run) / row['model_id'].replace('/', '--') / sample['id']
         raw = read(folder / 'report.json')
         state = read(folder / 'status.json')
         assert state['status'] == 'completed'
         assert raw['model'] == row['model_id'] and raw['task'] == sample['task']
-        assert raw['corpus_metrics'] == row['corpus_metrics']
         assert raw['benchmark']['sample_manifest_sha256'] == sample['manifest_sha256']
         if sample['id'] not in manifests:
             # Hosted runs reuse the frozen samples from the first local sweep.
@@ -135,15 +138,30 @@ def export(snapshot_path, output, ocr_root=ROOT):
             item['image_sha256'] = frozen['image_sha256']
             fields = CASE_METADATA | FRAKTUR_METADATA if sample['dataset_id'] == 'danish-fraktur' else CASE_METADATA
             item['metadata'] = {k: v for k, v in frozen['metadata'].items() if k in fields}
+            pred = scoring_text(item['prediction'], dataset_id)
+            ref = scoring_text(item['reference'], dataset_id)
             for key, metric in (('cer', cer), ('wer', wer)):
-                assert abs(metric(item['prediction'], item['reference']) - item[key]) < 1e-12
+                value = metric(pred, ref)
+                # Frozen runs may predate long-s normalisation. Check their original scores too.
+                if abs(value - item[key]) >= 1e-12:
+                    assert dataset_id in FRAKTUR_DATASETS
+                    assert abs(metric(item['prediction'], item['reference']) - item[key]) < 1e-12
+                item[key] = value
             cases.append(item)
         counts = Counter(case['inference_status'] for case in cases)
         assert len(cases) == row['completed_samples'] == row['selected_samples'] == sample['selected_samples']
         assert counts['failed'] == row['failed_samples'] and counts['success'] == row['successful_samples']
+        predictions = [scoring_text(c['prediction'], dataset_id) for c in cases]
+        references = [scoring_text(c['reference'], dataset_id) for c in cases]
         for key, metric in (('cer', cer), ('wer', wer)):
-            actual = metric([c['prediction'] for c in cases], [c['reference'] for c in cases])
-            assert abs(actual - row['corpus_metrics'][key]) < 1e-12
+            actual = metric(predictions, references)
+            saved = raw['corpus_metrics'][key]
+            if abs(actual - saved) >= 1e-12:
+                assert dataset_id in FRAKTUR_DATASETS
+                original = metric([c['prediction'] for c in cases], [c['reference'] for c in cases])
+                assert abs(original - saved) < 1e-12
+            assert row['corpus_metrics'][key] in (saved, actual)
+            row['corpus_metrics'][key] = actual
         public = {
             'schema_version': 1, 'run_id': row['run_id'], 'model_id': row['model_id'],
             'sample_set_id': sample['id'], 'dataset_id': sample['dataset_id'],

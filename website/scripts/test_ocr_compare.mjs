@@ -5,6 +5,11 @@ import { normalize, validModels, wordDiff } from '../src/lib/ocr-compare.ts';
 test('comparison selection removes unknown/duplicate models and caps at three', () => {
   assert.deepEqual(validModels(['a', 'bogus', 'a', 'b', 'c', 'd'], ['a', 'b', 'c', 'd']), ['a', 'b', 'c']);
 });
+test('long s matching preserves prediction glyphs and still flags f', () => {
+  assert.deepEqual(wordDiff('som ſaa', 'ſom saa', true), [{ kind: 'equal', text: 'ſom saa' }]);
+  assert.deepEqual(wordDiff('som', 'ſom').map(p => p.kind), ['delete', 'insert']);
+  assert.deepEqual(wordDiff('ſom', 'fom', true).map(p => p.kind), ['delete', 'insert']);
+});
 test('word alignment preserves both sides, including accents, empty outputs and literal HTML', () => {
   for (const [reference, prediction] of [
     ['Føroyar og Ísland', 'Føroyar samt Island'], ['one missing word', 'one word'],

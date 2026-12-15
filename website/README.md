@@ -38,3 +38,24 @@ tables. It does not run model inference. To rebuild from the archived v1 snapsho
 run `python scripts/publish_danish_fraktur.py` first, then the command above.
 The scripts in `website/scripts/` rebuild aggregate snapshots and the example gallery
 from the original local runs; use `--help` for their arguments.
+
+## Pareto parameter counts
+
+Run these checks from the evaluator root. The Transformers check reads model
+configurations. The Pleias check reads the pinned ONNX weights without inference.
+
+```sh
+uv run website/scripts/check_parameter_counts.py
+uv run website/scripts/check_pleias_parameters.py
+```
+
+For an offline Pleias check, add `--checkpoints runs/pleias_20261214/checkpoints`
+to the second command with the script dependencies already cached.
+
+The [Pleias routing counts](src/data/pleias-routes.json) come from replaying
+the frozen images with each CPU pipeline. For each image we recorded the set
+of ONNX files called by `OrtSession.__call__` and checked the transcription
+against the saved prediction. Each `graphUses` value counts images that ran
+that graph. The check multiplies these frequencies by the graph sizes without
+embedding tables to verify `activeSum`. The plot divides by the image count
+for each task, then averages over the selected tasks.

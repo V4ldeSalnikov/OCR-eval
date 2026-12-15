@@ -1,11 +1,19 @@
 import type { ParameterCount } from '../lib/ocr-pareto';
+import routes from './pleias-routes.json' with { type: 'json' };
 
-// Architecture-derived estimates using Transformers 5.15.0.
+// Pinned inference architectures, verified by the scripts in website/scripts.
 // Shared parameters are counted once. Active counts exclude nn.Embedding tables
 // and Gemma's audio-only modules. Vision encoders and projectors are included.
 // Source configs are pinned below; the counting recipe is in methodology/#model-size.
 const count = (total: number, active: number, revision: string): ParameterCount => ({ total, active, revision });
+const onnx = (total: number, active: ParameterCount['active'], revision: string, source: string): ParameterCount =>
+  ({ total, active, revision, source });
 export const modelParameters: Record<string, ParameterCount> = {
+  // Both CPU pipelines register the same 14 graphs. The subset used varies by input.
+  'PleIAs/Pleias-OCR': onnx(28351096, routes['PleIAs/Pleias-OCR'], '2010e19f4e1170e61820103093d3b907c6cfd978', 'pleias_ocr/engine.py'),
+  'PleIAs/Pleias-OCR-Extended': onnx(28351096, routes['PleIAs/Pleias-OCR-Extended'], '89b7dcc8c88b5629c1a276e2a4e3523aaa532d1c', 'pleias_ocr/engine.py'),
+  'PleIAs/Pleias-OCR-Handwriting': onnx(8836517, 8836517, '89b7dcc8c88b5629c1a276e2a4e3523aaa532d1c', 'onnx/rec_hw_latin.onnx'),
+  'PleIAs/Pleias-OCR-Handwriting-LM': onnx(8836517, 8836517, '89b7dcc8c88b5629c1a276e2a4e3523aaa532d1c', 'onnx/rec_hw_latin.onnx'),
   'lightonai/LightOnOCR-2-1B': count(1005647872, 850065408, 'be7c41313c30e940fe5571de59e5fabc779e00c8'),
   'lightonai/LightOnOCR-3-0.8B': count(852985920, 596936768, '36d8636925327c671bd8e479c517a004f7566bd9'),
   'lightonai/LightOnOCR-3-1B': count(1005647872, 850065408, '23d544085c886bbdace647bcfab91203299417e2'),

@@ -107,6 +107,7 @@ async function copy(text: string, button: HTMLButtonElement) {
 function renderPredictions() {
   if (!currentExample) return;
   const example = currentExample;
+  const fraktur = ['danish-fraktur', 'swedish-fraktur'].includes(currentSample()!.dataset_id);
   const grid = el('prediction-grid'); grid.style.setProperty('--model-count', String(Math.max(1, models.length)));
   grid.classList.toggle('line-outputs', currentSample()?.task === 'line-recognition');
   el('diff-legend').hidden = !highlight.checked;
@@ -126,7 +127,7 @@ function renderPredictions() {
     else {
       const long = prediction.text.length > 12000 && !expanded.has(id);
       if (highlight.checked && !long) {
-        for (const piece of wordDiff(example.reference, prediction.text)) {
+        for (const piece of wordDiff(example.reference, prediction.text, fraktur)) {
           const part = node(piece.kind === 'insert' ? 'ins' : piece.kind === 'delete' ? 'del' : 'span', piece.text);
           if (piece.kind !== 'equal') part.title = piece.kind === 'insert' ? 'Text added or changed by the model' : 'Reference text missing from the model output';
           output.append(part, document.createTextNode(' '));

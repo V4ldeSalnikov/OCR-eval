@@ -65,6 +65,9 @@ Tesseract models also require [Tesseract](https://tesseract-ocr.github.io/tessdo
 
 After evaluation, scores are printed in the terminal and a timestamped JSON report is saved in `runs/`. Each report contains the reference text, model prediction, and character and word error rates (CER/WER) for every example, plus scores for the whole evaluation. Lower error rates are better.
 
+On Danish and Swedish Fraktur, scoring treats long s (`ſ`) as `s` in both the
+reference and prediction. Reports preserve the original text.
+
 These commands use the first requested examples from the dataset. The published leaderboard uses fixed evaluation samples; see the [methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/#sampling) for details.
 
 ## Website
