@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T15:35:04.703904+00:00",
+  "generated_at": "2026-12-15T15:56:49.197441+00:00",
   "run": {
     "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215",
     "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e",
@@ -11,18 +11,18 @@
     },
     "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
-      "models": 43,
+      "models": 44,
       "datasets": 10,
       "sample_sets": 12,
-      "jobs": 464,
-      "completed": 464,
+      "jobs": 476,
+      "completed": 476,
       "running": 0,
       "pending": 0,
       "failed": 0,
       "blocked": 0,
-      "successful_samples": 269419,
-      "failed_samples": 2592,
-      "recorded_samples": 272011
+      "successful_samples": 275889,
+      "failed_samples": 2619,
+      "recorded_samples": 278508
     },
     "warnings": []
   },
@@ -524,6 +524,19 @@
       "family": "DeepSeek V4.1",
       "license": "MIT",
       "reference": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "notes": "Evaluated through OpenRouter.",
+      "warnings": []
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "name": "Google/Gemini 4 Neon",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "Gemini 4",
+      "license": "proprietary",
+      "reference": "https://openrouter.ai/google/gemini-4-neon",
       "notes": "Evaluated through OpenRouter.",
       "warnings": []
     },
@@ -28744,6 +28757,1107 @@
     },
     {
       "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 995,
+      "failed_samples": 5,
+      "corpus_metrics": {
+        "cer": 0.04420159843418692,
+        "wer": 0.13290559120073328
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:28.727774+00:00",
+      "finished_at": "2026-12-15T15:54:31.427380+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 31
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 146
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 134
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 689
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1134156,
+        "output_tokens": 816138,
+        "reasoning_tokens": 805085
+      },
+      "estimated_cost_usd": 15.644538,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.0033488672355706187,
+        "wer": 0.020841525756979944
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:27.457463+00:00",
+      "finished_at": "2026-12-15T15:54:17.414159+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 35
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 162
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 136
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 667
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1119694,
+        "output_tokens": 209346,
+        "reasoning_tokens": 191863
+      },
+      "estimated_cost_usd": 6.4901715,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 975,
+      "failed_samples": 2,
+      "corpus_metrics": {
+        "cer": 0.05526116578349735,
+        "wer": 0.10830965909090909
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:27.275428+00:00",
+      "finished_at": "2026-12-15T15:54:19.450946+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 33
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 137
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 147
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 660
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1106623,
+        "output_tokens": 376128,
+        "reasoning_tokens": 365027
+      },
+      "estimated_cost_usd": 8.952162,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 987,
+      "failed_samples": 13,
+      "corpus_metrics": {
+        "cer": 0.19308371688020898,
+        "wer": 0.4501393620315887
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:34.367840+00:00",
+      "finished_at": "2026-12-15T15:54:30.966163+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 34
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 148
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 137
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 681
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1136791,
+        "output_tokens": 1546393,
+        "reasoning_tokens": 1532188
+      },
+      "estimated_cost_usd": 26.566572,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.015231909248925075,
+        "wer": 0.06136363636363636
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:28.925321+00:00",
+      "finished_at": "2026-12-15T15:54:18.879345+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 34
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 156
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 132
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 678
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1122241,
+        "output_tokens": 312501,
+        "reasoning_tokens": 296643
+      },
+      "estimated_cost_usd": 8.0454885,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 994,
+      "failed_samples": 6,
+      "corpus_metrics": {
+        "cer": 0.09233229213148891,
+        "wer": 0.2446371519853948
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:31.657640+00:00",
+      "finished_at": "2026-12-15T15:54:26.107275+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 34
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 161
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 132
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 673
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1131708,
+        "output_tokens": 917590,
+        "reasoning_tokens": 907225
+      },
+      "estimated_cost_usd": 17.1398985,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.038760729613733905,
+        "wer": 0.07851072440307567
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:34.709693+00:00",
+      "finished_at": "2026-12-15T15:34:36.942884+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 7
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 36
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 44
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 13
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 116994,
+        "output_tokens": 60237,
+        "reasoning_tokens": 55351
+      },
+      "estimated_cost_usd": 1.254537,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.09743154672788369,
+        "wer": 0.23190710990933672
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:55.291092+00:00",
+      "finished_at": "2026-12-15T15:33:15.943779+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 6
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 38
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 50
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 6
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 116521,
+        "output_tokens": 227010,
+        "reasoning_tokens": 179981
+      },
+      "estimated_cost_usd": 3.754713,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.01608925226647983,
+        "wer": 0.03319268635724332
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:41.335174+00:00",
+      "finished_at": "2026-12-15T15:35:48.799695+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 6
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 31
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 39
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 24
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 117100,
+        "output_tokens": 261138,
+        "reasoning_tokens": 145717
+      },
+      "estimated_cost_usd": 4.26837,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.014710918286197831,
+        "wer": 0.029928577225874522
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:49.393957+00:00",
+      "finished_at": "2026-12-15T15:35:57.641740+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 6
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 36
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 33
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 25
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 117100,
+        "output_tokens": 246714,
+        "reasoning_tokens": 135621
+      },
+      "estimated_cost_usd": 4.05201,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 99,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.1713333621846194,
+        "wer": 0.15355599753103355
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:39.742824+00:00",
+      "finished_at": "2026-12-15T15:34:48.256058+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 10
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 37
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 40
+          },
+          {
+            "order": [
+              "google-ai-studio",
+              "google-ai-studio/flex"
+            ],
+            "count": 13
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 115929,
+        "output_tokens": 176644,
+        "reasoning_tokens": 107359
+      },
+      "estimated_cost_usd": 2.997447,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
+      "model_id": "google/gemini-4-neon",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "4ca66510f677be3492751c664ee30fcca655078d",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.00514782280154907,
+        "wer": 0.024376576071728776
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T14:25:40.312098+00:00",
+      "finished_at": "2026-12-15T14:49:40.265862+00:00",
+      "model_revision": "google/gemini-4-neon-20261118",
+      "inference_settings": {
+        "model": "google/gemini-4-neon",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "low"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": [
+          {
+            "order": [
+              "OpenRouter default"
+            ],
+            "count": 6
+          },
+          {
+            "order": [
+              "google-ai-studio/flex",
+              "google-vertex/global"
+            ],
+            "count": 12
+          },
+          {
+            "order": [
+              "google-vertex/global"
+            ],
+            "count": 2
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 23420,
+        "output_tokens": 26659,
+        "reasoning_tokens": 19511
+      },
+      "estimated_cost_usd": 0.470145,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_frontier_20261215/inference.py": "3a476010d068fa01071a71f6eb5e48d6143505ec2edd6d1c7796725c3092b755",
+        "runs/openrouter_frontier_20261215/sweep.py": "18fe1e624d6fd669e840d95dbfdd7cb560747a02a61942b815be6f8582330fdd",
+        "runs/openrouter_frontier_20261215/priority.py": "d0359b9dd7483bfb0129b5a1c418e2b7c16321573801b7ff169c16843dc04180",
+        "runs/openrouter_frontier_20261215/continue.py": "259690afd646275c447e26b58f2a20a39cac8f4d1e99bc7cdfd94c006832629e",
+        "runs/openrouter_frontier_20261215/followup_inference.py": "0b88f381963a3d8a3e7dcb5ecf96d866c6508c3d5c38870b25275cfe9332550e",
+        "runs/openrouter_frontier_20261215/recover.py": "0f6aa6d2615cc54e6809e4c793e45f8e49726cdafaee61348517bbd0f86b4f08",
+        "runs/openrouter_frontier_20261215/retry_gemini.py": "37d50552e64c6aa1d9cf646d369bb000d13e66e140289e36f261a67206b1a998",
+        "runs/openrouter_frontier_20261215/studio.py": "e048be03f5a78446667cf8d781b55c257fcd3fa1dae172905fb2ad3d62e0ccd4",
+        "runs/openrouter_frontier_20261215/studio_inference.py": "d19fc56337d59c264496c091570d7580f0e0514f36f1307631b6e4da493f2c95"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemini-4-neon/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_frontier_20261215",
       "model_id": "anthropic/claude-sonnet-5.5",
       "sample_set_id": "line-recognition/norhand",
       "selected_samples": 1000,
@@ -32711,18 +33825,18 @@
       "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
       "warnings": [],
       "counts": {
-        "models": 4,
+        "models": 5,
         "datasets": 10,
         "sample_sets": 12,
-        "jobs": 37,
-        "completed": 37,
+        "jobs": 49,
+        "completed": 49,
         "running": 0,
         "pending": 0,
         "failed": 0,
         "blocked": 0,
-        "successful_samples": 19490,
-        "failed_samples": 21,
-        "recorded_samples": 19511
+        "successful_samples": 25960,
+        "failed_samples": 48,
+        "recorded_samples": 26008
       }
     },
     {

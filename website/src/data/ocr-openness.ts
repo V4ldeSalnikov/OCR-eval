@@ -126,6 +126,7 @@ for (const [id, source] of [
   ['OpenAI/gpt-6.1-sol', 'https://developers.openai.com/api/docs/models/gpt-6.1-sol'],
   ['anthropic/claude-sonnet-5.5', 'https://openrouter.ai/anthropic/claude-sonnet-5.5'],
   ['qwen/qwen4-max', 'https://openrouter.ai/qwen/qwen4-max'],
+  ['google/gemini-4-neon', 'https://openrouter.ai/google/gemini-4-neon'],
   ['meta/muse-wonder', 'https://openrouter.ai/meta/muse-wonder'],
   ['anthropic/claude-opus-5.5', 'https://openrouter.ai/anthropic/claude-opus-5.5'],
 ]) {
