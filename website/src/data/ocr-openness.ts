@@ -48,7 +48,7 @@ export const modelOpenness: Record<string, Openness> = {
   }),
 };
 
-for (const repo of ['Qwen/Qwen4-35B-A3B', 'Qwen/Qwen3.8-27B', 'thinkingmachines/Inkling-2-Mini',
+for (const repo of ['Qwen/Qwen3.5-397B-A17B', 'Qwen/Qwen4-35B-A3B', 'Qwen/Qwen3.8-27B', 'thinkingmachines/Inkling-2-Mini',
   'thinkingmachines/Inkling-2-Small', 'google/gemma-4-31B-it', 'google/gemma-4-26B-A4B-it']) {
   const paper = repo.startsWith('google/') ? 'https://arxiv.org/abs/2607.02770' : undefined;
   modelOpenness[repo.toLowerCase()] = { ...release(repo, 'Apache-2.0', paper), reviewed: '2026-12-15' };
@@ -125,6 +125,8 @@ for (const [id, source] of [
   ['Mistral/mistral-ocr-4-1', 'https://docs.mistral.ai/models/ocr-4-1'],
   ['OpenAI/gpt-6.1-sol', 'https://developers.openai.com/api/docs/models/gpt-6.1-sol'],
   ['anthropic/claude-sonnet-5.5', 'https://openrouter.ai/anthropic/claude-sonnet-5.5'],
+  ['qwen/qwen4-max', 'https://openrouter.ai/qwen/qwen4-max'],
+  ['meta/muse-wonder', 'https://openrouter.ai/meta/muse-wonder'],
   ['anthropic/claude-opus-5.5', 'https://openrouter.ai/anthropic/claude-opus-5.5'],
 ]) {
   modelOpenness[id] = model(source, {

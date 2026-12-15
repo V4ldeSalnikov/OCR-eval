@@ -11,8 +11,7 @@ from export_ocr_examples import export_examples
 from import_hosted_results import counts
 
 SOL = 'openai/gpt-6.1-sol'
-FIRST = 'openrouter_20261215'
-SECOND = 'openrouter_frontier_20261215'
+RUNS = ('openrouter_20261215', 'openrouter_frontier_20261215', 'openrouter_more_20261215')
 # API identifiers differ from the publisher's reference checkpoints.
 MODELS = {
     'qwen/qwen4-35b-a3b': ('Qwen/Qwen4-35B-A3B', 'Qwen4', 'Apache-2.0'),
@@ -23,6 +22,9 @@ MODELS = {
     'google/gemma-4-31b-it': ('google/gemma-4-31B-it', 'Gemma 4', 'Apache-2.0'),
     'google/gemma-4-26b-a4b-it': ('google/gemma-4-26B-A4B-it', 'Gemma 4', 'Apache-2.0'),
     'deepseek/deepseek-v4.1-flash-1214': ('deepseek-ai/DeepSeek-V4.1-Flash-1214', 'DeepSeek V4.1', 'MIT'),
+    'qwen/qwen4-max': ('Qwen/Qwen4 Max', 'Qwen4', 'proprietary'),
+    'qwen/qwen3.5-397b-a17b': ('Qwen/Qwen3.5-397B-A17B', 'Qwen3.5', 'Apache-2.0'),
+    'meta/muse-wonder': ('Meta/Muse Wonder', 'Muse', 'proprietary'),
     'google/gemini-4-neon': ('Google/Gemini 4 Neon', 'Gemini 4', 'proprietary'),
     'anthropic/claude-sonnet-5.5': ('Anthropic/Claude Sonnet 5.5', 'Claude 5.5', 'proprietary'),
     'anthropic/claude-opus-5.5': ('Anthropic/Claude Opus 5.5', 'Claude 5.5', 'proprietary'),
@@ -59,12 +61,12 @@ def publish(output):
     public = ROOT / 'website/public'
     catalog = public / 'catalog.json'
     data = read(catalog)
-    existing = {r['model_id'] for r in data['results'] if r['run_id'] in (FIRST, SECOND)}
+    existing = {r['model_id'] for r in data['results'] if r['run_id'] in RUNS}
     data['models'] = [m for m in data['models'] if m['id'] not in MODELS]
-    data['results'] = [r for r in data['results'] if r['run_id'] not in (FIRST, SECOND)]
-    data['source_runs'] = [r for r in data['source_runs'] if r['id'] not in (FIRST, SECOND)]
+    data['results'] = [r for r in data['results'] if r['run_id'] not in RUNS]
+    data['source_runs'] = [r for r in data['source_runs'] if r['id'] not in RUNS]
     published = set()
-    for run_id in (FIRST, SECOND):
+    for run_id in RUNS:
         run = ROOT / 'runs' / run_id
         rows = []
         for name in read(run / 'benchmark_plan.json')['inference_settings']:

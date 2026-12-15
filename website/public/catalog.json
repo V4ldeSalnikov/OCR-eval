@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T14:57:40.259381+00:00",
+  "generated_at": "2026-12-15T15:35:04.703904+00:00",
   "run": {
-    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215",
-    "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d",
+    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215",
+    "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e",
     "seed": 20260917,
     "targets": {
       "line-recognition": 1000,
@@ -11,18 +11,18 @@
     },
     "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
-      "models": 40,
+      "models": 43,
       "datasets": 10,
       "sample_sets": 12,
-      "jobs": 428,
-      "completed": 428,
+      "jobs": 464,
+      "completed": 464,
       "running": 0,
       "pending": 0,
       "failed": 0,
       "blocked": 0,
-      "successful_samples": 249941,
-      "failed_samples": 2579,
-      "recorded_samples": 252520
+      "successful_samples": 269419,
+      "failed_samples": 2592,
+      "recorded_samples": 272011
     },
     "warnings": []
   },
@@ -550,6 +550,45 @@
       "family": "Claude 5.5",
       "license": "proprietary",
       "reference": "https://openrouter.ai/anthropic/claude-opus-5.5",
+      "notes": "Evaluated through OpenRouter.",
+      "warnings": []
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "name": "Qwen/Qwen4 Max",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "Qwen4",
+      "license": "proprietary",
+      "reference": "https://openrouter.ai/qwen/qwen4-max",
+      "notes": "Evaluated through OpenRouter.",
+      "warnings": []
+    },
+    {
+      "id": "qwen/qwen3.5-397b-a17b",
+      "name": "Qwen/Qwen3.5-397B-A17B",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "Qwen3.5",
+      "license": "Apache-2.0",
+      "reference": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "notes": "Evaluated through OpenRouter.",
+      "warnings": []
+    },
+    {
+      "id": "meta/muse-wonder",
+      "name": "Meta/Muse Wonder",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "Muse",
+      "license": "proprietary",
+      "reference": "https://openrouter.ai/meta/muse-wonder",
       "notes": "Evaluated through OpenRouter.",
       "warnings": []
     }
@@ -30214,6 +30253,2142 @@
         "fraktur-reference-review"
       ],
       "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/OpenAI--gpt-6.1-sol/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.24899690099494373,
+        "wer": 0.49569202566452797
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:02.259910+00:00",
+      "finished_at": "2026-12-15T15:33:28.710632+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 216918,
+        "output_tokens": 11919,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.360061875,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 999,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.0053259093384978515,
+        "wer": 0.02791977978765238
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:00.663981+00:00",
+      "finished_at": "2026-12-15T15:33:28.594718+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 207206,
+        "output_tokens": 17742,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.3711156,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.13943981831945496,
+        "wer": 0.2677556818181818
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:01.180710+00:00",
+      "finished_at": "2026-12-15T15:32:12.495091+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 202240,
+        "output_tokens": 11822,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.33873105,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.5493718124144794,
+        "wer": 0.8755032517807371
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:04.008346+00:00",
+      "finished_at": "2026-12-15T15:33:31.101967+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 434927,
+        "output_tokens": 16332,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.689590275,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.02385417619613942,
+        "wer": 0.09289772727272727
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:03.525043+00:00",
+      "finished_at": "2026-12-15T15:33:29.192784+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 141227,
+        "output_tokens": 16432,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.271495275,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.45768258218057417,
+        "wer": 0.7206754906435417
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:01.473603+00:00",
+      "finished_at": "2026-12-15T15:33:29.303949+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 209902,
+        "output_tokens": 11914,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.3500427,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.04734442060085837,
+        "wer": 0.09631728045325778
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:06.983541+00:00",
+      "finished_at": "2026-12-15T15:23:16.656982+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 218176,
+        "output_tokens": 4973,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.332160375,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.31022723492031806,
+        "wer": 0.4965802449498966
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:12.997614+00:00",
+      "finished_at": "2026-12-15T15:20:55.280846+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 1257206,
+        "output_tokens": 53013,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 2.018149125,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.022313066619957453,
+        "wer": 0.05059272654209363
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:25.038016+00:00",
+      "finished_at": "2026-12-15T15:23:29.746217+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 864900,
+        "output_tokens": 115959,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 1.728207225,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.01555995166169982,
+        "wer": 0.03579254930606282
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:24.962640+00:00",
+      "finished_at": "2026-12-15T15:23:40.316130+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 864900,
+        "output_tokens": 112641,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 1.714022775,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.1601005948173473,
+        "wer": 0.13953089637199095
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:27.616583+00:00",
+      "finished_at": "2026-12-15T15:22:01.337268+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 835170,
+        "output_tokens": 68977,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 1.484993925,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen4-max",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.006848021158023992,
+        "wer": 0.030820958251611096
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:28.659483+00:00",
+      "finished_at": "2026-12-15T15:08:13.717393+00:00",
+      "model_revision": "qwen/qwen4-max-20261115",
+      "inference_settings": {
+        "model": "qwen/qwen4-max",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 30180,
+        "output_tokens": 7254,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.07401735,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen4-max/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.22290001631055292,
+        "wer": 0.44967919340054996
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:01.055601+00:00",
+      "finished_at": "2026-12-15T15:33:27.926897+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 205918,
+        "output_tokens": 11383,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.144973985,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.004781214065242389,
+        "wer": 0.03132782802464281
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:00.716522+00:00",
+      "finished_at": "2026-12-15T15:33:27.686398+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 196427,
+        "output_tokens": 17748,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.16223986,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.11418622255866767,
+        "wer": 0.22088068181818182
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:00.714519+00:00",
+      "finished_at": "2026-12-15T15:31:03.630689+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 191493,
+        "output_tokens": 11475,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.13760016,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 999,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.464709540987685,
+        "wer": 0.7976153607928151
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:02.609584+00:00",
+      "finished_at": "2026-12-15T15:33:28.711632+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 423927,
+        "output_tokens": 16014,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.270306735,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.032224865062665815,
+        "wer": 0.13082386363636364
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:04.657883+00:00",
+      "finished_at": "2026-12-15T15:34:30.953665+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 130227,
+        "output_tokens": 16339,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.12240968,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 999,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.4367469879518072,
+        "wer": 0.6912368781378366
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:00.310695+00:00",
+      "finished_at": "2026-12-15T15:34:46.283725+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 1024,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 198902,
+        "output_tokens": 11703,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.14166591,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.039967811158798286,
+        "wer": 0.08822339133953865
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:06.720915+00:00",
+      "finished_at": "2026-12-15T15:23:17.914418+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 169158,
+        "output_tokens": 4931,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.103195125,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 97,
+      "failed_samples": 3,
+      "corpus_metrics": {
+        "cer": 0.3272532188841202,
+        "wer": 0.5266952971740628
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:23.164705+00:00",
+      "finished_at": "2026-12-15T15:20:45.289566+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 792130,
+        "output_tokens": 61766,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.615712265,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 98,
+      "failed_samples": 2,
+      "corpus_metrics": {
+        "cer": 0.026807886700022317,
+        "wer": 0.04737793851717902
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:22.846757+00:00",
+      "finished_at": "2026-12-15T15:23:42.881120+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 510600,
+        "output_tokens": 121532,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.68692124,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 98,
+      "failed_samples": 2,
+      "corpus_metrics": {
+        "cer": 0.025131387914858933,
+        "wer": 0.04916402889375862
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:30.933223+00:00",
+      "finished_at": "2026-12-15T15:23:37.577722+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 560810,
+        "output_tokens": 120047,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.69858052,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.1577011295278487,
+        "wer": 0.14522323571771484
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:20.484357+00:00",
+      "finished_at": "2026-12-15T15:22:12.044114+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 494206,
+        "output_tokens": 68935,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.49708602,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "qwen/qwen3.5-397b-a17b",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.011381883441957117,
+        "wer": 0.04875315214345755
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:28.848712+00:00",
+      "finished_at": "2026-12-15T15:08:20.534345+00:00",
+      "model_revision": "qwen/qwen3.5-397b-a17b-20260216",
+      "inference_settings": {
+        "model": "qwen/qwen3.5-397b-a17b",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "none"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 26936,
+        "output_tokens": 7094,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.04040805,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/qwen--qwen3.5-397b-a17b/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.1611156418202577,
+        "wer": 0.3675527039413382
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:02.766514+00:00",
+      "finished_at": "2026-12-15T15:34:17.362781+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 275306,
+        "output_tokens": 243300,
+        "reasoning_tokens": 222752
+      },
+      "estimated_cost_usd": 5.967224,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.004539127277128851,
+        "wer": 0.02726438589592345
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:00.313696+00:00",
+      "finished_at": "2026-12-15T15:34:32.955731+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 230915,
+        "output_tokens": 97303,
+        "reasoning_tokens": 72033
+      },
+      "estimated_cost_usd": 2.86972,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.14168054504163513,
+        "wer": 0.2551491477272727
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:01.141988+00:00",
+      "finished_at": "2026-12-15T15:32:19.117769+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 241019,
+        "output_tokens": 158854,
+        "reasoning_tokens": 138490
+      },
+      "estimated_cost_usd": 4.141156,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.390197785794253,
+        "wer": 0.7349024465778878
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:03.556890+00:00",
+      "finished_at": "2026-12-15T15:33:33.399803+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 537558,
+        "output_tokens": 407008,
+        "reasoning_tokens": 381801
+      },
+      "estimated_cost_usd": 10.290392,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.01985179763974019,
+        "wer": 0.08210227272727273
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:03.319036+00:00",
+      "finished_at": "2026-12-15T15:33:28.984427+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 114009,
+        "output_tokens": 126463,
+        "reasoning_tokens": 102835
+      },
+      "estimated_cost_usd": 2.985296,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 999,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.297449055481184,
+        "wer": 0.5629849383842994
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:03.582923+00:00",
+      "finished_at": "2026-12-15T15:34:35.856758+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe the text. Return only the text from the image in a single line.",
+        "user_prompt": "Transcribe the text on the image.",
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 238935,
+        "output_tokens": 264315,
+        "reasoning_tokens": 243633
+      },
+      "estimated_cost_usd": 6.24204,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.04305257510729614,
+        "wer": 0.08579522460542291
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:08.023692+00:00",
+      "finished_at": "2026-12-15T15:23:19.482139+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 285962,
+        "output_tokens": 16519,
+        "reasoning_tokens": 10813
+      },
+      "estimated_cost_usd": 1.474228,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.20803806101740027,
+        "wer": 0.3811038651184985
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:13.863076+00:00",
+      "finished_at": "2026-12-15T15:20:56.894033+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 410312,
+        "output_tokens": 70632,
+        "reasoning_tokens": 22263
+      },
+      "estimated_cost_usd": 3.053888,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 99,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.02099089452852417,
+        "wer": 0.03914004420333534
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:14.607394+00:00",
+      "finished_at": "2026-12-15T15:23:25.385949+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 409500,
+        "output_tokens": 118652,
+        "reasoning_tokens": 1401
+      },
+      "estimated_cost_usd": 4.01104,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 99,
+      "failed_samples": 1,
+      "corpus_metrics": {
+        "cer": 0.020985274931157545,
+        "wer": 0.041757974190406624
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:21.960880+00:00",
+      "finished_at": "2026-12-15T15:23:32.332055+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 409500,
+        "output_tokens": 111586,
+        "reasoning_tokens": 1483
+      },
+      "estimated_cost_usd": 3.86972,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.1177180556156624,
+        "wer": 0.14213702763870792
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:15.670282+00:00",
+      "finished_at": "2026-12-15T15:23:09.231139+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 409500,
+        "output_tokens": 68481,
+        "reasoning_tokens": 1639
+      },
+      "estimated_cost_usd": 3.00762,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "openrouter_more_20261215",
+      "model_id": "meta/muse-wonder",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.007131387550769812,
+        "wer": 0.0316615298402914
+      },
+      "batch_size": 1,
+      "started_at": "2026-12-15T15:03:26.168531+00:00",
+      "finished_at": "2026-12-15T15:08:16.704055+00:00",
+      "model_revision": "meta/muse-wonder-20261012",
+      "inference_settings": {
+        "model": "meta/muse-wonder",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return only the text and preserve line breaks.",
+        "user_prompt": "Transcribe all text on this page in natural reading order.",
+        "max_tokens": 8192,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "provider_routing": "OpenRouter default",
+        "stream": false,
+        "temperature": 0
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "usage_info": {
+        "input_tokens": 38060,
+        "output_tokens": 15199,
+        "reasoning_tokens": 7879
+      },
+      "estimated_cost_usd": 0.45622,
+      "implementation_sha256": {
+        "models/models_implementations/openai_vision.py": "eea5386f538fa000c087fbe9ec128ac61bfb46c1c5a5e26db110482723ece9bb",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768",
+        "reports/evaluation_report.py": "e692f0267aaa309b442ed8f4766f75c2167b7c430b9a22dcfd8b62b4dd0e18d2",
+        "runs/lighton_20261119/failure_policy.py": "dc0d2ae5934616ae9f5a257475d0ed6a18497a712e5089dcde379131e6a20a61",
+        "runs/openrouter_more_20261215/inference.py": "ab6fe4aea6500bdc1866e2bb36735f6df709c6dc78f8439fe80fe190177fbe05",
+        "runs/openrouter_more_20261215/sweep.py": "3145b946a7cc97f57e5f5735ff6b996ae8560687b84c930b8c43ba804d052802",
+        "runs/openrouter_more_20261215/resume.py": "bea0f979ae6bb89e7524ef3214c02e79cf9f46b3c3e1b4bd94f189abe07888f7"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/danish-fraktur.json"
     }
   ],
   "warnings": [
@@ -30548,6 +32723,31 @@
         "successful_samples": 19490,
         "failed_samples": 21,
         "recorded_samples": 19511
+      }
+    },
+    {
+      "id": "openrouter_more_20261215",
+      "git_commit": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "seed": 20260917,
+      "targets": {
+        "line-recognition": 1000,
+        "page-transcription": 100
+      },
+      "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
+      "warnings": [],
+      "counts": {
+        "models": 3,
+        "datasets": 10,
+        "sample_sets": 12,
+        "jobs": 36,
+        "completed": 36,
+        "running": 0,
+        "pending": 0,
+        "failed": 0,
+        "blocked": 0,
+        "successful_samples": 19478,
+        "failed_samples": 13,
+        "recorded_samples": 19491
       }
     }
   ]

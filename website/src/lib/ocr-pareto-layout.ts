@@ -30,6 +30,7 @@ const shortNames: Record<string, string> = {
   'DeepSeek-V4.1-Flash-1214': 'DeepSeek V4.1 Flash',
   'Inkling-2-Mini': 'Inkling 2 Mini',
   'Inkling-2-Small': 'Inkling 2 Small',
+  'Qwen3.5-397B-A17B': 'Qwen3.5 397B A17B',
   'Qwen3.8-Flash': 'Qwen3.8 Flash',
   'Qwen4-35B-A3B': 'Qwen4 35B A3B',
   'gemma-4-26B-A4B-it': 'Gemma 4 26B A4B',

@@ -12,6 +12,8 @@ export const modelParameters: Record<string, ParameterCount> = {
   // Hosted model sizes refer to their public architecture, independently of the API version.
   'google/gemma-4-31b-it': { total: 31273086512, active: 29863800368, revision: '842da3794eaa0b77d5f08bae87a17459d91ff475', source: 'config.json' },
   'google/gemma-4-26b-a4b-it': { total: 25805933872, active: 3657125168, revision: '4d7ae4984b7db7de8f8457170b3f1a419ee76d52', source: 'config.json' },
+  'qwen/qwen3.5-397b-a17b': { total: 396802360816, active: 16785278448, revision: '8472618112abcbd45acbcdc58436aff4233c23f7', source: 'config.json' },
+  'qwen/qwen4-max': { total: 2.4e12, active: 71e9, revision: 'qwen/qwen4-max-20261115', source: 'https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max' },
   'qwen/qwen3.8-27b': { total: 27356728560, active: 26082675952, revision: '37561816e66b5b9153b1b64c10968c18c1e6f4a0', source: 'config.json' },
   'qwen/qwen4-35b-a3b': { total: 55e9, active: 3e9, revision: 'c93e56b88723044caa5fb44d752795e41f7a0cc8', source: 'README.md' },
   'qwen/qwen3.8-flash': { total: 176e9, active: 6e9, revision: '812d96e10a0dd82b69d749e68693698cf6c36daa', source: 'README.md' },

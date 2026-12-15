@@ -97,8 +97,13 @@ test('published plot values match existing mean and per-task scores for every be
         assert.ok(Number.isSafeInteger(activeSum) && activeSum > 0 && activeSum <= samples * count.total);
       }
     }
-    assert.match(count.revision, /^[a-f0-9]{40}$/);
     const results = data.results.filter(r => r.model_id === id);
+    if (id === 'qwen/qwen4-max') {
+      assert.ok(count.source.startsWith('https://www.alibabacloud.com/'));
+      assert.ok(results.every(r => r.model_revision === count.revision));
+    } else {
+      assert.match(count.revision, /^[a-f0-9]{40}$/);
+    }
     if (results[0].inference_settings?.endpoint === 'https://openrouter.ai/api/v1/chat/completions') {
       // The public architecture commit and the version served by the API are separate identifiers.
       assert.ok(count.source);
