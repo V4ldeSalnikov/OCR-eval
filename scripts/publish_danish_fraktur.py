@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from export_all_results import ROOT, export, read, write
+from export_all_results import ROOT, export, public_settings, read, write
 
 sys.path.insert(0, str(ROOT / "website/scripts"))
 from export_ocr_examples import export_examples
@@ -81,6 +81,50 @@ def publish(run, output):
         "selection_method": plan["selection_method"], "task_note": plan["task_note"],
     })
     data["warnings"].append({"id": "fraktur-reference-review", "message": "Danish Fraktur is a complete 20-page task in the Danish and Scandinavian benchmarks. References have Wikisource validation and an additional AI scan review, not an independent human audit. Initial models were selected by Swedish Fraktur line CER; Danish inputs are whole pages. The completed 1.0.0 release preserves every reference and image; saved evaluations retain their original source revision identifiers."})
+    return save(data, public, output)
+
+
+def complete(run, output):
+    """Add the missing page task to the models that finished the original benchmark."""
+    public = ROOT / "website/public"
+    data = read(public / "catalog.json")
+    sample = next(s for s in data["sample_sets"] if s["id"] == SAMPLE_ID)
+    data["results"] = [r for r in data["results"] if r["run_id"] != run.name]
+    data["source_runs"] = [r for r in data["source_runs"] if r["id"] != run.name]
+    rows = []
+    for item in read(run / "summary.json"):
+        model = item["model"]
+        previous = [r for r in data["results"] if r["model_id"] == model]
+        assert len(previous) == 11 and all(r["sample_set_id"] != SAMPLE_ID for r in previous)
+        folder = run / "results" / model.replace("/", "--") / SAMPLE_ID
+        state, report = read(folder / "status.json"), read(folder / "report.json")
+        bm = report["benchmark"]
+        assert report["model"] == state["model"] == model
+        assert state["status"] == "completed" and report["execution"]["status"] == "success"
+        assert state["completed_samples"] == state["attempted_samples"] == sample["selected_samples"]
+        assert bm["sample_manifest_sha256"] == state["sample_manifest_sha256"] == sample["manifest_sha256"]
+        assert state["corpus_metrics"] == report["corpus_metrics"]
+        assert public_settings(report) == state["inference_settings"] == report["inference_settings"]
+        rows.append({
+            "run_id": run.name, "model_id": model, "sample_set_id": SAMPLE_ID,
+            "selected_samples": sample["selected_samples"], "target_samples": sample["target_samples"],
+            "code_revision": bm["git_commit"], "warnings": ["fraktur-reference-review"],
+            **{key: state[key] for key in ("status", "completed_samples", "successful_samples", "failed_samples",
+                                          "batch_size", "started_at", "finished_at", "model_revision", "corpus_metrics",
+                                          "implementation_sha256", "inference_settings", "failure_policy")},
+        })
+    assert len(rows) == len({row["model_id"] for row in rows}) == 12
+    data["results"].extend(rows)
+    data["source_runs"].append({
+        "id": run.name, "git_commit": rows[0]["code_revision"], "seed": None,
+        "targets": {"page-transcription": sample["selected_samples"]},
+        "metric_policy": data["run"]["metric_policy"], "warnings": ["fraktur-reference-review"],
+        "counts": counts(rows, len(rows), 1, 1),
+    })
+    return save(data, public, output)
+
+
+def save(data, public, output):
     data["generated_at"] = datetime.now(UTC).isoformat()
     data["run"].update(
         id=" + ".join(item["id"] for item in data["source_runs"]),
@@ -96,7 +140,10 @@ def publish(run, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=ROOT / "runs/danish_fraktur_top5_20261104")
+    parser.add_argument("--run-dir", type=Path)
+    parser.add_argument("--complete", action="store_true", help="Append the 12 missing Fraktur reports to the current catalogue.")
     parser.add_argument("--output", type=Path, default=ROOT.parent / "resultsScandiOCReval")
     args = parser.parse_args()
-    print(json.dumps(publish(args.run_dir.resolve(), args.output.resolve())))
+    default = "fraktur_completion_20261215" if args.complete else "danish_fraktur_top5_20261104"
+    run = (args.run_dir or ROOT / "runs" / default).resolve()
+    print(json.dumps((complete if args.complete else publish)(run, args.output.resolve())))
