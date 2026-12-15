@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T16:37:37.560425+00:00",
+  "generated_at": "2026-12-15T17:04:12.076788+00:00",
   "run": {
     "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + small_ocr_20261215",
     "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e",
@@ -11,18 +11,18 @@
     },
     "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
-      "models": 48,
+      "models": 49,
       "datasets": 10,
       "sample_sets": 12,
-      "jobs": 524,
-      "completed": 524,
+      "jobs": 536,
+      "completed": 536,
       "running": 0,
       "pending": 0,
       "failed": 0,
       "blocked": 0,
-      "successful_samples": 301877,
+      "successful_samples": 308374,
       "failed_samples": 2619,
-      "recorded_samples": 304496
+      "recorded_samples": 310993
     },
     "warnings": []
   },
@@ -655,6 +655,19 @@
       "reference": "https://huggingface.co/nvidia/nemotron-ocr-v2",
       "license": "NVIDIA Open Model License",
       "notes": "Multilingual checkpoint with paragraph grouping.",
+      "warnings": []
+    },
+    {
+      "id": "ibm-granite/granite-docling-v2-500m",
+      "name": "ibm-granite/Granite Docling V2",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "Granite Docling",
+      "reference": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+      "license": "Apache-2.0",
+      "notes": "OCR-only DocLang output converted to plain text.",
       "warnings": []
     }
   ],
@@ -35707,6 +35720,646 @@
         "fraktur-reference-review"
       ],
       "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/nvidia--nemotron-ocr-v2/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.4585548850106019,
+        "wer": 0.851512373968836
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:40:19.505536+00:00",
+      "finished_at": "2026-12-15T15:54:51.522040+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.04030745022090419,
+        "wer": 0.1839035260191375
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:40:18.023305+00:00",
+      "finished_at": "2026-12-15T15:45:32.508915+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.2902346707040121,
+        "wer": 0.5997869318181818
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:40:19.095455+00:00",
+      "finished_at": "2026-12-15T15:51:50.224393+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.708048264709541,
+        "wer": 1.1328584701145865
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:40:20.350626+00:00",
+      "finished_at": "2026-12-15T15:58:16.855045+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.109390723630043,
+        "wer": 0.31619318181818185
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:40:20.846010+00:00",
+      "finished_at": "2026-12-15T16:01:28.145941+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.6643611482968913,
+        "wer": 1.0104974897307166
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:40:18.475662+00:00",
+      "finished_at": "2026-12-15T15:49:00.346136+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.165168991416309,
+        "wer": 0.4038850667745852
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:40:31.832798+00:00",
+      "finished_at": "2026-12-15T16:10:20.356633+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.647220281465216,
+        "wer": 0.9866390965484333
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:40:29.371705+00:00",
+      "finished_at": "2026-12-15T16:09:23.197307+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.020454115260634585,
+        "wer": 0.045951376331123166
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:41:24.328048+00:00",
+      "finished_at": "2026-12-15T16:39:47.457228+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.020552267909651527,
+        "wer": 0.05042204366528691
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:41:47.319180+00:00",
+      "finished_at": "2026-12-15T17:01:27.872043+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.18138322682400235,
+        "wer": 0.16542075303477127
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:41:03.905697+00:00",
+      "finished_at": "2026-12-15T16:19:33.564456+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.034240105790119955,
+        "wer": 0.1543849817876156
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:41:55.461046+00:00",
+      "finished_at": "2026-12-15T17:02:22.380592+00:00",
+      "model_revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "inference_settings": {
+        "model": "ibm-granite/granite-docling-v2-500m",
+        "revision": "5c755096c2bda47ca448794fb842f758dd959a58",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "<doclang> [<ocr>]",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "DocLang text with block separators, CDATA and XML entities decoded",
+        "fine_route": "density router"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/danish-fraktur.json"
     }
   ],
   "warnings": [
@@ -36079,18 +36732,18 @@
       "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
       "warnings": [],
       "counts": {
-        "models": 4,
+        "models": 5,
         "datasets": 10,
         "sample_sets": 12,
-        "jobs": 48,
-        "completed": 48,
+        "jobs": 60,
+        "completed": 60,
         "running": 0,
         "pending": 0,
         "failed": 0,
         "blocked": 0,
-        "successful_samples": 25988,
+        "successful_samples": 32485,
         "failed_samples": 0,
-        "recorded_samples": 25988
+        "recorded_samples": 32485
       }
     }
   ]

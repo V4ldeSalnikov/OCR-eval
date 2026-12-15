@@ -1,0 +1,14 @@
+{
+  "line-recognition/danish-typewritten": {"samples": 1000, "fine": 0, "activeSum": 389978370000},
+  "line-recognition/historical-danish": {"samples": 1000, "fine": 0, "activeSum": 389978370000},
+  "line-recognition/modern-danish": {"samples": 977, "fine": 0, "activeSum": 381008867490},
+  "line-recognition/norhand": {"samples": 1000, "fine": 0, "activeSum": 389978370000},
+  "line-recognition/riksarkivet-ood": {"samples": 1000, "fine": 0, "activeSum": 389978370000},
+  "line-recognition/swedish-fraktur": {"samples": 1000, "fine": 0, "activeSum": 389978370000},
+  "page-transcription/danish-fraktur": {"samples": 20, "fine": 0, "activeSum": 7799567400},
+  "page-transcription/historical-danish": {"samples": 100, "fine": 0, "activeSum": 38997837000},
+  "page-transcription/modern-danish": {"samples": 100, "fine": 0, "activeSum": 38997837000},
+  "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "fine": 5, "activeSum": 38808816840},
+  "page-transcription/oj4ocrmt-danish": {"samples": 100, "fine": 60, "activeSum": 36729595080},
+  "page-transcription/oj4ocrmt-swedish": {"samples": 100, "fine": 58, "activeSum": 36805203144}
+}

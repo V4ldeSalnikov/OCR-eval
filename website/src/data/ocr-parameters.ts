@@ -1,4 +1,5 @@
 import type { ParameterCount } from '../lib/ocr-pareto';
+import graniteRoutes from './granite-routes.json' with { type: 'json' };
 import routes from './pleias-routes.json' with { type: 'json' };
 
 // Pinned inference architectures, verified by the scripts in website/scripts.
@@ -9,6 +10,7 @@ const count = (total: number, active: number, revision: string): ParameterCount 
 const onnx = (total: number, active: ParameterCount['active'], revision: string, source: string): ParameterCount =>
   ({ total, active, revision, source });
 export const modelParameters: Record<string, ParameterCount> = {
+  'ibm-granite/granite-docling-v2-500m': { total: 543529218, active: graniteRoutes, revision: '5c755096c2bda47ca448794fb842f758dd959a58' },
   // Hosted model sizes refer to their public architecture, independently of the API version.
   'google/gemma-4-31b-it': { total: 31273086512, active: 29863800368, revision: '842da3794eaa0b77d5f08bae87a17459d91ff475', source: 'config.json' },
   'google/gemma-4-26b-a4b-it': { total: 25805933872, active: 3657125168, revision: '4d7ae4984b7db7de8f8457170b3f1a419ee76d52', source: 'config.json' },
