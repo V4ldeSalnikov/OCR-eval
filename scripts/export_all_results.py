@@ -90,7 +90,19 @@ def public_settings(report):
     fields = SETTINGS
     if report['inference_settings'].get('endpoint') == 'https://openrouter.ai/api/v1/chat/completions':
         fields = fields | {'model', 'temperature', 'max_tokens', 'provider_routing', 'stream'}
-    if report['model'].startswith('PleIAs/'):
+    if report['model'] in {
+        'datalab-to/indra-ocr', 'llamaindex/OCRia-nano-1.0', 'llamaindex/OCRia-nano-1.5',
+        'nvidia/nemotron-ocr-v2', 'ibm-granite/granite-docling-v2-500m', 'PaddlePaddle/PaddleOCR-VL-1.8',
+    }:
+        fields = fields | {'model', 'revision', 'device', 'threads', 'mode', 'math', 'furniture', 'version',
+                           'liteparse', 'ocr_backend', 'output_format', 'keep_headers_footers', 'num_workers',
+                           'quiet', 'continue_on_page_error', 'torch', 'transformers', 'merge_level', 'checkpoint',
+                           'batch_size', 'decode', 'fine_route'}
+    elif report['model'].startswith('Tesseract/'):
+        fields = fields | {'engine', 'language', 'oem', 'psm', 'traineddata_sha256'}
+    elif report['model'] == 'stepfun-ai/GOT-OCR-2.0-hf':
+        fields = fields | {'stop_strings'}
+    elif report['model'].startswith('PleIAs/'):
         fields = fields | PLEIAS_SETTINGS
     elif report['model'].startswith('lightonai/'):
         fields = fields | LIGHTON_SETTINGS

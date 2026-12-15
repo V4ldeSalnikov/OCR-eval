@@ -65,6 +65,24 @@ modelOpenness['qwen/qwen3.8-flash'] = {
     paper: evidence('yes', 'The technical report describes the Flash-Next architecture.', 'https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf'),
   }), reviewed: '2026-12-15',
 };
+for (const [id, revision] of [
+  ['llamaindex/OCRia-nano-1.0', 'fcc83535ef41d3d67684cec5878c29a3d880e976'],
+  ['llamaindex/OCRia-nano-1.5', 'acdb19905831e1ab757e9c52d2c41acdf93ad9e7'],
+  ['datalab-to/indra-ocr', 'a04fa100e778192aa54d040a983983c6d3ee4ce5'],
+]) {
+  const repo = hf(id.startsWith('llamaindex/') ? 'llamaindex/OCRia-nano' : id);
+  modelOpenness[id] = { ...model(repo, {
+    weights: evidence('yes', 'The release provides downloadable ONNX models.', repo + '/tree/' + revision),
+    license: evidence('no', 'Commercial use is subject to additional conditions.', repo + '/blob/' + revision + '/LICENSE'),
+    card: evidence('yes', 'The model card describes the evaluated pipeline.', repo + '/blob/' + revision + '/README.md'),
+  }), reviewed: '2026-12-15' };
+}
+const nemotron = 'nvidia/nemotron-ocr-v2';
+modelOpenness[nemotron] = { ...release(nemotron, 'NVIDIA Open Model License', undefined, {
+  license: evidence('unknown', 'The NVIDIA Open Model License applies. Full compliance with the open license criterion is unverified.',
+    'https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/'),
+}), reviewed: '2026-12-15' };
+
 const lightOnReport = 'https://huggingface.co/blog/lightonai/lightonocr-3';
 for (const version of ['2-1B', '3-0.8B', '3-1B', '3-4B']) {
   const id = `lightonai/LightOnOCR-${version}`;

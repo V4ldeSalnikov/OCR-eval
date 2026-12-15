@@ -46,3 +46,12 @@ export const modelParameters: Record<string, ParameterCount> = {
   'Qwen/Qwen3.5-4B': count(4539265536, 3901207040, '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a'),
   'datalab-to/chandra-ocr-2': count(4539265536, 3901207040, 'af93b47dba1b47b6640c86ccf487ed2260ab9a09'),
 };
+
+// These pipelines choose different readers for each image. Only the total is known.
+export const totalParameters: Record<string, ParameterCount> = {
+  ...modelParameters,
+  'datalab-to/indra-ocr': onnx(16906959, {}, 'a04fa100e778192aa54d040a983983c6d3ee4ce5', 'https://huggingface.co/datalab-to/indra-ocr/tree/a04fa100e778192aa54d040a983983c6d3ee4ce5'),
+  'llamaindex/OCRia-nano-1.0': onnx(8100000, {}, 'fcc83535ef41d3d67684cec5878c29a3d880e976', 'README.md'),
+  'llamaindex/OCRia-nano-1.5': onnx(32000000, {}, 'acdb19905831e1ab757e9c52d2c41acdf93ad9e7', 'README.md'),
+  'nvidia/nemotron-ocr-v2': { total: 83853044, active: {}, revision: '0e83e83f17943524b90afa6c0fd82ac2bc1a40ca', source: 'README.md' },
+};

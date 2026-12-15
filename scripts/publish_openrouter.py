@@ -43,6 +43,8 @@ def row(run_id, name, sample):
     settings = public_settings(report)
     assert settings == state['inference_settings'] == report['inference_settings']
     assert settings['model'] == name
+    if name not in MODELS and name != SOL:
+        assert settings['revision'] == state['model_revision'] == bm['model_revision']
     warnings = {'line-recognition/modern-danish': ['line-crop'],
                 'page-transcription/danish-fraktur': ['fraktur-reference-review']}
     return {
@@ -52,7 +54,7 @@ def row(run_id, name, sample):
         **{k: state[k] for k in ('status', 'completed_samples', 'successful_samples', 'failed_samples',
                                  'corpus_metrics', 'batch_size', 'started_at', 'finished_at', 'model_revision')},
         'inference_settings': settings, 'failure_policy': report['failure_policy'],
-        'usage_info': report['usage_info'], 'estimated_cost_usd': report['estimated_cost_usd'],
+        **({k: report[k] for k in ('usage_info', 'estimated_cost_usd')} if name in MODELS or name == SOL else {}),
         'implementation_sha256': bm['implementation_sha256'], 'warnings': warnings.get(sample['id'], []),
     }
 
@@ -98,6 +100,12 @@ def publish(output):
             'counts': counts(rows, len(ids), len(data['datasets']), len(data['sample_sets'])),
         })
     assert existing <= published and len({m['id'] for m in data['models']}) == len(data['models'])
+    save(data, output)
+
+
+def save(data, output):
+    public = ROOT / 'website/public'
+    catalog = public / 'catalog.json'
     data['generated_at'] = datetime.now(UTC).isoformat()
     data['run'].update(
         id=' + '.join(r['id'] for r in data['source_runs']),
