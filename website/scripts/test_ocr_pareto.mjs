@@ -98,6 +98,13 @@ test('published plot values match existing mean and per-task scores for every be
       }
     }
     assert.match(count.revision, /^[a-f0-9]{40}$/);
-    assert.deepEqual([...new Set(data.results.filter(r => r.model_id === id).map(r => r.model_revision))], [count.revision]);
+    const results = data.results.filter(r => r.model_id === id);
+    if (results[0].inference_settings?.endpoint === 'https://openrouter.ai/api/v1/chat/completions') {
+      // The public architecture commit and the version served by the API are separate identifiers.
+      assert.ok(count.source);
+      assert.ok(results.every(r => r.inference_settings.model === id && r.model_revision.startsWith(id.replace(/-1214$/, ''))));
+    } else {
+      assert.deepEqual([...new Set(results.map(r => r.model_revision))], [count.revision]);
+    }
   }
 });

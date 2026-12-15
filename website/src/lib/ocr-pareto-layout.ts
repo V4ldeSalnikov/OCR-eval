@@ -27,6 +27,12 @@ export function errorScale(points: ParetoPoint[], { top, bottom }: Bounds) {
 }
 
 const shortNames: Record<string, string> = {
+  'DeepSeek-V4.1-Flash-1214': 'DeepSeek V4.1 Flash',
+  'Inkling-2-Mini': 'Inkling 2 Mini',
+  'Inkling-2-Small': 'Inkling 2 Small',
+  'Qwen3.8-Flash': 'Qwen3.8 Flash',
+  'Qwen4-35B-A3B': 'Qwen4 35B A3B',
+  'gemma-4-26B-A4B-it': 'Gemma 4 26B A4B',
   'Pleias-OCR-Handwriting-LM': 'Pleias HW + LM',
   'Pleias-OCR-Handwriting': 'Pleias HW',
   'trocr-base-handwritten-hist-swe-2': 'TrOCR Riksarkivet',
@@ -56,7 +62,14 @@ export function placeLabel(mark: Mark, width: number, height: number, bounds: Bo
   let best: { box: Box; endX: number; endY: number; distance: number; cost: number } | undefined;
   for (const offset of [0, -1, 1, -2, 2, -3, 3, -4, 4]) {
     const row = Math.max(bounds.top, Math.min(bounds.bottom - height, y + offset * height - height / 2));
-    for (const pos of [x + 10, x - 10 - width, x - width / 2, x - width * .25, x - width * .75]) {
+    const positions = [x + 10, x - 10 - width, x - width / 2, x - width * .25, x - width * .75];
+    // On small screens a neighbouring point can block every nearby position.
+    if (bounds.right - bounds.left < 500) {
+      for (const b of occupied) {
+        if (row < b.y + b.h && row + height > b.y) positions.push(b.x + b.w, b.x - width);
+      }
+    }
+    for (const pos of positions) {
       const col = Math.max(bounds.left, Math.min(pos, bounds.right - width));
       if (col + width > bounds.right || occupied.some(b =>
         col < b.x + b.w && col + width > b.x && row < b.y + b.h && row + height > b.y)) continue;

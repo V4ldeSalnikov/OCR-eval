@@ -20,7 +20,7 @@ let currentExample: Example | null = null, requestId = 0;
 const cache = new Map<string, Promise<Example>>();
 const expanded = new Set<string>();
 const percent = (value: number) => `${(100 * value).toFixed(2)}%`;
-const name = (id: string) => id.split('/').slice(1).join('/') || id;
+const name = (id: string) => data.models.find(model => model.id === id)?.name.split('/').at(-1) || id;
 const datasetName = (id: string) => datasetDescriptions[id]?.name ?? id;
 const taskName = inputName;
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {

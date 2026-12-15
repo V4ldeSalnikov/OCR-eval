@@ -48,6 +48,23 @@ export const modelOpenness: Record<string, Openness> = {
   }),
 };
 
+for (const repo of ['Qwen/Qwen4-35B-A3B', 'Qwen/Qwen3.8-27B', 'thinkingmachines/Inkling-2-Mini',
+  'thinkingmachines/Inkling-2-Small', 'google/gemma-4-31B-it', 'google/gemma-4-26B-A4B-it']) {
+  const paper = repo.startsWith('google/') ? 'https://arxiv.org/abs/2607.02770' : undefined;
+  modelOpenness[repo.toLowerCase()] = { ...release(repo, 'Apache-2.0', paper), reviewed: '2026-12-15' };
+}
+modelOpenness['deepseek/deepseek-v4.1-flash-1214'] = {
+  ...release('deepseek-ai/DeepSeek-V4.1-Flash-1214', 'MIT', 'https://arxiv.org/abs/2609.19969'), reviewed: '2026-12-15',
+};
+const flashNext = 'Qwen/Qwen3.8-Flash-Next';
+modelOpenness['qwen/qwen3.8-flash'] = {
+  ...model(hf(flashNext), {
+    weights: evidence('partial', 'The public Flash-Next checkpoint underlies the hosted Flash release. The provider does not identify its exact weights.', hf(flashNext)),
+    license: evidence('no', 'Qwen Community 1.0 requires a separate licence for some commercial uses.', `${hf(flashNext)}/blob/main/LICENSE`),
+    card: evidence('yes', 'The model card describes the relationship between Flash and Flash-Next.', hf(flashNext)),
+    paper: evidence('yes', 'The technical report describes the Flash-Next architecture.', 'https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf'),
+  }), reviewed: '2026-12-15',
+};
 const lightOnReport = 'https://huggingface.co/blog/lightonai/lightonocr-3';
 for (const version of ['2-1B', '3-0.8B', '3-1B', '3-4B']) {
   const id = `lightonai/LightOnOCR-${version}`;
@@ -107,10 +124,13 @@ for (const language of ['dan', 'nor', 'swe']) {
 for (const [id, source] of [
   ['Mistral/mistral-ocr-4-1', 'https://docs.mistral.ai/models/ocr-4-1'],
   ['OpenAI/gpt-6.1-sol', 'https://developers.openai.com/api/docs/models/gpt-6.1-sol'],
+  ['anthropic/claude-sonnet-5.5', 'https://openrouter.ai/anthropic/claude-sonnet-5.5'],
+  ['anthropic/claude-opus-5.5', 'https://openrouter.ai/anthropic/claude-opus-5.5'],
 ]) {
   modelOpenness[id] = model(source, {
     weights: evidence('no', 'Distributed as a hosted service, without a public model-weight download.', source),
     license: evidence('no', 'API access does not provide an open license to model weights.', source),
     card: evidence('yes', 'Public model documentation describes capabilities and API usage.', source),
   });
+  if (source.startsWith('https://openrouter.ai/')) modelOpenness[id].reviewed = '2026-12-15';
 }

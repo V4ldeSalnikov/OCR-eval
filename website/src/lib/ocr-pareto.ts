@@ -35,5 +35,6 @@ export function paretoPoints(data: Snapshot, samples: SampleSet[], metric: Metri
 }
 
 export function formatParameters(value: number): string {
+  if (value >= 1e12) return `${+(value / 1e12).toPrecision(3)}T`;
   return value >= 1e9 ? `${+(value / 1e9).toPrecision(3)}B` : `${+(value / 1e6).toPrecision(3)}M`;
 }

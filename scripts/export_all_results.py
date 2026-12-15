@@ -88,6 +88,8 @@ def public_settings(report):
     if report.get('inference_settings') is None:
         return None
     fields = SETTINGS
+    if report['inference_settings'].get('endpoint') == 'https://openrouter.ai/api/v1/chat/completions':
+        fields = fields | {'model', 'temperature', 'max_tokens', 'provider_routing', 'stream'}
     if report['model'].startswith('PleIAs/'):
         fields = fields | PLEIAS_SETTINGS
     elif report['model'].startswith('lightonai/'):
@@ -111,11 +113,15 @@ def export(snapshot_path, output, ocr_root=ROOT):
         sample = samples[row['sample_set_id']]
         dataset_id = sample['dataset_id']
         run = ocr_root / 'runs' / row['run_id']
-        folder = results_dir(run) / row['model_id'].replace('/', '--') / sample['id']
+        # The original GPT entry uses OpenAI/ while OpenRouter uses openai/.
+        model = row['model_id']
+        if model == 'OpenAI/gpt-6.1-sol' and (row.get('inference_settings') or {}).get('model') == 'openai/gpt-6.1-sol':
+            model = 'openai/gpt-6.1-sol'
+        folder = results_dir(run) / model.replace('/', '--') / sample['id']
         raw = read(folder / 'report.json')
         state = read(folder / 'status.json')
         assert state['status'] == 'completed'
-        assert raw['model'] == row['model_id'] and raw['task'] == sample['task']
+        assert raw['model'] == model and raw['task'] == sample['task']
         assert raw['benchmark']['sample_manifest_sha256'] == sample['manifest_sha256']
         if sample['id'] not in manifests:
             # Hosted runs reuse the frozen samples from the first local sweep.
@@ -178,6 +184,8 @@ def export(snapshot_path, output, ocr_root=ROOT):
             'cases': cases,
         }
         rel = report_path(*identity)
+        if 'providers' in raw and raw.get('inference_settings', {}).get('endpoint') == 'https://openrouter.ai/api/v1/chat/completions':
+            public.update(providers=raw['providers'], finish_reasons=raw['finish_reasons'])
         write(output / rel, public)
         row['public_report_url'] = f'{REPOSITORY}/blob/main/{rel}'
         published.append({'model_id': row['model_id'], 'run_id': row['run_id'],

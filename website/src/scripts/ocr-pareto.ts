@@ -132,7 +132,8 @@ function draw() {
     modelLink.href = point.model.reference;
     modelLink.title = point.model.name;
     const repo = point.parameters.source ? point.model.reference : `https://huggingface.co/${point.model.id}`;
-    source.href = `${repo}/blob/${point.parameters.revision}/${point.parameters.source ?? 'config.json'}`;
+    source.href = point.parameters.source?.startsWith('https://') ? point.parameters.source
+      : `${repo}/blob/${point.parameters.revision}/${point.parameters.source ?? 'config.json'}`;
     source.textContent = `${formatParameters(point.size)} ${axis} parameters ↗`;
     document.getElementById('size-score')!.textContent = `${percent(point.error)} ${metricLabel()}`;
     for (const [mark, group] of markers) {

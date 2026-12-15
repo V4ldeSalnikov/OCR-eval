@@ -14,6 +14,13 @@ if transformers.__version__ != "5.15.0":
 
 source = (Path(__file__).resolve().parents[1] / "src/data/ocr-parameters.ts").read_text()
 records = re.findall(r"'([^']+)': count\((\d+), (\d+), '([a-f0-9]+)'\)", source)
+for model_id, total, active, revision in re.findall(
+    r"'([^']+)': \{ total: (\d+), active: (\d+), revision: '([a-f0-9]+)', source: 'config.json' \}", source
+):
+    repo = {'google/gemma-4-31b-it': 'google/gemma-4-31B-it',
+            'google/gemma-4-26b-a4b-it': 'google/gemma-4-26B-A4B-it',
+            'qwen/qwen3.8-27b': 'Qwen/Qwen3.8-27B'}[model_id]
+    records.append((repo, total, active, revision))
 if not records:
     raise RuntimeError("No parameter records found.")
 for model_id, expected_total, expected_active, revision in records:
@@ -27,6 +34,10 @@ for model_id, expected_total, expected_active, revision in records:
     total = sum(p.numel() for p in model.parameters())
     active = sum(p.numel() for name, p in model.named_parameters()
                  if id(p) not in embeddings and not name.startswith(("model.audio_tower.", "model.embed_audio.")))
+    if model_id == 'google/gemma-4-26B-A4B-it':
+        text = config.text_config
+        unused = text.num_experts - text.top_k_experts
+        active -= unused * text.num_hidden_layers * 3 * text.hidden_size * text.moe_intermediate_size
     assert (total, active) == (int(expected_total), int(expected_active)), model_id
     print(f"{model_id}: {active:,} active / {total:,} total")
     del model

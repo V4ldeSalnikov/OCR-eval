@@ -9,6 +9,15 @@ const count = (total: number, active: number, revision: string): ParameterCount 
 const onnx = (total: number, active: ParameterCount['active'], revision: string, source: string): ParameterCount =>
   ({ total, active, revision, source });
 export const modelParameters: Record<string, ParameterCount> = {
+  // Hosted model sizes refer to their public architecture, independently of the API version.
+  'google/gemma-4-31b-it': { total: 31273086512, active: 29863800368, revision: '842da3794eaa0b77d5f08bae87a17459d91ff475', source: 'config.json' },
+  'google/gemma-4-26b-a4b-it': { total: 25805933872, active: 3657125168, revision: '4d7ae4984b7db7de8f8457170b3f1a419ee76d52', source: 'config.json' },
+  'qwen/qwen3.8-27b': { total: 27356728560, active: 26082675952, revision: '37561816e66b5b9153b1b64c10968c18c1e6f4a0', source: 'config.json' },
+  'qwen/qwen4-35b-a3b': { total: 55e9, active: 3e9, revision: 'c93e56b88723044caa5fb44d752795e41f7a0cc8', source: 'README.md' },
+  'qwen/qwen3.8-flash': { total: 176e9, active: 6e9, revision: '812d96e10a0dd82b69d749e68693698cf6c36daa', source: 'README.md' },
+  'thinkingmachines/inkling-2-mini': { total: 26.4e9, active: 3.4e9, revision: '5703cc202c340ac1bfcaa761345d5fd4cfc1d21c', source: 'README.md' },
+  'thinkingmachines/inkling-2-small': { total: 594e9, active: 17e9, revision: '885d78bfca61a7e9a498e33cfa7ad35850533b8c', source: 'README.md' },
+  'deepseek/deepseek-v4.1-flash-1214': { total: 748e9, active: 16e9, revision: '1589ebaad349c28fa53ee02584ff0b48c1728522', source: 'https://arxiv.org/pdf/2609.19969#page=7' },
   // Both CPU pipelines register the same 14 graphs. The subset used varies by input.
   'PleIAs/Pleias-OCR': onnx(28351096, routes['PleIAs/Pleias-OCR'], '2010e19f4e1170e61820103093d3b907c6cfd978', 'pleias_ocr/engine.py'),
   'PleIAs/Pleias-OCR-Extended': onnx(28351096, routes['PleIAs/Pleias-OCR-Extended'], '89b7dcc8c88b5629c1a276e2a4e3523aaa532d1c', 'pleias_ocr/engine.py'),

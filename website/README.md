@@ -27,15 +27,17 @@ To publish the completed reports from the local frozen runs, from the evaluator 
 
 ```sh
 python scripts/publish_lighton_pleias.py --output ../resultsScandiOCReval
+python scripts/publish_openrouter.py --output ../resultsScandiOCReval
 ```
 
-This adds four LightOnOCR and four Pleias configurations to the current catalogue.
+This adds LightOnOCR, Pleias and complete OpenRouter evaluations to the current catalogue.
+GPT-6.1 Sol keeps its original 11 reports and gains the OpenRouter Danish Fraktur result.
 It verifies saved references, sample counts and scores, exports public fields, and
 updates the report links in the website catalogue and exports the examples. It
 preserves the archived v1 task lists and snapshot. The website uses the current
 task lists in `allBenchmarks`, with Danish Fraktur included in the main and Danish
 tables. It does not run model inference. To rebuild from the archived v1 snapshot,
-run `python scripts/publish_danish_fraktur.py` first, then the command above.
+run `python scripts/publish_danish_fraktur.py` first, then both commands above.
 The scripts in `website/scripts/` rebuild aggregate snapshots and the example gallery
 from the original local runs; use `--help` for their arguments.
 
