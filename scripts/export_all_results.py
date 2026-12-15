@@ -97,7 +97,7 @@ def public_settings(report):
         fields = fields | {'model', 'revision', 'device', 'threads', 'mode', 'math', 'furniture', 'version',
                            'liteparse', 'ocr_backend', 'output_format', 'keep_headers_footers', 'num_workers',
                            'quiet', 'continue_on_page_error', 'torch', 'transformers', 'merge_level', 'checkpoint',
-                           'batch_size', 'decode', 'fine_route'}
+                           'batch_size', 'decode', 'fine_route', 'use_cache'}
     elif report['model'].startswith('Tesseract/'):
         fields = fields | {'engine', 'language', 'oem', 'psm', 'traineddata_sha256'}
     elif report['model'] == 'stepfun-ai/GOT-OCR-2.0-hf':

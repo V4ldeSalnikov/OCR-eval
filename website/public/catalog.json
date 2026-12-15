@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T17:19:18.441798+00:00",
+  "generated_at": "2026-12-15T17:46:11.867685+00:00",
   "run": {
-    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + small_ocr_20261215 + fraktur_completion_20261215",
+    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + fraktur_completion_20261215 + small_ocr_20261215",
     "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e, 7cf539bf56a1244707294b664edd5ec5eea05a98",
     "seed": 20260917,
     "targets": {
@@ -11,18 +11,18 @@
     },
     "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
-      "models": 49,
+      "models": 50,
       "datasets": 10,
       "sample_sets": 12,
-      "jobs": 548,
-      "completed": 548,
+      "jobs": 560,
+      "completed": 560,
       "running": 0,
       "pending": 0,
       "failed": 0,
       "blocked": 0,
-      "successful_samples": 308614,
-      "failed_samples": 2619,
-      "recorded_samples": 311233
+      "successful_samples": 315060,
+      "failed_samples": 2670,
+      "recorded_samples": 317730
     },
     "warnings": []
   },
@@ -668,6 +668,19 @@
       "reference": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
       "license": "Apache-2.0",
       "notes": "OCR-only DocLang output converted to plain text.",
+      "warnings": []
+    },
+    {
+      "id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "name": "PaddlePaddle/PaddleOCR-VL 1.8",
+      "supported_tasks": [
+        "line-recognition",
+        "page-transcription"
+      ],
+      "family": "PaddleOCR-VL",
+      "reference": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+      "license": "Apache-2.0",
+      "notes": "Standalone recognizer with the OCR prompt, without a separate layout detector.",
       "warnings": []
     }
   ],
@@ -33570,6 +33583,721 @@
       "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/meta--muse-wonder/page-transcription/danish-fraktur.json"
     },
     {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "stepfun-ai/GOT-OCR-2.0-hf",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:08:24.250984+00:00",
+      "finished_at": "2026-12-15T16:13:20.289716+00:00",
+      "model_revision": "d3017ef2c2c1395888c8d635c5e0508bcb0ac78d",
+      "corpus_metrics": {
+        "cer": 0.7821384717105885,
+        "wer": 2.7789296721770804
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/got_ocr2.py": "3c499d746fa71ad3b316e9b69b0d947b1e76688fadbbc952773d0cfb17af1f24",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "stop_strings": "<|im_end|>",
+        "model_revision": "d3017ef2c2c1395888c8d635c5e0508bcb0ac78d",
+        "dtype": "torch.bfloat16"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/stepfun-ai--GOT-OCR-2.0-hf/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Qwen/Qwen2-VL-2B-Instruct",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:13:48.417282+00:00",
+      "finished_at": "2026-12-15T16:18:35.105770+00:00",
+      "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+      "corpus_metrics": {
+        "cer": 0.4665155379238689,
+        "wer": 1.3289436817035585
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/qwen2_vl.py": "7d7493216d48c9b6decfbbf5534c25699b1be9fc390370b8ad1ada66e6d4d139",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "max_pixels": 3211264,
+        "min_pixels": 3136,
+        "image_patch_size": 14,
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "dtype": "torch.bfloat16",
+        "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return ONLY the text from the image. Preserve line breaks. Do not include coordinates, bounding boxes, labels, or explanations.",
+        "user_prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks and output text only."
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Qwen--Qwen2-VL-2B-Instruct/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:19:01.838601+00:00",
+      "finished_at": "2026-12-15T16:22:45.955612+00:00",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "corpus_metrics": {
+        "cer": 0.036412581467837914,
+        "wer": 0.16699355561782012
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/qwen3_vl.py": "ddd8d8e3bbc2b83635ef9ffc906c1fdeb6a23d3eb701f13d929b003ec21da500",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "max_pixels": 4194304,
+        "min_pixels": 65536,
+        "image_patch_size": 16,
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "dtype": "torch.bfloat16",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return ONLY the text from the image. Preserve line breaks. Do not include coordinates, bounding boxes, labels, or explanations.",
+        "user_prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks and output text only."
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Qwen--Qwen3-VL-2B-Instruct/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:23:18.666841+00:00",
+      "finished_at": "2026-12-15T16:28:20.726929+00:00",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "corpus_metrics": {
+        "cer": 0.052422782657976764,
+        "wer": 0.20453908657887362
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/qwen3_vl.py": "ddd8d8e3bbc2b83635ef9ffc906c1fdeb6a23d3eb701f13d929b003ec21da500",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "max_pixels": 4194304,
+        "min_pixels": 65536,
+        "image_patch_size": 16,
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "dtype": "torch.bfloat16",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return ONLY the text from the image. Preserve line breaks. Do not include coordinates, bounding boxes, labels, or explanations.",
+        "user_prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks and output text only."
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Qwen--Qwen3-VL-4B-Instruct/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "google/gemma-4-E2B-it",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:29:01.731042+00:00",
+      "finished_at": "2026-12-15T16:35:27.839490+00:00",
+      "model_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+      "corpus_metrics": {
+        "cer": 0.03282327382639086,
+        "wer": 0.15130288596245448
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "model_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+        "dtype": "torch.bfloat16",
+        "attention_implementation": "sdpa",
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "chat_template_options": {
+          "enable_thinking": false
+        },
+        "prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks. Return only the original text, without explanation or translation.",
+        "image_options": {
+          "max_soft_tokens": 1120
+        },
+        "image_processor": {
+          "do_convert_rgb": true,
+          "do_normalize": false,
+          "do_rescale": true,
+          "do_resize": true,
+          "image_mean": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "image_processor_type": "Gemma4ImageProcessor",
+          "image_seq_length": 280,
+          "image_std": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_soft_tokens": 280,
+          "patch_size": 16,
+          "pooling_kernel_size": 3,
+          "resample": 3,
+          "rescale_factor": 0.00392156862745098
+        },
+        "eos_token_id": [
+          1,
+          106,
+          50
+        ],
+        "postprocessing": "none"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemma-4-E2B-it/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "google/gemma-3-4b-it",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:36:02.346230+00:00",
+      "finished_at": "2026-12-15T16:41:34.976079+00:00",
+      "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "corpus_metrics": {
+        "cer": 0.04264664210824596,
+        "wer": 0.1602689829083777
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+        "dtype": "torch.bfloat16",
+        "attention_implementation": "sdpa",
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "chat_template_options": {},
+        "prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks. Return only the original text, without explanation or translation.",
+        "image_options": {
+          "do_pan_and_scan": true,
+          "pan_and_scan_min_crop_size": 256,
+          "pan_and_scan_max_num_crops": 2,
+          "pan_and_scan_min_ratio_to_activate": 1.2
+        },
+        "image_processor": {
+          "do_convert_rgb": null,
+          "do_normalize": true,
+          "do_rescale": true,
+          "do_resize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_processor_type": "Gemma3ImageProcessor",
+          "image_seq_length": 256,
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "resample": 2,
+          "rescale_factor": 0.00392156862745098,
+          "size": {
+            "height": 896,
+            "width": 896
+          }
+        },
+        "eos_token_id": [
+          1,
+          106
+        ],
+        "postprocessing": "none"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemma-3-4b-it/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:43:22.942972+00:00",
+      "finished_at": "2026-12-15T17:10:43.389405+00:00",
+      "model_revision": "482adb537c021c86670beed01cd58990d01e72e4",
+      "corpus_metrics": {
+        "cer": 6.647208841031453,
+        "wer": 8.952367609974782
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "model_revision": "482adb537c021c86670beed01cd58990d01e72e4",
+        "dtype": "torch.bfloat16",
+        "attention_implementation": "sdpa",
+        "max_new_tokens": 4096,
+        "do_sample": false,
+        "chat_template_options": {},
+        "prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks. Return only the original text, without explanation or translation.",
+        "image_options": {},
+        "image_processor": {
+          "do_convert_rgb": true,
+          "do_image_splitting": true,
+          "do_normalize": true,
+          "do_pad": true,
+          "do_rescale": true,
+          "do_resize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_processor_type": "SmolVLMImageProcessor",
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_image_size": {
+            "longest_edge": 384
+          },
+          "resample": 1,
+          "rescale_factor": 0.00392156862745098,
+          "size": {
+            "longest_edge": 1536
+          },
+          "video_sampling": {
+            "fps": 1,
+            "max_frames": 64,
+            "video_size": {
+              "longest_edge": 384
+            }
+          }
+        },
+        "eos_token_id": 49279,
+        "postprocessing": "none"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/HuggingFaceTB--SmolVLM2-2.2B-Instruct/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "datalab-to/chandra-ocr-2",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T17:11:24.028681+00:00",
+      "finished_at": "2026-12-15T17:19:00.101635+00:00",
+      "model_revision": "af93b47dba1b47b6640c86ccf487ed2260ab9a09",
+      "corpus_metrics": {
+        "cer": 0.02295267781241145,
+        "wer": 0.11347716447184085
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/chandra_ocr.py": "6e21f6f8f57d93c692bb72b1e38da83f521979f0de332614c469a04038762699",
+        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
+        "models/models_implementations/chandra_prompt.txt": "6ba07cb9c8f01f3f375aea19204eb797582a6560aa5f84b82b7f30bd425129f5",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "model_revision": "af93b47dba1b47b6640c86ccf487ed2260ab9a09",
+        "dtype": "torch.bfloat16",
+        "attention_implementation": "sdpa",
+        "max_new_tokens": 6144,
+        "do_sample": false,
+        "chat_template_options": {},
+        "prompt": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+        "image_options": {
+          "size": {
+            "longest_edge": 2097152,
+            "shortest_edge": 65536
+          }
+        },
+        "image_processor": {
+          "size": {
+            "longest_edge": 16777216,
+            "shortest_edge": 65536
+          },
+          "data_format": "channels_first",
+          "do_convert_rgb": true,
+          "do_normalize": true,
+          "do_rescale": true,
+          "do_resize": true,
+          "image_mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "image_processor_type": "Qwen2VLImageProcessor",
+          "image_std": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "merge_size": 2,
+          "patch_size": 16,
+          "resample": 3,
+          "rescale_factor": 0.00392156862745098,
+          "temporal_patch_size": 2
+        },
+        "eos_token_id": [
+          248044,
+          248046
+        ],
+        "postprocessing": "chandra_html_text_v1_exclude_image_descriptions"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/datalab-to--chandra-ocr-2/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Tesseract/tessdata_best-dan",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:08:30.839396+00:00",
+      "finished_at": "2026-12-15T16:09:13.445942+00:00",
+      "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "corpus_metrics": {
+        "cer": 0.08085387739680741,
+        "wer": 0.33818996917904176
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/tesseract_adapter.py": "8fa0d3994bc0a517ba91a7b30b9d68a7ef7493b4294d2cd1fb290269f2680d5c",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "engine": "5.4.0",
+        "language": "dan",
+        "oem": 1,
+        "psm": 3,
+        "traineddata_sha256": "28901bf4b58a657b511fddafce4ce245a1f21c5ee075734b479d01ab8d4cb6a5"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Tesseract--tessdata_best-dan/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Tesseract/tessdata_best-nor",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:09:17.493825+00:00",
+      "finished_at": "2026-12-15T16:10:19.942373+00:00",
+      "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "corpus_metrics": {
+        "cer": 0.07825635212997072,
+        "wer": 0.34799663771364525
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/tesseract_adapter.py": "8fa0d3994bc0a517ba91a7b30b9d68a7ef7493b4294d2cd1fb290269f2680d5c",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "engine": "5.4.0",
+        "language": "nor",
+        "oem": 1,
+        "psm": 3,
+        "traineddata_sha256": "451d52ba1559aa1aecf163ccbfdeced2b9605fbd49480f5e8a53ace29b9eb0e7"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Tesseract--tessdata_best-nor/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Tesseract/tessdata_best-swe",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:10:23.910615+00:00",
+      "finished_at": "2026-12-15T16:11:26.978096+00:00",
+      "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "corpus_metrics": {
+        "cer": 0.09790308869368093,
+        "wer": 0.38862426449985993
+      },
+      "implementation_sha256": {
+        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
+        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
+        "models/models_implementations/tesseract_adapter.py": "8fa0d3994bc0a517ba91a7b30b9d68a7ef7493b4294d2cd1fb290269f2680d5c",
+        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "engine": "5.4.0",
+        "language": "swe",
+        "oem": 1,
+        "psm": 3,
+        "traineddata_sha256": "360303308aa5d4a912ac3b3637691152b7532d9bd6e960639db1affb83db7ea9"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Tesseract--tessdata_best-swe/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "fraktur_completion_20261215",
+      "model_id": "Mistral/mistral-ocr-4-1",
+      "sample_set_id": "page-transcription/danish-fraktur",
+      "selected_samples": 20,
+      "target_samples": 20,
+      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "warnings": [
+        "fraktur-reference-review"
+      ],
+      "status": "completed",
+      "completed_samples": 20,
+      "successful_samples": 20,
+      "failed_samples": 0,
+      "batch_size": 1,
+      "started_at": "2026-12-15T16:03:34.836427+00:00",
+      "finished_at": "2026-12-15T16:04:03.114012+00:00",
+      "model_revision": null,
+      "corpus_metrics": {
+        "cer": 0.01364881458392368,
+        "wer": 0.05659848697114037
+      },
+      "implementation_sha256": {
+        "models/models_implementations/mistral_ocr.py": "76443dcad7c944c716f26c4718a8147c57400801eb5eaa6516bf6aa27e821ead",
+        "models/image_encoding.py": "2474045aac6d297b0bc5a583b6add94b91fc5d4289c76ab3d82301f4ed73efa4",
+        "runs/mistral_20261001/run_mistral.py": "29fed7c76150cd09b390459b565d19bf97ba94d46a3ad1de13c77160e28d5b88",
+        "runs/fraktur_completion_20261215/mistral_pages.py": "185767c05329e1b0493ea000d0e189feb19aac389ee7937d2d351ed4715f2c5a",
+        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
+      },
+      "inference_settings": {
+        "model_id": "mistral-ocr-4-1",
+        "endpoint": "https://api.mistral.ai/v1/ocr",
+        "document_type": "image_url",
+        "image_encoding": "RGB PNG base64",
+        "image_resize": null,
+        "include_blocks": false,
+        "include_image_base64": false,
+        "table_format": "provider default",
+        "extract_header": "provider default",
+        "extract_footer": "provider default",
+        "prompt": null,
+        "thinking": "not exposed by OCR endpoint",
+        "output": "raw first-page Markdown",
+        "sdk_version": "2.10.0"
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Mistral--mistral-ocr-4-1/page-transcription/danish-fraktur.json"
+    },
+    {
       "run_id": "small_ocr_20261215",
       "model_id": "datalab-to/indra-ocr",
       "sample_set_id": "line-recognition/norhand",
@@ -36362,350 +37090,44 @@
       "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/ibm-granite--granite-docling-v2-500m/page-transcription/danish-fraktur.json"
     },
     {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "stepfun-ai/GOT-OCR-2.0-hf",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "line-recognition/norhand",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
       "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
+      "completed_samples": 1000,
+      "successful_samples": 1000,
       "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:08:24.250984+00:00",
-      "finished_at": "2026-12-15T16:13:20.289716+00:00",
-      "model_revision": "d3017ef2c2c1395888c8d635c5e0508bcb0ac78d",
       "corpus_metrics": {
-        "cer": 0.7821384717105885,
-        "wer": 2.7789296721770804
+        "cer": 0.27059207307127714,
+        "wer": 0.650595783684693
       },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/got_ocr2.py": "3c499d746fa71ad3b316e9b69b0d947b1e76688fadbbc952773d0cfb17af1f24",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:44:01.478813+00:00",
+      "finished_at": "2026-12-15T16:04:18.209323+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
       "inference_settings": {
-        "max_new_tokens": 4096,
-        "do_sample": false,
-        "stop_strings": "<|im_end|>",
-        "model_revision": "d3017ef2c2c1395888c8d635c5e0508bcb0ac78d",
-        "dtype": "torch.bfloat16"
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/stepfun-ai--GOT-OCR-2.0-hf/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Qwen/Qwen2-VL-2B-Instruct",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:13:48.417282+00:00",
-      "finished_at": "2026-12-15T16:18:35.105770+00:00",
-      "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
-      "corpus_metrics": {
-        "cer": 0.4665155379238689,
-        "wer": 1.3289436817035585
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/qwen2_vl.py": "7d7493216d48c9b6decfbbf5534c25699b1be9fc390370b8ad1ada66e6d4d139",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "max_pixels": 3211264,
-        "min_pixels": 3136,
-        "image_patch_size": 14,
-        "max_new_tokens": 4096,
-        "do_sample": false,
-        "dtype": "torch.bfloat16",
-        "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
-        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return ONLY the text from the image. Preserve line breaks. Do not include coordinates, bounding boxes, labels, or explanations.",
-        "user_prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks and output text only."
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Qwen--Qwen2-VL-2B-Instruct/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:19:01.838601+00:00",
-      "finished_at": "2026-12-15T16:22:45.955612+00:00",
-      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
-      "corpus_metrics": {
-        "cer": 0.036412581467837914,
-        "wer": 0.16699355561782012
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/qwen3_vl.py": "ddd8d8e3bbc2b83635ef9ffc906c1fdeb6a23d3eb701f13d929b003ec21da500",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "max_pixels": 4194304,
-        "min_pixels": 65536,
-        "image_patch_size": 16,
-        "max_new_tokens": 4096,
-        "do_sample": false,
-        "dtype": "torch.bfloat16",
-        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
-        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return ONLY the text from the image. Preserve line breaks. Do not include coordinates, bounding boxes, labels, or explanations.",
-        "user_prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks and output text only."
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Qwen--Qwen3-VL-2B-Instruct/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Qwen/Qwen3-VL-4B-Instruct",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:23:18.666841+00:00",
-      "finished_at": "2026-12-15T16:28:20.726929+00:00",
-      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
-      "corpus_metrics": {
-        "cer": 0.052422782657976764,
-        "wer": 0.20453908657887362
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/qwen3_vl.py": "ddd8d8e3bbc2b83635ef9ffc906c1fdeb6a23d3eb701f13d929b003ec21da500",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "max_pixels": 4194304,
-        "min_pixels": 65536,
-        "image_patch_size": 16,
-        "max_new_tokens": 4096,
-        "do_sample": false,
-        "dtype": "torch.bfloat16",
-        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
-        "system_prompt": "You are an OCR engine. Transcribe all text on the page in natural reading order. Return ONLY the text from the image. Preserve line breaks. Do not include coordinates, bounding boxes, labels, or explanations.",
-        "user_prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks and output text only."
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Qwen--Qwen3-VL-4B-Instruct/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "google/gemma-4-E2B-it",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:29:01.731042+00:00",
-      "finished_at": "2026-12-15T16:35:27.839490+00:00",
-      "model_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
-      "corpus_metrics": {
-        "cer": 0.03282327382639086,
-        "wer": 0.15130288596245448
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "model_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
-        "dtype": "torch.bfloat16",
-        "attention_implementation": "sdpa",
-        "max_new_tokens": 4096,
-        "do_sample": false,
-        "chat_template_options": {
-          "enable_thinking": false
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
         },
-        "prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks. Return only the original text, without explanation or translation.",
-        "image_options": {
-          "max_soft_tokens": 1120
-        },
-        "image_processor": {
-          "do_convert_rgb": true,
-          "do_normalize": false,
-          "do_rescale": true,
-          "do_resize": true,
-          "image_mean": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "image_processor_type": "Gemma4ImageProcessor",
-          "image_seq_length": 280,
-          "image_std": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "max_soft_tokens": 280,
-          "patch_size": 16,
-          "pooling_kernel_size": 3,
-          "resample": 3,
-          "rescale_factor": 0.00392156862745098
-        },
-        "eos_token_id": [
-          1,
-          106,
-          50
-        ],
-        "postprocessing": "none"
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemma-4-E2B-it/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "google/gemma-3-4b-it",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:36:02.346230+00:00",
-      "finished_at": "2026-12-15T16:41:34.976079+00:00",
-      "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
-      "corpus_metrics": {
-        "cer": 0.04264664210824596,
-        "wer": 0.1602689829083777
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "model_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
-        "dtype": "torch.bfloat16",
-        "attention_implementation": "sdpa",
-        "max_new_tokens": 4096,
         "do_sample": false,
-        "chat_template_options": {},
-        "prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks. Return only the original text, without explanation or translation.",
-        "image_options": {
-          "do_pan_and_scan": true,
-          "pan_and_scan_min_crop_size": 256,
-          "pan_and_scan_max_num_crops": 2,
-          "pan_and_scan_min_ratio_to_activate": 1.2
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
         },
-        "image_processor": {
-          "do_convert_rgb": null,
-          "do_normalize": true,
-          "do_rescale": true,
-          "do_resize": true,
-          "image_mean": [
-            0.5,
-            0.5,
-            0.5
-          ],
-          "image_processor_type": "Gemma3ImageProcessor",
-          "image_seq_length": 256,
-          "image_std": [
-            0.5,
-            0.5,
-            0.5
-          ],
-          "resample": 2,
-          "rescale_factor": 0.00392156862745098,
-          "size": {
-            "height": 896,
-            "width": 896
-          }
-        },
-        "eos_token_id": [
-          1,
-          106
-        ],
-        "postprocessing": "none"
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": false
       },
       "failure_policy": {
         "version": "empty_prediction_v1",
@@ -36714,82 +37136,52 @@
         "retry_failed_samples": false,
         "completion": "all_selected_samples_have_an_attempt_record"
       },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/google--gemma-3-4b-it/page-transcription/danish-fraktur.json"
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/line-recognition/norhand.json"
     },
     {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
       "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
+      "completed_samples": 1000,
+      "successful_samples": 1000,
       "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:43:22.942972+00:00",
-      "finished_at": "2026-12-15T17:10:43.389405+00:00",
-      "model_revision": "482adb537c021c86670beed01cd58990d01e72e4",
       "corpus_metrics": {
-        "cer": 6.647208841031453,
-        "wer": 8.952367609974782
+        "cer": 0.010651818676995703,
+        "wer": 0.05806789880718312
       },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:44:00.835474+00:00",
+      "finished_at": "2026-12-15T15:48:17.386243+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
       "inference_settings": {
-        "model_revision": "482adb537c021c86670beed01cd58990d01e72e4",
-        "dtype": "torch.bfloat16",
-        "attention_implementation": "sdpa",
-        "max_new_tokens": 4096,
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
         "do_sample": false,
-        "chat_template_options": {},
-        "prompt": "Transcribe all text on this page in natural reading order. Preserve line breaks. Return only the original text, without explanation or translation.",
-        "image_options": {},
-        "image_processor": {
-          "do_convert_rgb": true,
-          "do_image_splitting": true,
-          "do_normalize": true,
-          "do_pad": true,
-          "do_rescale": true,
-          "do_resize": true,
-          "image_mean": [
-            0.5,
-            0.5,
-            0.5
-          ],
-          "image_processor_type": "SmolVLMImageProcessor",
-          "image_std": [
-            0.5,
-            0.5,
-            0.5
-          ],
-          "max_image_size": {
-            "longest_edge": 384
-          },
-          "resample": 1,
-          "rescale_factor": 0.00392156862745098,
-          "size": {
-            "longest_edge": 1536
-          },
-          "video_sampling": {
-            "fps": 1,
-            "max_frames": 64,
-            "video_size": {
-              "longest_edge": 384
-            }
-          }
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
         },
-        "eos_token_id": 49279,
-        "postprocessing": "none"
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": false
       },
       "failure_policy": {
         "version": "empty_prediction_v1",
@@ -36798,85 +37190,108 @@
         "retry_failed_samples": false,
         "completion": "all_selected_samples_have_an_attempt_record"
       },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/HuggingFaceTB--SmolVLM2-2.2B-Instruct/page-transcription/danish-fraktur.json"
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/line-recognition/danish-typewritten.json"
     },
     {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "datalab-to/chandra-ocr-2",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "line-recognition/modern-danish",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
       "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
+      "completed_samples": 977,
+      "successful_samples": 977,
       "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T17:11:24.028681+00:00",
-      "finished_at": "2026-12-15T17:19:00.101635+00:00",
-      "model_revision": "af93b47dba1b47b6640c86ccf487ed2260ab9a09",
       "corpus_metrics": {
-        "cer": 0.02295267781241145,
-        "wer": 0.11347716447184085
+        "cer": 0.22734292202876608,
+        "wer": 0.5252130681818182
       },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/chandra_ocr.py": "6e21f6f8f57d93c692bb72b1e38da83f521979f0de332614c469a04038762699",
-        "models/models_implementations/hf_vlm.py": "588bd587cc1341b2ae238d95c3e7499397558f1002c69946b1d7ce33c546570b",
-        "models/models_implementations/chandra_prompt.txt": "6ba07cb9c8f01f3f375aea19204eb797582a6560aa5f84b82b7f30bd425129f5",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:44:01.339607+00:00",
+      "finished_at": "2026-12-15T16:03:11.077727+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
       "inference_settings": {
-        "model_revision": "af93b47dba1b47b6640c86ccf487ed2260ab9a09",
-        "dtype": "torch.bfloat16",
-        "attention_implementation": "sdpa",
-        "max_new_tokens": 6144,
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
         "do_sample": false,
-        "chat_template_options": {},
-        "prompt": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
-        "image_options": {
-          "size": {
-            "longest_edge": 2097152,
-            "shortest_edge": 65536
-          }
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
         },
-        "image_processor": {
-          "size": {
-            "longest_edge": 16777216,
-            "shortest_edge": 65536
-          },
-          "data_format": "channels_first",
-          "do_convert_rgb": true,
-          "do_normalize": true,
-          "do_rescale": true,
-          "do_resize": true,
-          "image_mean": [
-            0.5,
-            0.5,
-            0.5
-          ],
-          "image_processor_type": "Qwen2VLImageProcessor",
-          "image_std": [
-            0.5,
-            0.5,
-            0.5
-          ],
-          "merge_size": 2,
-          "patch_size": 16,
-          "resample": 3,
-          "rescale_factor": 0.00392156862745098,
-          "temporal_patch_size": 2
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": false
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 993,
+      "failed_samples": 7,
+      "corpus_metrics": {
+        "cer": 0.5109590745117552,
+        "wer": 0.9259832765562094
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:44:02.143740+00:00",
+      "finished_at": "2026-12-15T16:38:46.785482+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
         },
-        "eos_token_id": [
-          248044,
-          248046
-        ],
-        "postprocessing": "chandra_html_text_v1_exclude_image_descriptions"
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": false
       },
       "failure_policy": {
         "version": "empty_prediction_v1",
@@ -36885,43 +37300,465 @@
         "retry_failed_samples": false,
         "completion": "all_selected_samples_have_an_attempt_record"
       },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/datalab-to--chandra-ocr-2/page-transcription/danish-fraktur.json"
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/line-recognition/riksarkivet-ood.json"
     },
     {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Tesseract/tessdata_best-dan",
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.038331351203000644,
+        "wer": 0.16079545454545455
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:44:02.350742+00:00",
+      "finished_at": "2026-12-15T16:39:37.974264+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": false
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "line-recognition/historical-danish",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 996,
+      "failed_samples": 4,
+      "corpus_metrics": {
+        "cer": 0.4413952104715157,
+        "wer": 0.8505248744865358
+      },
+      "batch_size": 24,
+      "started_at": "2026-12-15T15:44:01.039345+00:00",
+      "finished_at": "2026-12-15T16:01:59.299149+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": false
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/line-recognition/historical-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "page-transcription/modern-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.11701984978540772,
+        "wer": 0.34115742614326183
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:45:54.434806+00:00",
+      "finished_at": "2026-12-15T17:18:58.939007+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": {
+          "default": true,
+          "disabled_for_indices": [
+            0
+          ]
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b",
+        "gpu_cached.py": "51144e8d3d0ee6eeadf76aa80cd7b89758ded281d3fb59cd4db12a536c9db4a1"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/modern-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "page-transcription/historical-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 64,
+      "failed_samples": 36,
+      "corpus_metrics": {
+        "cer": 0.6572761752669927,
+        "wer": 0.8935369280525953
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:45:53.064710+00:00",
+      "finished_at": "2026-12-15T17:18:27.783946+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": {
+          "default": true,
+          "disabled_for_indices": [
+            0
+          ]
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b",
+        "gpu_cached.py": "51144e8d3d0ee6eeadf76aa80cd7b89758ded281d3fb59cd4db12a536c9db4a1"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/historical-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "page-transcription/oj4ocrmt-danish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.02403358543124564,
+        "wer": 0.08738195700221017
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:46:34.113425+00:00",
+      "finished_at": "2026-12-15T17:34:34.642470+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": {
+          "default": true,
+          "disabled_for_indices": [
+            0
+          ]
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b",
+        "gpu_cached.py": "51144e8d3d0ee6eeadf76aa80cd7b89758ded281d3fb59cd4db12a536c9db4a1"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/oj4ocrmt-danish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "page-transcription/oj4ocrmt-swedish",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 100,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.021466393843942007,
+        "wer": 0.08392175959743527
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:46:48.568974+00:00",
+      "finished_at": "2026-12-15T17:42:32.055077+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": {
+          "default": true,
+          "disabled_for_indices": [
+            0
+          ]
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b",
+        "gpu_cached.py": "51144e8d3d0ee6eeadf76aa80cd7b89758ded281d3fb59cd4db12a536c9db4a1"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/oj4ocrmt-swedish.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "sample_set_id": "page-transcription/nasjonalt-vitenarkiv",
+      "selected_samples": 100,
+      "target_samples": 100,
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "status": "completed",
+      "completed_samples": 100,
+      "successful_samples": 97,
+      "failed_samples": 3,
+      "corpus_metrics": {
+        "cer": 0.14051057159206204,
+        "wer": 0.14203415403607433
+      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:46:19.214512+00:00",
+      "finished_at": "2026-12-15T17:26:24.737293+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+      "inference_settings": {
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": {
+          "default": true,
+          "disabled_for_indices": [
+            0
+          ]
+        }
+      },
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b",
+        "gpu_cached.py": "51144e8d3d0ee6eeadf76aa80cd7b89758ded281d3fb59cd4db12a536c9db4a1"
+      },
+      "warnings": [],
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/nasjonalt-vitenarkiv.json"
+    },
+    {
+      "run_id": "small_ocr_20261215",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
       "sample_set_id": "page-transcription/danish-fraktur",
       "selected_samples": 20,
       "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
+      "code_revision": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
       "status": "completed",
       "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:08:30.839396+00:00",
-      "finished_at": "2026-12-15T16:09:13.445942+00:00",
-      "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "successful_samples": 19,
+      "failed_samples": 1,
       "corpus_metrics": {
-        "cer": 0.08085387739680741,
-        "wer": 0.33818996917904176
+        "cer": 0.08104278832530462,
+        "wer": 0.17175679462034182
       },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/tesseract_adapter.py": "8fa0d3994bc0a517ba91a7b30b9d68a7ef7493b4294d2cd1fb290269f2680d5c",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
+      "batch_size": 6,
+      "started_at": "2026-12-15T15:46:53.920507+00:00",
+      "finished_at": "2026-12-15T17:44:01.401452+00:00",
+      "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
       "inference_settings": {
-        "engine": "5.4.0",
-        "language": "dan",
-        "oem": 1,
-        "psm": 3,
-        "traineddata_sha256": "28901bf4b58a657b511fddafce4ce245a1f21c5ee075734b479d01ab8d4cb6a5"
+        "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+        "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.25.0",
+        "prompt": "OCR:",
+        "batch_size": {
+          "line-recognition": 24,
+          "page-transcription": 6
+        },
+        "do_sample": false,
+        "max_new_tokens": {
+          "line-recognition": 1024,
+          "page-transcription": 4096
+        },
+        "decode": "text excluding special tokens",
+        "max_pixels": 1003520,
+        "use_cache": {
+          "default": true,
+          "disabled_for_indices": [
+            0
+          ]
+        }
       },
       "failure_policy": {
         "version": "empty_prediction_v1",
@@ -36930,151 +37767,15 @@
         "retry_failed_samples": false,
         "completion": "all_selected_samples_have_an_attempt_record"
       },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Tesseract--tessdata_best-dan/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Tesseract/tessdata_best-nor",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
+      "implementation_sha256": {
+        "bench.py": "5a67756a5bf29666000aeb4a5bdb58299b19a00829d37c8623d55f9b47fbf397",
+        "gpu.py": "fa5f51cb2b77009ba10f5f042aea23183d5e552d0da1a79235a153841d93e50b",
+        "gpu_cached.py": "51144e8d3d0ee6eeadf76aa80cd7b89758ded281d3fb59cd4db12a536c9db4a1"
+      },
       "warnings": [
         "fraktur-reference-review"
       ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:09:17.493825+00:00",
-      "finished_at": "2026-12-15T16:10:19.942373+00:00",
-      "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
-      "corpus_metrics": {
-        "cer": 0.07825635212997072,
-        "wer": 0.34799663771364525
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/tesseract_adapter.py": "8fa0d3994bc0a517ba91a7b30b9d68a7ef7493b4294d2cd1fb290269f2680d5c",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "engine": "5.4.0",
-        "language": "nor",
-        "oem": 1,
-        "psm": 3,
-        "traineddata_sha256": "451d52ba1559aa1aecf163ccbfdeced2b9605fbd49480f5e8a53ace29b9eb0e7"
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Tesseract--tessdata_best-nor/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Tesseract/tessdata_best-swe",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:10:23.910615+00:00",
-      "finished_at": "2026-12-15T16:11:26.978096+00:00",
-      "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
-      "corpus_metrics": {
-        "cer": 0.09790308869368093,
-        "wer": 0.38862426449985993
-      },
-      "implementation_sha256": {
-        "models/model_interface.py": "fa4d3444c33f6c6fd645d4bbabecac86b4a9cc4e9a5caeac9ca0caf295b4d217",
-        "models/model_meta.py": "73b139e69d68231e7de96a4709ee476a0c9dec3d01c5f8131e365afb6e7b6f10",
-        "models/models_implementations/tesseract_adapter.py": "8fa0d3994bc0a517ba91a7b30b9d68a7ef7493b4294d2cd1fb290269f2680d5c",
-        "runs/fraktur_completion_20261215/worker.py": "98b148b739a83e12a4aa532f54241e6cb42cc9866a8c54034823cedc0cfea2c0",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "engine": "5.4.0",
-        "language": "swe",
-        "oem": 1,
-        "psm": 3,
-        "traineddata_sha256": "360303308aa5d4a912ac3b3637691152b7532d9bd6e960639db1affb83db7ea9"
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Tesseract--tessdata_best-swe/page-transcription/danish-fraktur.json"
-    },
-    {
-      "run_id": "fraktur_completion_20261215",
-      "model_id": "Mistral/mistral-ocr-4-1",
-      "sample_set_id": "page-transcription/danish-fraktur",
-      "selected_samples": 20,
-      "target_samples": 20,
-      "code_revision": "7cf539bf56a1244707294b664edd5ec5eea05a98",
-      "warnings": [
-        "fraktur-reference-review"
-      ],
-      "status": "completed",
-      "completed_samples": 20,
-      "successful_samples": 20,
-      "failed_samples": 0,
-      "batch_size": 1,
-      "started_at": "2026-12-15T16:03:34.836427+00:00",
-      "finished_at": "2026-12-15T16:04:03.114012+00:00",
-      "model_revision": null,
-      "corpus_metrics": {
-        "cer": 0.01364881458392368,
-        "wer": 0.05659848697114037
-      },
-      "implementation_sha256": {
-        "models/models_implementations/mistral_ocr.py": "76443dcad7c944c716f26c4718a8147c57400801eb5eaa6516bf6aa27e821ead",
-        "models/image_encoding.py": "2474045aac6d297b0bc5a583b6add94b91fc5d4289c76ab3d82301f4ed73efa4",
-        "runs/mistral_20261001/run_mistral.py": "29fed7c76150cd09b390459b565d19bf97ba94d46a3ad1de13c77160e28d5b88",
-        "runs/fraktur_completion_20261215/mistral_pages.py": "185767c05329e1b0493ea000d0e189feb19aac389ee7937d2d351ed4715f2c5a",
-        "metrics/metrics.py": "e433b4b4c63c4e4ddd8610c04f430c5750099d2215c616095c519ab554f05768"
-      },
-      "inference_settings": {
-        "model_id": "mistral-ocr-4-1",
-        "endpoint": "https://api.mistral.ai/v1/ocr",
-        "document_type": "image_url",
-        "image_encoding": "RGB PNG base64",
-        "image_resize": null,
-        "include_blocks": false,
-        "include_image_base64": false,
-        "table_format": "provider default",
-        "extract_header": "provider default",
-        "extract_footer": "provider default",
-        "prompt": null,
-        "thinking": "not exposed by OCR endpoint",
-        "output": "raw first-page Markdown",
-        "sdk_version": "2.10.0"
-      },
-      "failure_policy": {
-        "version": "empty_prediction_v1",
-        "failed_prediction": "",
-        "corpus_denominator": "all_selected_references",
-        "retry_failed_samples": false,
-        "completion": "all_selected_samples_have_an_attempt_record"
-      },
-      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Mistral--mistral-ocr-4-1/page-transcription/danish-fraktur.json"
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/PaddlePaddle--PaddleOCR-VL-1.8/page-transcription/danish-fraktur.json"
     }
   ],
   "warnings": [
@@ -37437,31 +38138,6 @@
       }
     },
     {
-      "id": "small_ocr_20261215",
-      "git_commit": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
-      "seed": 20260917,
-      "targets": {
-        "line-recognition": 1000,
-        "page-transcription": 100
-      },
-      "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
-      "warnings": [],
-      "counts": {
-        "models": 5,
-        "datasets": 10,
-        "sample_sets": 12,
-        "jobs": 60,
-        "completed": 60,
-        "running": 0,
-        "pending": 0,
-        "failed": 0,
-        "blocked": 0,
-        "successful_samples": 32485,
-        "failed_samples": 0,
-        "recorded_samples": 32485
-      }
-    },
-    {
       "id": "fraktur_completion_20261215",
       "git_commit": "7cf539bf56a1244707294b664edd5ec5eea05a98",
       "seed": null,
@@ -37485,6 +38161,31 @@
         "successful_samples": 240,
         "failed_samples": 0,
         "recorded_samples": 240
+      }
+    },
+    {
+      "id": "small_ocr_20261215",
+      "git_commit": "0b4c471e2b678410c71e5ddba6978c52c78e158e",
+      "seed": 20260917,
+      "targets": {
+        "line-recognition": 1000,
+        "page-transcription": 100
+      },
+      "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
+      "warnings": [],
+      "counts": {
+        "models": 6,
+        "datasets": 10,
+        "sample_sets": 12,
+        "jobs": 72,
+        "completed": 72,
+        "running": 0,
+        "pending": 0,
+        "failed": 0,
+        "blocked": 0,
+        "successful_samples": 38931,
+        "failed_samples": 51,
+        "recorded_samples": 38982
       }
     }
   ]
