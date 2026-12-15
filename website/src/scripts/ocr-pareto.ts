@@ -1,110 +1,191 @@
 import { formatParameters, type ParameterAxis, type ParetoPoint } from '../lib/ocr-pareto';
+import { errorScale, labelName, placeLabel, type Bounds, type Mark } from '../lib/ocr-pareto-layout';
 import type { Metric } from '../lib/ocr-results';
 
 const chart = document.getElementById('size-chart')!;
 const detail = document.getElementById('size-detail')!;
-let points: ParetoPoint[] = [], metric: Metric = 'wer', overall = true, selected: string | null = null;
-let axis: ParameterAxis = 'total';
+const picker = document.getElementById('size-model') as HTMLSelectElement;
+const modelLink = document.getElementById('size-model-link') as HTMLAnchorElement;
+const source = document.getElementById('size-source') as HTMLAnchorElement;
+const measure = document.createElement('canvas').getContext('2d')!;
+let points: ParetoPoint[] = [], allPoints: ParetoPoint[] = [], selected: ParetoPoint | undefined;
+let metric: Metric = 'wer', overall = true, axis: ParameterAxis = 'total';
 const metricLabel = () => `${overall ? 'Mean ' : ''}${metric.toUpperCase()}`;
 const percent = (value: number) => `${(value * 100).toFixed(2)}%`;
+
 function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number>, text = '') {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
   if (text) element.textContent = text;
   return element;
 }
-function html(tag: string, text: string, className = '') {
-  const element = document.createElement(tag); element.textContent = text; element.className = className; return element;
-}
-function select(point: ParetoPoint) {
-  selected = point.model.id;
-  chart.querySelectorAll('[data-model]').forEach(el => {
-    const active = (el as SVGElement).dataset.model === selected;
-    el.classList.toggle('selected', active); el.setAttribute('aria-pressed', String(active));
-  });
-  const name = html('a', point.model.name.split('/').at(-1)!, 'size-model-name') as HTMLAnchorElement;
-  name.href = point.model.reference;
-  const stats = html('dl', '');
-  for (const [label, value] of [
-    [metricLabel(), percent(point.error)], ['Total parameters', formatParameters(point.parameters.total)],
-    ['Active parameters', point.active == null ? 'Unavailable' : formatParameters(point.active)],
-  ]) { const row = html('div', ''); row.append(html('dt', label), html('dd', value)); stats.append(row); }
-  const source = html('a', 'Parameter source ↗') as HTMLAnchorElement;
-  const repo = point.parameters.source ? point.model.reference : `https://huggingface.co/${point.model.id}`;
-  source.href = `${repo}/blob/${point.parameters.revision}/${point.parameters.source ?? 'config.json'}`;
-  source.target = '_blank'; source.rel = 'noreferrer';
-  const method = html('a', 'How parameters are counted →') as HTMLAnchorElement;
-  method.href = '/OCR-eval/methodology/#model-size';
-  detail.replaceChildren(html('span', point.frontier ? 'Pareto frontier' : 'Model details', 'size-detail-label'), name,
-    html('p', point.model.name.split('/')[0], 'size-publisher'), stats, source, method);
-  // Two configurations can have identical coordinates. Keep both selectable.
-  const peers = points.filter(other => other !== point && other.size === point.size);
-  if (peers.length) {
-    const list = html('div', '', 'size-peers');
-    list.append(html('span', 'Same parameter count'));
-    for (const other of peers) {
-      const button = html('button', `${other.model.name.split('/').at(-1)} · ${percent(other.error)}`);
-      button.addEventListener('click', () => select(other));
-      list.append(button);
+
+function drawLabels(layer: SVGGElement, marks: Mark[], bounds: Bounds, focus: Mark) {
+  const width = bounds.right - bounds.left;
+  const compact = width < 500, dense = marks.length > 13;
+  const font = compact ? 11.5 : width < 850 ? 13 : 14;
+  const family = getComputedStyle(chart).fontFamily;
+  const occupied = marks.map(p => ({ x: p.x - 9, y: p.y - 9, w: 18, h: 18 }));
+  // Name the selection and frontier first. Prefer isolated points in dense plots.
+  const space = (p: Mark) => Math.min(...marks.filter(q => q !== p).map(q => Math.hypot(p.x - q.x, p.y - q.y)));
+  const priority = (p: Mark) => p === focus ? 2 : Number(p.models[0].frontier);
+  const ordered = [...marks].sort((a, b) => priority(b) - priority(a) || (dense ? space(b) - space(a) : 0));
+  const links = svg('g', {}), labels = svg('g', {});
+  const placed = new Map<Mark, SVGTextElement>();
+  for (const mark of ordered) {
+    const point = mark.models[0];
+    const important = mark === focus || point.frontier;
+    if (!important && placed.size >= Math.max(6, Math.floor(width / 63))) continue;
+    if (!important && dense && space(mark) < (compact ? 20 : 6)) continue;
+    measure.font = `${point.frontier ? 600 : 400} ${font}px ${family}`;
+    const short = labelName(mark, false);
+    const full = `${labelName(mark, true)} (${formatParameters(point.size)})`;
+    for (const text of compact || dense ? [short] : [full, short]) {
+      const placement = placeLabel(mark, Math.ceil(measure.measureText(text).width) + 10, font + 8, bounds, occupied);
+      if (!placement || (placement.cost > 58 && (!important || text === full))) continue;
+      const { box, distance, endX, endY } = placement;
+      occupied.push(box);
+      const cls = point.frontier ? 'frontier' : '';
+      if (distance > 16 || Math.abs(box.x + box.w / 2 - mark.x) > 30 && Math.abs(endY - mark.y) > 5) {
+        links.append(svg('line', { x1: mark.x, y1: mark.y, x2: endX, y2: endY, class: cls }));
+      }
+      const label = svg('text', { x: box.x + 5, y: box.y + box.h / 2 + font * .34, class: cls, 'font-size': font }, text);
+      labels.append(label);
+      placed.set(mark, label);
+      break;
     }
-    detail.append(list);
   }
+  layer.replaceChildren(links, labels);
+  return placed;
 }
+
 function draw() {
-  if (chart.closest<HTMLElement>('[hidden]')) return;
-  chart.replaceChildren();
+  if (chart.closest('[hidden]') || !chart.clientWidth) return;
+  detail.hidden = !points.length;
   if (!points.length) {
-    chart.append(html('p', 'No models with a verified parameter estimate and a complete score match this selection.', 'message'));
-    detail.replaceChildren(); selected = null; return;
+    const message = document.createElement('p');
+    message.className = 'message';
+    message.textContent = 'No models with a verified parameter estimate and a complete score match this selection.';
+    chart.replaceChildren(message);
+    return;
   }
-  const width = Math.max(280, chart.clientWidth), height = 400;
-  const left = 62, right = width - 24, top = 32, bottom = height - 62;
-  const values = points.map(p => Math.log10(p.size));
-  const min = Math.min(...values), max = Math.max(...values), padding = Math.max(.08, (max - min) * .06);
-  const low = min - padding, high = max + padding;
-  const x = (value: number) => left + (Math.log10(value) - low) / (high - low) * (right - left);
-  const maxError = Math.max(.01, ...points.map(p => p.error));
-  const stepPower = 10 ** Math.floor(Math.log10(maxError * 100 / 4));
-  const step = [1, 2, 5, 10].find(n => n * stepPower >= maxError * 100 / 4)! * stepPower / 100;
-  const ceiling = Math.ceil(maxError / step) * step;
-  const y = (value: number) => bottom - value / ceiling * (bottom - top);
-  const plot = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-label': `${metricLabel()} versus estimated ${axis} parameters. Lower and further left is better.` });
+
+  const width = chart.clientWidth, mobile = width < 540;
+  const height = Math.round(Math.max(360, Math.min(460, width * .39)));
+  const left = mobile ? 35 : 60, right = width - 21, top = mobile ? 34 : 18, bottom = height - 58;
+  const bounds = { left, right, top, bottom };
+  // Search hides markers without changing the axes or the best attainable error at each size.
+  const logs = allPoints.map(p => Math.log10(p.size));
+  const min = Math.min(...logs), max = Math.max(...logs), pad = Math.max(.08, (max - min) * .067);
+  const low = min - pad, high = max + pad;
+  const x = (n: number) => left + (Math.log10(n) - low) / (high - low) * (right - left);
+  const scale = errorScale(allPoints, bounds);
+  const y = (p: ParetoPoint) => scale.y(p.error * 100);
+  const plot = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group',
+    'aria-label': `${metricLabel()} versus ${axis} parameters. Smaller models are left, lower errors are higher up.` });
   const axes = svg('g', { class: 'size-axes', 'aria-hidden': 'true' });
-  for (let value = 0; value <= ceiling + step / 2; value += step) {
-    axes.append(svg('line', { x1: left, y1: y(value), x2: right, y2: y(value) }));
-    axes.append(svg('text', { x: left - 12, y: y(value) + 4, 'text-anchor': 'end' }, `${+(value * 100).toFixed(2)}%`));
+  for (const tick of scale.ticks) {
+    const pos = scale.y(tick);
+    axes.append(svg('line', { x1: left, y1: pos, x2: right, y2: pos }),
+      svg('text', { x: left - 8, y: pos + 4, 'text-anchor': 'end' }, String(+tick.toPrecision(4))));
   }
-  let previous = -Infinity;
-  for (let power = Math.floor(low); power <= Math.ceil(high); power++) for (const factor of [1, 2, 5]) {
-    const value = factor * 10 ** power, position = x(value);
-    if (position < left || position > right || position - previous < 50) continue;
-    axes.append(svg('line', { x1: position, y1: top, x2: position, y2: bottom }));
-    axes.append(svg('text', { x: position, y: bottom + 24, 'text-anchor': 'middle' }, formatParameters(value)));
-    previous = position;
+  const ticks: number[] = [];
+  for (const factor of [1, 5, 2, 3]) for (let power = Math.floor(low); power <= high; power++) {
+    const value = factor * 10 ** power, pos = x(value);
+    if (pos >= left && pos <= right && ticks.every(t => Math.abs(pos - x(t)) >= 55)) ticks.push(value);
   }
-  if (previous === -Infinity) axes.append(svg('text', { x: x(points[0].size), y: bottom + 24, 'text-anchor': 'middle' }, formatParameters(points[0].size)));
-  axes.append(svg('text', { x: left, y: 17, class: 'size-axis-title' }, `${metricLabel()} ↓`));
-  axes.append(svg('text', { x: (left + right) / 2, y: height - 12, 'text-anchor': 'middle', class: 'size-axis-title' }, `${axis === 'total' ? 'Total' : 'Active'} parameters · log scale`));
-  plot.append(axes);
-  const frontier = points.filter(point => point.frontier);
-  if (frontier.length > 1) plot.append(svg('path', {
-    d: frontier.map((p, i) => `${i ? 'H' : 'M'}${x(p.size)}${i ? 'V' : ','}${y(p.error)}`).join(' '), class: 'size-frontier', 'aria-hidden': 'true',
-  }));
-  for (const point of points) {
-    const group = svg('g', { transform: `translate(${x(point.size)},${y(point.error)})`,
-      class: `size-point${point.frontier ? ' frontier' : ''}`, tabindex: '0', role: 'button', 'data-model': point.model.id,
-      'aria-pressed': 'false', 'aria-label': `${point.model.name}, ${percent(point.error)} ${metricLabel()}, ${formatParameters(point.size)} ${axis} parameters${point.frontier ? ', Pareto frontier' : ''}. Show details.` });
-    group.append(svg('circle', { r: 12, class: 'size-hit' }), svg('circle', { r: 5, class: 'size-dot' }));
-    group.addEventListener('mouseenter', () => select(point));
-    group.addEventListener('focus', () => select(point));
-    group.addEventListener('click', () => select(point));
-    group.addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key)) { event.preventDefault(); select(point); } });
+  if (!ticks.length) ticks.push(allPoints[0].size);
+  for (const tick of ticks) {
+    const pos = x(tick);
+    axes.append(svg('line', { x1: pos, y1: top, x2: pos, y2: bottom }),
+      svg('text', { x: pos, y: bottom + 19, 'text-anchor': 'middle' }, formatParameters(tick)));
+  }
+  const title = { class: 'size-axis-title', 'text-anchor': 'middle' };
+  const errorTitle = `${metricLabel()} (%)${scale.log ? ' · log scale' : ''} · lower is better`;
+  axes.append(svg('text', mobile ? { x: 0, y: 15, class: title.class } :
+    { ...title, transform: `translate(13 ${(top + bottom) / 2}) rotate(-90)` }, errorTitle),
+    svg('text', { ...title, x: (left + right) / 2, y: height - 8 }, `${axis === 'total' ? 'Total' : 'Active'} parameters (log scale)`));
+
+  const frontier = allPoints.filter(p => p.frontier);
+  if (frontier.length) {
+    const first = frontier[0];
+    const step = frontier.slice(1).map(p => `H${x(p.size)} V${y(p)}`).join(' ');
+    const d = `M${x(first.size)},${y(first)} ${step} H${right}`;
+    plot.append(svg('path', { d: `${d} V${top} H${x(first.size)} Z`, class: 'size-shade' }));
+    axes.append(svg('path', { d, class: 'size-frontier' }));
+  }
+  const labels = svg('g', { class: 'size-labels', 'aria-hidden': 'true' });
+  plot.append(axes, labels);
+
+  // Exact ties share one marker. The picker always lists every configuration.
+  const marks: Mark[] = [];
+  for (const p of points) {
+    const last = marks.at(-1);
+    if (last && last.models[0].size === p.size && last.models[0].error === p.error) last.models.push(p);
+    else marks.push({ x: x(p.size), y: y(p), models: [p] });
+  }
+  const markers = new Map<Mark, SVGGElement>();
+  let visibleLabels = new Map<Mark, SVGTextElement>();
+  function select(point: ParetoPoint) {
+    selected = point;
+    picker.value = point.model.id;
+    modelLink.href = point.model.reference;
+    modelLink.title = point.model.name;
+    const repo = point.parameters.source ? point.model.reference : `https://huggingface.co/${point.model.id}`;
+    source.href = `${repo}/blob/${point.parameters.revision}/${point.parameters.source ?? 'config.json'}`;
+    source.textContent = `${formatParameters(point.size)} ${axis} parameters ↗`;
+    document.getElementById('size-score')!.textContent = `${percent(point.error)} ${metricLabel()}`;
+    for (const [mark, group] of markers) {
+      const active = mark.models.includes(point);
+      group.classList.toggle('selected', active);
+      group.setAttribute('aria-pressed', String(active));
+      if (active && !visibleLabels.has(mark)) {
+        // Keep labels still during inspection unless the new selection needs space.
+        visibleLabels = drawLabels(labels, marks, bounds, mark);
+        for (const [target, text] of visibleLabels) {
+          text.addEventListener('mouseenter', () => preview(target));
+          text.addEventListener('click', () => activate(target));
+        }
+      }
+    }
+  }
+  function preview({ models }: Mark) {
+    if (!selected || !models.includes(selected)) select(models[0]);
+  }
+  function activate({ models }: Mark) {
+    const index = selected ? models.indexOf(selected) : -1;
+    select(models[(index + 1) % models.length]);
+  }
+  // A nearly identical hollow point must not cover the red frontier marker.
+  for (const mark of [...marks].sort((a, b) => Number(a.models[0].frontier) - Number(b.models[0].frontier))) {
+    const { models } = mark, point = models[0];
+    const names = models.map(p => p.model.name).join(' / ');
+    const label = `${names}, ${percent(point.error)} ${metricLabel()}, ${formatParameters(point.size)} ${axis} parameters${point.frontier ? ', Pareto frontier' : ''}`;
+    const group = svg('g', { class: `size-point${point.frontier ? ' frontier' : ''}`, tabindex: 0, role: 'button',
+      transform: `translate(${mark.x} ${mark.y})`, 'aria-label': label, 'data-model': point.model.id });
+    group.append(svg('title', {}, label), svg('circle', { r: 10, class: 'size-hit' }),
+      svg('circle', { r: mobile ? 4.5 : 5.5, class: 'size-dot' }));
+    group.addEventListener('mouseenter', () => preview(mark));
+    group.addEventListener('focus', () => preview(mark));
+    group.addEventListener('click', () => activate(mark));
+    group.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(mark); }
+    });
     plot.append(group);
+    markers.set(mark, group);
   }
-  chart.append(plot);
-  select(points.find(point => point.model.id === selected) ?? frontier[0] ?? points[0]);
+  chart.replaceChildren(plot);
+  picker.onchange = () => select(points.find(p => p.model.id === picker.value)!);
+  select(selected ?? points[0]);
 }
-export function renderPareto(next: ParetoPoint[], nextMetric: Metric, isOverall: boolean, nextAxis: ParameterAxis) {
-  points = next; metric = nextMetric; overall = isOverall; axis = nextAxis; draw();
+
+export function renderPareto(visible: ParetoPoint[], all: ParetoPoint[], nextMetric: Metric, isOverall: boolean, nextAxis: ParameterAxis) {
+  points = visible; allPoints = all; metric = nextMetric; overall = isOverall; axis = nextAxis;
+  const title = `${overall ? 'Mean ' : ''}${metric === 'wer' ? 'word' : 'character'} error rate vs. model size`;
+  document.getElementById('size-title')!.textContent = title[0].toUpperCase() + title.slice(1);
+  selected = points.find(p => p.model.id === selected?.model.id) ?? points.find(p => p.frontier) ?? points[0];
+  picker.replaceChildren(...[...points].sort((a, b) => a.error - b.error).map(p =>
+    new Option(p.model.name.split('/').at(-1)!, p.model.id)));
+  draw();
 }
 new ResizeObserver(draw).observe(chart);

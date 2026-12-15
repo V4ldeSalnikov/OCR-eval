@@ -15,7 +15,7 @@ const aggregationSelect = element<HTMLSelectElement>('aggregation-select');
 const metricButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-metric]')];
 const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
 const sizeTaskSelect = element<HTMLSelectElement>('size-task');
-const parameterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-parameters]')];
+const parameterSelect = element<HTMLSelectElement>('size-axis');
 let parameterAxis: ParameterAxis = 'total';
 let view: 'table' | 'size' = 'table', sizeTask = 'overall';
 let data: Snapshot, benchmark = benchmarks[0], metric: Metric = 'wer', aggregation: Aggregation = 'mean';
@@ -160,6 +160,7 @@ function render() {
   const showSize = view === 'size';
   element('table-view').hidden = showSize; element('size-view').hidden = !showSize;
   element('aggregation-control').hidden = showSize; element('size-task-control').hidden = !showSize;
+  element('size-axis-control').hidden = !showSize;
   viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
   const groupEnds = new Set([...groups.values()].map(group => group[group.length - 1].id));
   const rows = matrixRows(data, benchmarkSamples, metric, aggregation);
@@ -221,13 +222,13 @@ function render() {
   text('table-status', 'No models match your search.');
   if (showSize) {
     const plotSamples = sizeTask === 'overall' ? samples : samples.filter(sample => sample.id === sizeTask);
-    parameterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.parameters === parameterAxis)));
+    parameterSelect.value = parameterAxis;
     const allPoints = paretoPoints(data, plotSamples, metric, modelParameters, parameterAxis);
     // Search hides points but never promotes a dominated model onto the frontier.
     const plotted = allPoints.filter(point => `${point.model.name} ${point.model.id} ${point.model.family}`.toLowerCase().includes(query));
-    renderPareto(plotted, metric, sizeTask === 'overall', parameterAxis);
+    renderPareto(plotted, allPoints, metric, sizeTask === 'overall', parameterAxis);
     if (sizeTask !== 'overall') text('selection-description', `1 dataset · ${plotSamples[0].task === 'line-recognition' ? 'Cropped lines' : 'Full pages'} · ${metric.toUpperCase()} (%)`);
-    text('size-count', `${plotted.length} models · ${sizeTask === 'overall' ? `Mean ${metric.toUpperCase()}` : metric.toUpperCase()} · Parameter estimates`);
+    text('size-count', `${plotted.length} model${plotted.length === 1 ? '' : 's'}`);
     const unknown = rankModels(data, plotSamples, null, metric).filter(row => !allPoints.some(p => p.model.id === row.model.id));
     element('size-omissions').hidden = !unknown.length;
     text('size-unknown', unknown.map(row => row.model.name).join(' · '));
@@ -262,7 +263,7 @@ async function start() {
   metricButtons.forEach(button => button.addEventListener('click', () => { metric = button.dataset.metric as Metric; render(); saveSelection(true); }));
   viewButtons.forEach(button => button.addEventListener('click', () => { view = button.dataset.view as typeof view; render(); saveSelection(true); }));
   sizeTaskSelect.addEventListener('change', () => { sizeTask = sizeTaskSelect.value; render(); saveSelection(true); });
-  parameterButtons.forEach(button => button.addEventListener('click', () => { parameterAxis = button.dataset.parameters as ParameterAxis; render(); saveSelection(true); }));
+  parameterSelect.addEventListener('change', () => { parameterAxis = parameterSelect.value as ParameterAxis; render(); saveSelection(true); });
   search.addEventListener('input', () => { render(); saveSelection(); });
   window.addEventListener('popstate', restoreSelection);
 }

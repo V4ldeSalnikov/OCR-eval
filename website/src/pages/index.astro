@@ -43,6 +43,9 @@ import '../styles/ocr-matrix.css';
           <select id="aggregation-select"><option value="mean">Mean</option><option value="win-rate">Win rate</option><option value="borda">Borda rank</option></select>
         </div>
         <label class="matrix-select size-task-control" id="size-task-control" hidden><span>Task</span><select id="size-task"><option value="overall">Overall · mean across tasks</option></select></label>
+        <label class="matrix-select" id="size-axis-control" hidden><span>Model size</span><select id="size-axis">
+          <option value="total">Total parameters</option><option value="active">Active parameters</option>
+        </select></label>
         <label class="search-control"><span class="sr-only">Search models</span><input type="search" id="model-search" placeholder="Search models" /></label>
       </div>
       <div class="matrix-context">
@@ -58,13 +61,20 @@ import '../styles/ocr-matrix.css';
       </div>
       <section id="size-view" aria-label="Performance by model size" hidden>
         <div class="size-caption">
-          <div class="metric-switch" role="group" aria-label="Parameter count">
-            <button type="button" data-parameters="total" aria-pressed="true">Total parameters</button>
-            <button type="button" data-parameters="active" aria-pressed="false">Active parameters</button>
-          </div>
+          <h2 id="size-title"></h2>
           <div class="size-legend"><span><i class="frontier"></i>Pareto frontier</span><span><i></i>Other models</span></div>
         </div>
-        <div class="size-layout"><div id="size-chart"></div><aside id="size-detail" aria-label="Selected model details" aria-live="polite"></aside></div>
+        <div id="size-chart"></div>
+        <div id="size-detail" hidden>
+          <div class="size-choice">
+            <select id="size-model" aria-label="Inspect model"></select>
+            <a id="size-model-link" target="_blank" rel="noreferrer" aria-label="Open model page" title="Open model page">↗</a>
+          </div>
+          <div class="size-stats" aria-live="polite">
+            <a id="size-source" target="_blank" rel="noreferrer" title="Parameter source"></a>
+            <strong id="size-score"></strong>
+          </div>
+        </div>
         <div class="size-footer"><span id="size-count"></span><a href="/OCR-eval/methodology/#model-size">About parameter estimates →</a></div>
         <details class="size-omissions" id="size-omissions"><summary>Models without parameter estimates</summary><p id="size-unknown"></p></details>
       </section>
