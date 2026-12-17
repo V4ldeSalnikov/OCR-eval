@@ -15,6 +15,7 @@ class OCROutput:
     Data class for output of OCR
     """
     text : str
+    inference: dict | None = None
 
 class OCRModel(ABC):
 

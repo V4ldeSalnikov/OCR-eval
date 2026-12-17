@@ -61,6 +61,25 @@ are included in the Danish and Scandinavian OCR benchmarks.
 
 Tesseract models also require [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) and the relevant language data. Hosted models require the provider's API credentials.
 
+## OpenRouter
+
+Set `OPENROUTER_API_KEY` in your environment. Use the exact [OpenRouter model ID](models/openrouter_catalog.py) with `--model`. Each image is sent to the provider and may incur a charge.
+
+```sh
+uv run main.py --model qwen/qwen4-max --dataset norhand --task line-recognition --max-examples 2 --batch-size 1
+```
+
+To rerun a published evaluation, download its JSON from [the results repository](https://github.com/V4ldeSalnikov/resultsScandiOCReval/tree/main/reports). For the example below, save [Qwen4 Max on Danish Fraktur](https://raw.githubusercontent.com/V4ldeSalnikov/resultsScandiOCReval/main/reports/qwen--qwen4-max/page-transcription/danish-fraktur.json) as `danish-fraktur.json`.
+
+```sh
+uv run main.py --model qwen/qwen4-max --task page-transcription --dataset danish-fraktur --sample-report danish-fraktur.json --max-examples 20 --batch-size 1
+```
+
+`--sample-report` selects examples in report order and checks image hashes and reference texts before inference. Set `--max-examples` to the report's `selected_samples` for the whole task. Scores can change as hosted models and providers change.
+
+- **Gemini 4 Neon** reuses the recorded provider order for published samples. New samples use Google AI Studio and its Flex endpoint.
+- **GPT-6.1 Sol** used `openai/gpt-6.1-sol` through OpenRouter for Danish Fraktur. The other eleven tasks used `OpenAI/gpt-6.1-sol` directly with `OPENAI_API_KEY`. The two IDs are case-sensitive.
+
 ## Results
 
 After evaluation, scores are printed in the terminal and a timestamped JSON report is saved in `runs/`. Each report contains the reference text, model prediction, and character and word error rates (CER/WER) for every example, plus scores for the whole evaluation. Lower error rates are better.
@@ -68,7 +87,7 @@ After evaluation, scores are printed in the terminal and a timestamped JSON repo
 On Danish and Swedish Fraktur, scoring treats long s (`ſ`) as `s` in both the
 reference and prediction. Reports preserve the original text.
 
-These commands use the first requested examples from the dataset. The published leaderboard uses fixed evaluation samples; see the [methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/#sampling) for details.
+Without `--sample-report`, the CLI takes the first examples from the dataset. The [methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/#sampling) describes how the leaderboard samples were selected.
 
 ## Website
 

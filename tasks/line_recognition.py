@@ -1,7 +1,6 @@
 from collections.abc import Iterable
-from itertools import islice
 
-from pydantic_evals import Case, Dataset
+from pydantic_evals import Case
 
 from metrics.metrics import cer, wer
 from models.model_interface import OCRInput
@@ -20,20 +19,6 @@ class LineRecognitionTask(OCRTask):
 
     def __init__(self, margin: int = 2):
         self.margin = margin
-
-    def build_dataset(
-        self,
-        source: OCRDatasetSource,
-        max_examples: int | None = None,
-    ) -> Dataset:
-        cases = self._build_cases(source)
-        if max_examples is not None:
-            cases = islice(cases, max_examples)
-
-        return Dataset(
-            name=source.id,
-            cases=list(cases),
-        )
 
     def _build_cases(self, source: OCRDatasetSource) -> Iterable[Case]:
         if isinstance(source, LineDatasetSource):

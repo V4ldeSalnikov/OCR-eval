@@ -23,6 +23,7 @@ def build_evaluation_report(
             "name": case.name,
             "reference": case.expected_output,
             "prediction": output.text,
+            **({"inference": output.inference} if output.inference is not None else {}),
             **task.calculate_metrics(prediction, reference),
             "metadata": case.metadata,
         }
