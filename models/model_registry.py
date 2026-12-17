@@ -1,7 +1,9 @@
 from models.model_meta import ModelMeta
 from models.models_implementations import (
     anthropic_vision,
+    chandra_ocr,
     easyocr_adapter,
+    gemma3,
     gemma4,
     glm_ocr,
     got_ocr2,
@@ -15,6 +17,7 @@ from models.models_implementations import (
     qwen2_vl,
     qwen3_vl,
     qwen3_5,
+    smolvlm,
     tesseract_adapter,
     transkribus,
     trocr,
@@ -23,7 +26,9 @@ from typing import Any
 
 model_modules = [
     anthropic_vision,
+    chandra_ocr,
     easyocr_adapter,
+    gemma3,
     gemma4,
     glm_ocr,
     got_ocr2,
@@ -36,6 +41,7 @@ model_modules = [
     qwen3_vl,
     qwen2_vl,
     qwen3_5,
+    smolvlm,
     tesseract_adapter,
     transkribus,
     trocr,

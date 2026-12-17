@@ -12,6 +12,7 @@ dependencies = [
     "huggingface-hub==1.28.0",
     "jiwer==4.0.0",
     "mistralai==2.10.0",
+    "num2words==0.5.14",
     "numpy==2.5.2",
     "onnxruntime==1.32.0",
     "opencv-python-headless==5.0.0.93",
