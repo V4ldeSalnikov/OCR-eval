@@ -22,7 +22,7 @@ class PageTranscriptionTask(OCRTask):
             for page in document.pages:
                 yield Case(
                     name=page.name,
-                    inputs=OCRInput(image=page.image),
+                    inputs=OCRInput(image=page.image, source_bytes=page.source_bytes),
                     expected_output=page.text,
                     metadata={**document.metadata, **page.metadata},
                 )

@@ -47,6 +47,29 @@ These models support both `line-recognition` and `page-transcription`.
 - `lightonai/LightOnOCR-3-1B`
 - `lightonai/LightOnOCR-3-4B`
 
+## Small OCR models
+
+All eight models support lines and pages. Add the options in the second column between `uv run` and `main.py`. The two batch sizes are the published settings for lines and pages, respectively.
+
+| Model ID | Additional uv options | Device | Batch sizes |
+| --- | --- | --- | --- |
+| `datalab-to/indra-ocr` | `--with indra-ocr==1.2.0` | CPU | 1 / 1 |
+| `llamaindex/OCRia-nano-1.0` | `--with liteparse==2.22.0` | CPU | 1 / 1 |
+| `llamaindex/OCRia-nano-1.5` | `--with liteparse==2.24.0` | CPU | 1 / 1 |
+| `ibm-granite/granite-docling-v2-500m` | `--with transformers==5.25.0` | CUDA | 24 / 6 |
+| `PaddlePaddle/PaddleOCR-VL-1.8` | `--with transformers==5.25.0` | CUDA | 24 / 6 |
+| `Yesianrohn/OpenOCRv2-CTC` | None | CUDA | 32 / 1 |
+| `Yesianrohn/OpenOCRv2-AR` | None | CUDA | 32 / 1 |
+| `nvidia/nemotron-ocr-v2` | `--with shapely==2.2.0 --with ninja==1.13.2 --with setuptools==80.9.0` | CUDA | 8 / 2 |
+
+```sh
+uv run --with liteparse==2.24.0 main.py --model llamaindex/OCRia-nano-1.5 --dataset danish-fraktur --task page-transcription --max-examples 1 --batch-size 1
+```
+
+OpenOCRv2 and Nemotron load code from pinned Hugging Face revisions. Nemotron compiles a native extension on first use. Install a matching CUDA toolkit and C++ compiler. On Windows, run from the x64 Native Tools Command Prompt for Visual Studio. Set `MAX_JOBS=2` to limit compiler memory use.
+
+The published GPU runs used different environments. Check the report for the exact library versions. In particular, Nemotron and OpenOCRv2 used PyTorch 2.9.1 with CUDA 12.8.
+
 ## Tesseract
 
 Install [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) and the language data for the model you select.
