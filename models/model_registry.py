@@ -8,6 +8,7 @@ from models.models_implementations import (
     lighton_ocr,
     mistral_ocr,
     openai_vision,
+    openrouter,
     paddleocr_vl,
     pleias_handwriting,
     pleias_ocr,
@@ -40,7 +41,7 @@ model_modules = [
     trocr,
 ]
 
-MODEL_REGISTRY = {}
+MODEL_REGISTRY = {model.name: model for model in openrouter.registered_models()}
 
 for module in model_modules:
     for mdl in vars(module).values():

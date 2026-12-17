@@ -4,6 +4,7 @@ from argparse import (
     ArgumentTypeError,
     Namespace,
 )
+from pathlib import Path
 
 from models.model_registry import MODEL_REGISTRY
 from ocr_datasets.dataset_registry import DATASET_REGISTRY
@@ -45,6 +46,12 @@ def parse_args() -> Namespace:
         type=positive_integer,
         default=2,
         help="Inference batch size.",
+    )
+    parser.add_argument(
+        "--match-samples-from",
+        metavar="REPORT.json",
+        type=Path,
+        help="Evaluate the same examples in the same order as a published ScandiOCR report.",
     )
     parser.add_argument(
         "--max-examples",

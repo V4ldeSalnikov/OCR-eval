@@ -20,22 +20,41 @@ OPENAI_TASK_SETTINGS = {
     ),
 }
 
+SOL_TOKEN_LIMITS = {"line-recognition": 8192, "page-transcription": 16384}
+
 
 class OpenAIVision(OCRModel):
     def __init__(self, model_id: str, task: str):
         self.id = f"OpenAI/{model_id}"
         self.task = task
         self.model_id = model_id
-        self.system_prompt, self.user_prompt, self.max_output_tokens = (
-            OPENAI_TASK_SETTINGS[task]
-        )
+        self.system_prompt, self.user_prompt, self.max_output_tokens = OPENAI_TASK_SETTINGS[task]
+        self.options = {"reasoning": {"effort": "none"}, "store": False}
+        if model_id == "gpt-6.1-sol":
+            self.max_output_tokens = SOL_TOKEN_LIMITS[task]
+            self.options.update(reasoning={"effort": "low"}, service_tier="default")
         self.client = OpenAI()
+
+    @property
+    def inference_settings(self) -> dict:
+        return {
+            "model_id": self.model_id,
+            "endpoint": "https://api.openai.com/v1/responses",
+            "system_prompt": self.system_prompt,
+            "user_prompt": self.user_prompt,
+            "max_output_tokens": self.max_output_tokens,
+            "image_encoding": "RGB PNG base64",
+            "image_resize": None,
+            "image_detail": "original",
+            **self.options,
+        }
 
     def __call__(self, inputs: OCRInput) -> OCROutput:
         image = image_to_png_base64(inputs.image)
         response = self.client.responses.create(
             model=self.model_id,
             instructions=self.system_prompt,
+            max_output_tokens=self.max_output_tokens,
             input=[
                 {
                     "role": "user",
@@ -49,9 +68,7 @@ class OpenAIVision(OCRModel):
                     ],
                 }
             ],
-            max_output_tokens=self.max_output_tokens,
-            reasoning={"effort": "none"},
-            store=False,
+            **self.options,
         )
         if response.status != "completed":
             raise RuntimeError(
@@ -60,6 +77,18 @@ class OpenAIVision(OCRModel):
             )
 
         return OCROutput(text=response.output_text)
+
+
+OPENAI_GPT_6_1_SOL = ModelMeta(
+    loader=OpenAIVision,
+    name="OpenAI/gpt-6.1-sol",
+    supported_tasks=tuple(OPENAI_TASK_SETTINGS),
+    loader_kwargs={"model_id": "gpt-6.1-sol"},
+    family="GPT-6.1",
+    languages=["da-Latn", "no-Latn", "sv-Latn"],
+    license="proprietary",
+    notes="Direct OpenAI API used for the eleven original ScandiOCR tasks.",
+)
 
 
 OPENAI_GPT_5_6_LUNA = ModelMeta(
