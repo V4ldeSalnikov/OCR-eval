@@ -18,6 +18,7 @@ class PageAnnotation:
     text: str
     metadata: dict
     lines: list[LineAnnotation] = field(default_factory=list)
+    source_bytes: bytes | None = field(default=None, repr=False)
 
 
 @dataclass

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from PIL import Image
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 @dataclass
 class OCRInput:
@@ -8,6 +8,7 @@ class OCRInput:
     Data class for input of OCR
     """
     image : Image.Image
+    source_bytes: bytes | None = field(default=None, repr=False)
 
 @dataclass
 class OCROutput:

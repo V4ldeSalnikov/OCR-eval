@@ -3,6 +3,7 @@
 import hashlib
 import json
 from collections.abc import Iterable
+from io import BytesIO
 from pathlib import Path
 
 import requests
@@ -47,13 +48,17 @@ class DanishFrakturPages(PageDatasetSource):
             text = record["text"]
             if hashlib.sha256(text.encode()).hexdigest() != record["text_sha256"]:
                 raise ValueError(f"Reference checksum mismatch: {record['id']}")
-            with Image.open(download_image(record, self.cache_dir)) as image:
+            # Keep the original JPEG for engines that decode directly to grayscale.
+            source_bytes = download_image(record, self.cache_dir).read_bytes()
+            with Image.open(BytesIO(source_bytes)) as image:
                 if image.size != (record["image_width"], record["image_height"]):
                     raise ValueError(f"Unexpected image dimensions: {record['id']}")
                 rgb = image.convert("RGB")
             metadata = {key: value for key, value in record.items() if key != "text"}
             yield OCRDocument(
                 id=record["id"],
-                pages=[PageAnnotation(name=record["id"], image=rgb, text=text, metadata={})],
+                pages=[PageAnnotation(
+                    name=record["id"], image=rgb, text=text, metadata={}, source_bytes=source_bytes,
+                )],
                 metadata=metadata,
             )
