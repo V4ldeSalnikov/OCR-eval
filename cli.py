@@ -48,9 +48,10 @@ def parse_args() -> Namespace:
         help="Inference batch size.",
     )
     parser.add_argument(
-        "--sample-report",
+        "--match-samples-from",
+        metavar="REPORT.json",
         type=Path,
-        help="Select and verify examples from a published ScandiOCR report JSON, in report order.",
+        help="Evaluate the same examples in the same order as a published ScandiOCR report.",
     )
     parser.add_argument(
         "--max-examples",

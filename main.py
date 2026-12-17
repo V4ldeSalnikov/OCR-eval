@@ -23,8 +23,8 @@ def main():
     model_meta = get_model_meta(args.model)
     model_meta.validate_task(task.id)
     sample_report = None
-    if args.sample_report:
-        sample_report = json.loads(args.sample_report.read_bytes())
+    if args.match_samples_from:
+        sample_report = json.loads(args.match_samples_from.read_bytes())
         if sample_report["sample_set_id"] != f"{args.task}/{args.dataset}":
             raise ValueError("The sample report must match --task and --dataset.")
         if not sample_report.get("manifest_sha256") or len(sample_report["cases"]) != sample_report["selected_samples"]:

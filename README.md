@@ -46,6 +46,7 @@ LightOnOCR supports lines and pages with `lightonai/LightOnOCR-2-1B`,
 - `--dataset`: the dataset to use.
 - `--task`: `line-recognition` for cropped text lines, or `page-transcription` for whole pages. The model and dataset must support the chosen task.
 - `--max-examples`: how many examples to evaluate (default: 100).
+- `--match-samples-from REPORT.json` selects the same examples as a published ScandiOCR report.
 - `--batch-size`: how many images to process together. Start with 1 to reduce memory use.
 
 To see all available models, datasets and options:
@@ -72,10 +73,10 @@ uv run main.py --model qwen/qwen4-max --dataset norhand --task line-recognition 
 To rerun a published evaluation, download its JSON from [the results repository](https://github.com/V4ldeSalnikov/resultsScandiOCReval/tree/main/reports). For the example below, save [Qwen4 Max on Danish Fraktur](https://raw.githubusercontent.com/V4ldeSalnikov/resultsScandiOCReval/main/reports/qwen--qwen4-max/page-transcription/danish-fraktur.json) as `danish-fraktur.json`.
 
 ```sh
-uv run main.py --model qwen/qwen4-max --task page-transcription --dataset danish-fraktur --sample-report danish-fraktur.json --max-examples 20 --batch-size 1
+uv run main.py --model qwen/qwen4-max --task page-transcription --dataset danish-fraktur --match-samples-from danish-fraktur.json --max-examples 20 --batch-size 1
 ```
 
-`--sample-report` selects examples in report order and checks image hashes and reference texts before inference. Set `--max-examples` to the report's `selected_samples` for the whole task. Scores can change as hosted models and providers change.
+With `--match-samples-from`, ScandiOCR checks the images and reference texts against the report, then runs the model on those examples in the same order. Set `--max-examples` to the report's `selected_samples` for the whole task. Scores can change as hosted models and providers change.
 
 - **Gemini 4 Neon** reuses the recorded provider order for published samples. New samples use Google AI Studio and its Flex endpoint.
 - **GPT-6.1 Sol** used `openai/gpt-6.1-sol` through OpenRouter for Danish Fraktur. The other eleven tasks used `OpenAI/gpt-6.1-sol` directly with `OPENAI_API_KEY`. The two IDs are case-sensitive.
@@ -87,7 +88,7 @@ After evaluation, scores are printed in the terminal and a timestamped JSON repo
 On Danish and Swedish Fraktur, scoring treats long s (`ſ`) as `s` in both the
 reference and prediction. Reports preserve the original text.
 
-Without `--sample-report`, the CLI takes the first examples from the dataset. The [methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/#sampling) describes how the leaderboard samples were selected.
+By default, the CLI takes the first examples from the dataset. The [methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/#sampling) describes how the leaderboard samples were selected.
 
 ## Website
 
