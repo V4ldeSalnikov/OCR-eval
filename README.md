@@ -2,7 +2,7 @@
 
 Evaluate OCR and vision-language models on printed and handwritten documents in Danish, Norwegian and Swedish.
 
-[Leaderboard](https://v4ldesalnikov.github.io/OCR-eval/) · [Datasets](https://v4ldesalnikov.github.io/OCR-eval/datasets/) · [Methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/) · [Full prediction reports](https://github.com/V4ldeSalnikov/resultsScandiOCReval)
+[Leaderboard](https://v4ldesalnikov.github.io/OCR-eval/) · [Datasets](https://v4ldesalnikov.github.io/OCR-eval/datasets/) · [Methodology](https://v4ldesalnikov.github.io/OCR-eval/methodology/) · [Full prediction reports](https://github.com/V4ldeSalnikov/resultsScandiOCReval) · [Contributing](CONTRIBUTING.md)
 
 ## Installation
 
