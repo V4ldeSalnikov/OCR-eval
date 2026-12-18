@@ -1,6 +1,7 @@
 from ocr_datasets.dataset_interface import OCRDatasetSource
 from ocr_datasets.datasets.danish_fraktur import DanishFrakturPages
 from ocr_datasets.datasets.danish_typewritten import DanishTypewrittenLines
+from ocr_datasets.datasets.faroese_modern_print import FaroeseModernPrint
 from ocr_datasets.datasets.historical_danish_handwriting import DanishHistoricalHandwriting
 from ocr_datasets.datasets.modern_danish_handwriting import ModernDanishHandwriting
 from ocr_datasets.datasets.nasjonalt_vitenarkiv import NasjonaltVitenarkiv
@@ -35,6 +36,10 @@ def create_danish_fraktur_dataset() -> OCRDatasetSource:
     return DanishFrakturPages()
 
 
+def create_faroese_modern_print_dataset() -> OCRDatasetSource:
+    return FaroeseModernPrint()
+
+
 def create_riksarkivet_ood_dataset() -> OCRDatasetSource:
     return RiksarkivetOODLines(streaming=True)
 
@@ -62,6 +67,7 @@ DATASET_REGISTRY = {
     "modern-danish": create_modern_danish_dataset,
     "danish-typewritten": create_danish_typewritten_dataset,
     "danish-fraktur": create_danish_fraktur_dataset,
+    "faroese-modern-print": create_faroese_modern_print_dataset,
     "riksarkivet-ood": create_riksarkivet_ood_dataset,
     "swedish-fraktur": create_swedish_fraktur_dataset,
     "oj4ocrmt-danish": create_oj4ocrmt_danish_dataset,
