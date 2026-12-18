@@ -2,7 +2,6 @@
 
 from collections.abc import Iterable
 from itertools import groupby
-from operator import itemgetter
 
 from datasets import load_dataset
 
@@ -13,34 +12,20 @@ class FaroeseModernPrint(PageDatasetSource):
     id = "faroese-modern-print"
     languages = ["fo"]
     source = "V4ldeLund/Faroese-Modern-Print-OCR"
-    revision = "a56df5399808884ead9ea7decd7986097b598d6a"
+    revision = "d539cd4483f9c266c537d25d13ca4e8ecbd91d3c"
 
     def load_documents(self) -> Iterable[OCRDocument]:
         pages = load_dataset(self.source, revision=self.revision, split="test")
-        for article_id, rows in groupby(pages, key=itemgetter("article_id")):
+        for article, rows in groupby(pages, key=lambda row: row["id"].rsplit("-p", 1)[0]):
             yield OCRDocument(
-                id=f"frit-{article_id}",
-                metadata={
-                    "source": self.source,
-                    "revision": self.revision,
-                    "split": "test",
-                    "article_id": article_id,
-                },
+                id=article,
+                metadata={"source": self.source, "revision": self.revision, "split": "test"},
                 pages=[
                     PageAnnotation(
                         name=row["id"],
                         image=row["image"],
                         text=row["text"],
-                        metadata={
-                            "page": row["pdf_page"],
-                            "printed_page": row["printed_page"],
-                            "doi": row["doi"],
-                            "license": row["license"],
-                            "lang": row["lang"],
-                            "dpi": row["dpi"],
-                            "reference_type": "pdf_text",
-                            "reference_tool": "pdfium",
-                        },
+                        metadata={"printed_page": int(row["id"].rsplit("-p", 1)[1]), "lang": "fo"},
                     )
                     for row in rows
                 ],
