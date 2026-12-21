@@ -104,6 +104,8 @@ def public_settings(report):
                            'micro_batch_size', 'detector_input', 'detector_score_threshold', 'nms_threshold',
                            'lines', 'pages', 'reading_order', 'drop_score', 'deduplicate', 'max_text_length',
                            'component_sizes'}
+    elif report['model'] == 'Riksarkivet/swedish-lion-trocr-large-handwritten-char':
+        fields = fields | {'device', 'size', 'num_beams', 'interpolate_pos_encoding', 'use_cache'}
     elif report['model'].startswith('Tesseract/'):
         fields = fields | {'engine', 'language', 'oem', 'psm', 'traineddata_sha256'}
     elif report['model'] == 'stepfun-ai/GOT-OCR-2.0-hf':

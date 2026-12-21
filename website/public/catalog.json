@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T20:14:08.946964+00:00",
+  "generated_at": "2026-12-21T16:43:38.158419+00:00",
   "run": {
-    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + fraktur_completion_20261215 + small_ocr_20261215 + openocrv2_20261215",
-    "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e, 7cf539bf56a1244707294b664edd5ec5eea05a98, b323df4d81623ec05f32eacbdcb6adb23b2bae9a",
+    "id": "mvp_20260917 + new_models_20260919 + mistral_20261001 + gpt61_sol_full_20261002 + danish_fraktur_top5_20261104 + lighton_hf_20261125 + pleias_20261214 + pleias_handwriting_20261215 + openrouter_20261215 + openrouter_frontier_20261215 + openrouter_more_20261215 + fraktur_completion_20261215 + small_ocr_20261215 + openocrv2_20261215 + swedish_lion_v1_20261221",
+    "git_commit": "e47e83f4fc4555ca046684e3178576e5b340aa07, 19cb4597093fdebe339cfe66d40e0c68f8f23d35, 4e0f28836389caa9014af38e5fda4b7a6f980bcb, c04bd97c3780fd45b3e9532861f7b7a63ff07141, 4ca66510f677be3492751c664ee30fcca655078d, 0b4c471e2b678410c71e5ddba6978c52c78e158e, 7cf539bf56a1244707294b664edd5ec5eea05a98, b323df4d81623ec05f32eacbdcb6adb23b2bae9a, 989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
     "seed": 20260917,
     "targets": {
       "line-recognition": 1000,
@@ -11,18 +11,18 @@
     },
     "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
     "counts": {
-      "models": 52,
+      "models": 53,
       "datasets": 10,
       "sample_sets": 12,
-      "jobs": 584,
-      "completed": 584,
+      "jobs": 590,
+      "completed": 590,
       "running": 0,
       "pending": 0,
       "failed": 0,
       "blocked": 0,
-      "successful_samples": 328054,
+      "successful_samples": 334031,
       "failed_samples": 2670,
-      "recorded_samples": 330724
+      "recorded_samples": 336701
     },
     "warnings": []
   },
@@ -707,6 +707,18 @@
       "reference": "https://huggingface.co/Yesianrohn/OpenOCRv2",
       "license": "Apache-2.0",
       "notes": "Autoregressive recognition on line crops and layout-ordered detection and recognition on pages.",
+      "warnings": []
+    },
+    {
+      "id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "name": "Riksarkivet/Swedish Lion v1 Large Char",
+      "supported_tasks": [
+        "line-recognition"
+      ],
+      "family": "TrOCR",
+      "license": "cc-by-4.0",
+      "reference": "https://huggingface.co/Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "notes": "Swedish National Archives, v1.0.0. Large character model for historical Swedish handwriting.",
       "warnings": []
     }
   ],
@@ -39562,6 +39574,374 @@
         "fraktur-reference-review"
       ],
       "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Yesianrohn--OpenOCRv2-AR/page-transcription/danish-fraktur.json"
+    },
+    {
+      "run_id": "swedish_lion_v1_20261221",
+      "model_id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "sample_set_id": "line-recognition/norhand",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.14503343663350188,
+        "wer": 0.4529789184234647
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-21T15:40:21.434520+00:00",
+      "finished_at": "2026-12-21T15:42:53.955876+00:00",
+      "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "implementation_sha256": {
+        "models/models_implementations/trocr.py": "e189475c799069a31facefabe7309506e00bca0999f9b20f0b6d17a0c406bd9e",
+        "run.py": "64efd3ea62ebbd9c6bfc0c9ea580571d3911bcecc79485291f9540c2aae1d46d"
+      },
+      "inference_settings": {
+        "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+        "device": "cuda",
+        "dtype": "torch.float32",
+        "image_processor": "ViTImageProcessorPil",
+        "size": {
+          "height": 192,
+          "width": 1024
+        },
+        "do_sample": false,
+        "num_beams": 4,
+        "interpolate_pos_encoding": true,
+        "max_new_tokens": 128,
+        "use_cache": true
+      },
+      "runtime_guards": null,
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "gpu_memory": {
+        "device": "NVIDIA GeForce RTX 3090",
+        "torch_peak_allocated_gib": 12.856,
+        "torch_peak_reserved_gib": 14.066
+      },
+      "warnings": [],
+      "runtime_settings": {
+        "weights_sha256": "2fa7a79193286ee728d6df6eb3c6b23c9e722b12f08199164357c7eea090b5a0",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.15.0",
+        "pillow": "12.3.0",
+        "tf32": false
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Riksarkivet--swedish-lion-trocr-large-handwritten-char/line-recognition/norhand.json"
+    },
+    {
+      "run_id": "swedish_lion_v1_20261221",
+      "model_id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "sample_set_id": "line-recognition/danish-typewritten",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.06830882204603683,
+        "wer": 0.3228470310656705
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-21T15:45:32.118686+00:00",
+      "finished_at": "2026-12-21T15:48:08.860034+00:00",
+      "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "implementation_sha256": {
+        "models/models_implementations/trocr.py": "e189475c799069a31facefabe7309506e00bca0999f9b20f0b6d17a0c406bd9e",
+        "run.py": "64efd3ea62ebbd9c6bfc0c9ea580571d3911bcecc79485291f9540c2aae1d46d"
+      },
+      "inference_settings": {
+        "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+        "device": "cuda",
+        "dtype": "torch.float32",
+        "image_processor": "ViTImageProcessorPil",
+        "size": {
+          "height": 192,
+          "width": 1024
+        },
+        "do_sample": false,
+        "num_beams": 4,
+        "interpolate_pos_encoding": true,
+        "max_new_tokens": 128,
+        "use_cache": true
+      },
+      "runtime_guards": null,
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "gpu_memory": {
+        "device": "NVIDIA GeForce RTX 3090",
+        "torch_peak_allocated_gib": 12.622,
+        "torch_peak_reserved_gib": 14.066
+      },
+      "warnings": [],
+      "runtime_settings": {
+        "weights_sha256": "2fa7a79193286ee728d6df6eb3c6b23c9e722b12f08199164357c7eea090b5a0",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.15.0",
+        "pillow": "12.3.0",
+        "tf32": false
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Riksarkivet--swedish-lion-trocr-large-handwritten-char/line-recognition/danish-typewritten.json"
+    },
+    {
+      "run_id": "swedish_lion_v1_20261221",
+      "model_id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "sample_set_id": "line-recognition/modern-danish",
+      "status": "completed",
+      "completed_samples": 977,
+      "successful_samples": 977,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.1910673732021196,
+        "wer": 0.5316051136363636
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-21T15:38:15.998961+00:00",
+      "finished_at": "2026-12-21T15:40:21.423485+00:00",
+      "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+      "selected_samples": 977,
+      "target_samples": 1000,
+      "code_revision": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "implementation_sha256": {
+        "models/models_implementations/trocr.py": "e189475c799069a31facefabe7309506e00bca0999f9b20f0b6d17a0c406bd9e",
+        "run.py": "64efd3ea62ebbd9c6bfc0c9ea580571d3911bcecc79485291f9540c2aae1d46d"
+      },
+      "inference_settings": {
+        "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+        "device": "cuda",
+        "dtype": "torch.float32",
+        "image_processor": "ViTImageProcessorPil",
+        "size": {
+          "height": 192,
+          "width": 1024
+        },
+        "do_sample": false,
+        "num_beams": 4,
+        "interpolate_pos_encoding": true,
+        "max_new_tokens": 128,
+        "use_cache": true
+      },
+      "runtime_guards": null,
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "gpu_memory": {
+        "device": "NVIDIA GeForce RTX 3090",
+        "torch_peak_allocated_gib": 12.434,
+        "torch_peak_reserved_gib": 14.066
+      },
+      "warnings": [
+        "line-crop"
+      ],
+      "runtime_settings": {
+        "weights_sha256": "2fa7a79193286ee728d6df6eb3c6b23c9e722b12f08199164357c7eea090b5a0",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.15.0",
+        "pillow": "12.3.0",
+        "tf32": false
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Riksarkivet--swedish-lion-trocr-large-handwritten-char/line-recognition/modern-danish.json"
+    },
+    {
+      "run_id": "swedish_lion_v1_20261221",
+      "model_id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "sample_set_id": "line-recognition/riksarkivet-ood",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.05615126259485011,
+        "wer": 0.22174047692784143
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-21T15:32:36.065437+00:00",
+      "finished_at": "2026-12-21T15:35:52.134712+00:00",
+      "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "implementation_sha256": {
+        "models/models_implementations/trocr.py": "e189475c799069a31facefabe7309506e00bca0999f9b20f0b6d17a0c406bd9e",
+        "run.py": "64efd3ea62ebbd9c6bfc0c9ea580571d3911bcecc79485291f9540c2aae1d46d"
+      },
+      "inference_settings": {
+        "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+        "device": "cuda",
+        "dtype": "torch.float32",
+        "image_processor": "ViTImageProcessorPil",
+        "size": {
+          "height": 192,
+          "width": 1024
+        },
+        "do_sample": false,
+        "num_beams": 4,
+        "interpolate_pos_encoding": true,
+        "max_new_tokens": 128,
+        "use_cache": true
+      },
+      "runtime_guards": null,
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "gpu_memory": {
+        "device": "NVIDIA GeForce RTX 3090",
+        "torch_peak_allocated_gib": 13.067,
+        "torch_peak_reserved_gib": 14.066
+      },
+      "warnings": [],
+      "runtime_settings": {
+        "weights_sha256": "2fa7a79193286ee728d6df6eb3c6b23c9e722b12f08199164357c7eea090b5a0",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.15.0",
+        "pillow": "12.3.0",
+        "tf32": false
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Riksarkivet--swedish-lion-trocr-large-handwritten-char/line-recognition/riksarkivet-ood.json"
+    },
+    {
+      "run_id": "swedish_lion_v1_20261221",
+      "model_id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "sample_set_id": "line-recognition/swedish-fraktur",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.05386058000182966,
+        "wer": 0.20724431818181818
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-21T15:42:53.964939+00:00",
+      "finished_at": "2026-12-21T15:45:32.108610+00:00",
+      "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "implementation_sha256": {
+        "models/models_implementations/trocr.py": "e189475c799069a31facefabe7309506e00bca0999f9b20f0b6d17a0c406bd9e",
+        "run.py": "64efd3ea62ebbd9c6bfc0c9ea580571d3911bcecc79485291f9540c2aae1d46d"
+      },
+      "inference_settings": {
+        "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+        "device": "cuda",
+        "dtype": "torch.float32",
+        "image_processor": "ViTImageProcessorPil",
+        "size": {
+          "height": 192,
+          "width": 1024
+        },
+        "do_sample": false,
+        "num_beams": 4,
+        "interpolate_pos_encoding": true,
+        "max_new_tokens": 128,
+        "use_cache": true
+      },
+      "runtime_guards": null,
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "gpu_memory": {
+        "device": "NVIDIA GeForce RTX 3090",
+        "torch_peak_allocated_gib": 13.032,
+        "torch_peak_reserved_gib": 14.066
+      },
+      "warnings": [],
+      "runtime_settings": {
+        "weights_sha256": "2fa7a79193286ee728d6df6eb3c6b23c9e722b12f08199164357c7eea090b5a0",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.15.0",
+        "pillow": "12.3.0",
+        "tf32": false
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Riksarkivet--swedish-lion-trocr-large-handwritten-char/line-recognition/swedish-fraktur.json"
+    },
+    {
+      "run_id": "swedish_lion_v1_20261221",
+      "model_id": "Riksarkivet/swedish-lion-trocr-large-handwritten-char",
+      "sample_set_id": "line-recognition/historical-danish",
+      "status": "completed",
+      "completed_samples": 1000,
+      "successful_samples": 1000,
+      "failed_samples": 0,
+      "corpus_metrics": {
+        "cer": 0.21225643313996728,
+        "wer": 0.5823824737562757
+      },
+      "batch_size": 32,
+      "started_at": "2026-12-21T15:35:52.145219+00:00",
+      "finished_at": "2026-12-21T15:38:15.988932+00:00",
+      "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+      "selected_samples": 1000,
+      "target_samples": 1000,
+      "code_revision": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "implementation_sha256": {
+        "models/models_implementations/trocr.py": "e189475c799069a31facefabe7309506e00bca0999f9b20f0b6d17a0c406bd9e",
+        "run.py": "64efd3ea62ebbd9c6bfc0c9ea580571d3911bcecc79485291f9540c2aae1d46d"
+      },
+      "inference_settings": {
+        "model_revision": "211e6b9c155ff7744e5d189901543a6a78a34938",
+        "device": "cuda",
+        "dtype": "torch.float32",
+        "image_processor": "ViTImageProcessorPil",
+        "size": {
+          "height": 192,
+          "width": 1024
+        },
+        "do_sample": false,
+        "num_beams": 4,
+        "interpolate_pos_encoding": true,
+        "max_new_tokens": 128,
+        "use_cache": true
+      },
+      "runtime_guards": null,
+      "failure_policy": {
+        "version": "empty_prediction_v1",
+        "failed_prediction": "",
+        "corpus_denominator": "all_selected_references",
+        "retry_failed_samples": false,
+        "completion": "all_selected_samples_have_an_attempt_record"
+      },
+      "gpu_memory": {
+        "device": "NVIDIA GeForce RTX 3090",
+        "torch_peak_allocated_gib": 13.231,
+        "torch_peak_reserved_gib": 14.066
+      },
+      "warnings": [],
+      "runtime_settings": {
+        "weights_sha256": "2fa7a79193286ee728d6df6eb3c6b23c9e722b12f08199164357c7eea090b5a0",
+        "torch": "2.13.0+cu126",
+        "transformers": "5.15.0",
+        "pillow": "12.3.0",
+        "tf32": false
+      },
+      "public_report_url": "https://github.com/V4ldeSalnikov/resultsScandiOCReval/blob/main/reports/Riksarkivet--swedish-lion-trocr-large-handwritten-char/line-recognition/historical-danish.json"
     }
   ],
   "warnings": [
@@ -39997,6 +40377,30 @@
         "successful_samples": 12994,
         "failed_samples": 0,
         "recorded_samples": 12994
+      }
+    },
+    {
+      "id": "swedish_lion_v1_20261221",
+      "git_commit": "989b1604504c977e2ec4e6c57a1fdbf0585c79e0",
+      "seed": 20260917,
+      "targets": {
+        "line-recognition": 1000
+      },
+      "metric_policy": "Corpus CER/WER fractions; lower is better and values may exceed 1. Failed attempts are empty predictions scored against all selected references and are not retried. Complete means every selected sample was attempted, not that every prediction succeeded. Text is NFC-normalized and whitespace-collapsed; case and punctuation are preserved. Page metrics do not score layout structure. On Fraktur tasks, long s (ſ) is scored as s in both reference and prediction.",
+      "warnings": [],
+      "counts": {
+        "models": 1,
+        "datasets": 6,
+        "sample_sets": 6,
+        "jobs": 6,
+        "completed": 6,
+        "running": 0,
+        "pending": 0,
+        "failed": 0,
+        "blocked": 0,
+        "successful_samples": 5977,
+        "failed_samples": 0,
+        "recorded_samples": 5977
       }
     }
   ]
