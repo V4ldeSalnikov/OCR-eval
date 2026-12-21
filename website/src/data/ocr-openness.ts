@@ -28,6 +28,11 @@ function release(id: string, license: string, paper?: string, overrides: Partial
 }
 
 export const modelOpenness: Record<string, Openness> = {
+  'Riksarkivet/swedish-lion-trocr-large-handwritten-char': {
+    ...release('Riksarkivet/swedish-lion-trocr-large-handwritten-char', 'CC BY 4.0', undefined, {
+      data: evidence('partial', 'The Swedish National Archives describe the training corpus and indicate that data from partner institutions will remain private.', hf('Riksarkivet/swedish-lion-trocr-large-handwritten-char#training')),
+    }), reviewed: '2026-12-21',
+  },
   'Riksarkivet/trocr-base-handwritten-hist-swe-2': release('Riksarkivet/trocr-base-handwritten-hist-swe-2', 'Apache-2.0', undefined, {
     data: evidence('partial', 'The card links public training datasets but explicitly states that not all training data can be released.', hf('Riksarkivet/trocr-base-handwritten-hist-swe-2')),
   }),

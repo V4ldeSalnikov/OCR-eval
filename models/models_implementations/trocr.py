@@ -1,8 +1,12 @@
 import torch
-from transformers import TrOCRProcessor, VisionEncoderDecoderModel
+from transformers import AutoImageProcessor, ByT5Tokenizer, TrOCRProcessor, VisionEncoderDecoderModel
 
 from models.model_interface import OCRInput, OCRModel, OCROutput
 from models.model_meta import ModelMeta
+
+
+LION_V1_ID = "Riksarkivet/swedish-lion-trocr-large-handwritten-char"
+LION_V1_REVISION = "211e6b9c155ff7744e5d189901543a6a78a34938"
 
 
 class TrOCR(OCRModel):
@@ -10,10 +14,30 @@ class TrOCR(OCRModel):
         self.id = model_id
         self.task = task
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.model = VisionEncoderDecoderModel.from_pretrained(model_id)
+        lion_v1 = model_id == LION_V1_ID
+        hub = {"revision": LION_V1_REVISION} if lion_v1 else {}
+        self.model = VisionEncoderDecoderModel.from_pretrained(model_id, **hub)
         self.model.to(self.device)
         self.model.eval()
-        self.processor = TrOCRProcessor.from_pretrained(model_id)
+        self.generation = {"do_sample": False, "num_beams": 1}
+        if lion_v1:
+            self.processor = TrOCRProcessor(
+                image_processor=AutoImageProcessor.from_pretrained(model_id, backend="pil", **hub),
+                tokenizer=ByT5Tokenizer.from_pretrained(model_id, **hub),
+            )
+            self.generation.update(
+                interpolate_pos_encoding=True, num_beams=4, max_new_tokens=128, use_cache=True
+            )
+            self.inference_settings = {
+                "model_revision": LION_V1_REVISION,
+                "device": str(self.device),
+                "dtype": str(self.model.dtype),
+                "image_processor": type(self.processor.image_processor).__name__,
+                "size": {k: self.processor.image_processor.size[k] for k in ("height", "width")},
+                **self.generation,
+            }
+        else:
+            self.processor = TrOCRProcessor.from_pretrained(model_id)
 
         if not self.model.config.decoder.use_learned_position_embeddings:
             position_embeddings = self.model.decoder.model.decoder.embed_positions
@@ -36,8 +60,7 @@ class TrOCR(OCRModel):
 
         generated_ids = self.model.generate(
             pixel_values=pixel_values,
-            do_sample=False,
-            num_beams=1,
+            **self.generation,
         )
         output_texts = self.processor.batch_decode(
             generated_ids,
@@ -47,6 +70,17 @@ class TrOCR(OCRModel):
 
         return [OCROutput(text=output_text) for output_text in output_texts]
 
+
+SWEDISH_LION_V1 = ModelMeta(
+    loader=TrOCR,
+    name=LION_V1_ID,
+    supported_tasks=("line-recognition",),
+    loader_kwargs={"model_id": LION_V1_ID},
+    family="TrOCR",
+    languages=["sv-Latn"],
+    license="cc-by-4.0",
+    reference=f"https://huggingface.co/{LION_V1_ID}",
+)
 
 SWEDISH_LION_LIBRE = ModelMeta(
     loader=TrOCR,
