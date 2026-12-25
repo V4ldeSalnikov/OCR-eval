@@ -6,18 +6,27 @@ import { percent, rankModels } from '../src/lib/ocr-results.ts';
 
 const snapshot = JSON.parse(readFileSync(new URL('../public/results.json', import.meta.url)));
 
-test('Faroese OCR ranks both complete print sets independently of Scandinavian v2', () => {
+test('Scandinavian v2 and Faroese OCR both include the two Faroese print tasks', () => {
   const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
   const faroese = allBenchmarks.find(b => b.id === 'faroese');
   const scandinavian = allBenchmarks.find(b => b.id === 'scandinavian');
   const samples = faroese.sampleIds.map(id => data.sample_sets.find(s => s.id === id));
   assert.deepEqual(samples.map(s => s.selected_samples), [24, 23]);
-  assert.equal(scandinavian.sampleIds.length, 12);
-  assert.ok(samples.every(s => s.task === 'page-transcription' && !scandinavian.sampleIds.includes(s.id)));
+  assert.deepEqual(scandinavian.languages, ['da', 'no', 'sv', 'fo']);
+  assert.equal(scandinavian.sampleIds.length, 14);
+  assert.deepEqual(new Set(scandinavian.sampleIds), new Set(allBenchmarks.slice(1).flatMap(b => b.sampleIds)));
+  assert.ok(samples.every(s => s.task === 'page-transcription' && scandinavian.sampleIds.includes(s.id)));
   const results = data.results.filter(r => faroese.sampleIds.includes(r.sample_set_id));
   assert.equal(results.length, 90);
   assert.ok(results.every(r => r.completed_samples === r.selected_samples && r.public_report_url.endsWith(r.sample_set_id + '.json')));
-  for (const metric of ['wer', 'cer']) assert.equal(rankModels(data, samples, null, metric).length, 45);
+  const combined = data.sample_sets.filter(s => scandinavian.sampleIds.includes(s.id));
+  for (const metric of ['wer', 'cer']) {
+    assert.equal(rankModels(data, samples, null, metric).length, 45);
+    const ranked = rankModels(data, combined, null, metric);
+    assert.equal(ranked.length, 45);
+    const scores = data.results.filter(r => r.model_id === ranked[0].model.id && scandinavian.sampleIds.includes(r.sample_set_id));
+    assert.equal(ranked[0].metrics[metric], scores.reduce((sum, r) => sum + r.corpus_metrics[metric], 0) / 14);
+  }
   assert.equal(percent(0), '0.00%');
   assert.equal(percent(0.00001454), '<0.01%');
 });
