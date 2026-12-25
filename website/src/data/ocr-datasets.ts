@@ -73,8 +73,7 @@ export const datasetDescriptions: Record<string, { name: string; shortName: stri
     name: 'Historical Faroese print',
     shortName: 'Historical print',
     description: 'Scans of 19 pages from Dúgvan (1941) and four from Várskot (1904), collected by Annika Simonsen for FaroeseOCR.',
-    reference: 'A native Faroese speaker proofread the source text. We aligned the transcriptions to the scanned pages and reviewed discrepancies.',
-    note: 'Pleias-OCR helped flag discrepancies during reference preparation. Treat its score on this task as a pilot result.',
+    reference: 'A native Faroese speaker proofread the source text. We aligned the transcriptions to the scans and used Pleias-OCR to flag discrepancies for review.',
   },
 };
 export const languageNames: Record<string, string> = { da: 'Danish', no: 'Norwegian', sv: 'Swedish', fo: 'Faroese' };
