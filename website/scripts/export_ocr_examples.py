@@ -12,7 +12,20 @@ EXAMPLES_PER_TASK = 10
 SELECTION = f"First {EXAMPLES_PER_TASK} cases by SHA256('scandiocr-examples-v1:' + case name), independent of model scores."
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 # Source cards checked before publication. Riksarkivet examples explicitly authorised by the user.
+FRIT_AUTHORS = {
+    "901": "Hallbera West (2025)",
+    "902": "Sissal Maria Rasmussen, Lydia Didriksen, Turið Kjølbro (2025)",
+    "911": "Sára Skylv Reinert, Elisabeth Anthoniussen (2025)",
+    "916": "Bergur Djurhuus Hansen (2025)",
+    "920": "Frida Poulsen, Helena Kannuberg (2026)",
+    "923": "Tráin Petursson Nónklett (2026)",
+    "928": "Ragnar Sigrunarson (2026)",
+    "929": "Andras Mortensen (2026)",
+}
+
 SOURCES = {
+    "faroese-modern-print": ("Fróðskaparrit", "CC BY", "https://huggingface.co/datasets/V4ldeLund/Faroese-Modern-Print-OCR#licence-and-attribution"),
+    "faroese-historical-print": ("Annika Simonsen / FaroeseOCR / Timarit.is", "Licence unspecified", "https://mtd.setur.fo/en/resource/faroeseocr/"),
     "norhand": ("TEKLIA / Hugin-Munin project", "MIT", "https://opensource.org/license/mit"),
     "historical-danish": ("Aarhus City Archives and contributing archives", "CC BY 4.0", CC_BY),
     "modern-danish": ("Danish National Archives", "CC BY 4.0", CC_BY),
@@ -80,6 +93,18 @@ def export_examples(snapshot, ocr_root, output, results_root=None, index_name="i
             }
             if case["metadata"].get("url"):
                 example["attribution"]["document_url"] = case["metadata"]["url"]
+            if dataset["id"] == "faroese-modern-print":
+                article = case["name"].split("-")[1]
+                example["attribution"].update(
+                    creator=f"{FRIT_AUTHORS[article]} · Fróðskaparrit",
+                    document_url=f"https://ojs.setur.fo/index.php/frit/article/view/{article}",
+                    changes="Rendered at 300 dpi. Accents and spacing restored in the extracted PDF text where needed.",
+                )
+            if dataset["id"] == "faroese-historical-print":
+                example["attribution"].update(
+                    document_url="https://github.com/AnnikaSimonsen/FaroeseOCR/tree/09435e4855f004992eae585ac53824a59e4de295",
+                    changes="Proofread text aligned to the scans and corrected after review.",
+                )
             if dataset["id"] == "danish-fraktur":
                 example["attribution"].update(
                     document_url=case["metadata"]["source_revision_url"],

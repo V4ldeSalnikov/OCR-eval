@@ -79,7 +79,9 @@ def verify(checkpoints):
             assert weights == component_counts(checkpoints / FOLDERS[model])
         results = [r for r in catalog["results"] if r["model_id"] == model]
         assert {r["model_revision"] for r in results} == {record["revision"]}
-        assert record["tasks"].keys() == samples.keys()
+        # The Faroese LiteParse runs did not record per-image component traces.
+        unprofiled = {"page-transcription/faroese-modern-print", "page-transcription/faroese-historical-print"} if model.startswith("llamaindex/OCRia-") else set()
+        assert record["tasks"].keys() == samples.keys() - unprofiled
         means = []
         for task, row in record["tasks"].items():
             assert 0 <= row["replayDifferences"] <= samples[task]

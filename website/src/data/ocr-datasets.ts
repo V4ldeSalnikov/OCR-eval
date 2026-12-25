@@ -63,5 +63,17 @@ export const datasetDescriptions: Record<string, { name: string; shortName: stri
     description: 'Modern Norwegian research documents from Nasjonalt vitenarkiv, the national research repository, including theses and reports. The benchmark selects pages across 19 configured Norwegian PDFs and renders them at 300 dpi.',
     reference: 'Text extracted directly from each PDF with PDFium. Extraction and reading order can differ from the visible page; references are not independent human transcriptions.',
   },
+  'faroese-modern-print': {
+    name: 'Modern Faroese print',
+    shortName: 'Modern print',
+    description: 'Three pages from each of eight articles in Fróðskaparrit (2025–2026), rendered from the journal PDFs at 300 dpi.',
+    reference: 'Text extracted from the PDFs, including running headers and page numbers. Accents and spacing were restored where needed.',
+  },
+  'faroese-historical-print': {
+    name: 'Historical Faroese print',
+    shortName: 'Historical print',
+    description: 'Scans of 19 pages from Dúgvan (1941) and four from Várskot (1904), collected by Annika Simonsen for FaroeseOCR.',
+    reference: 'A native Faroese speaker proofread the source text. We aligned the transcriptions to the scans and used Pleias-OCR to flag discrepancies for review.',
+  },
 };
-export const languageNames: Record<string, string> = { da: 'Danish', no: 'Norwegian', sv: 'Swedish' };
+export const languageNames: Record<string, string> = { da: 'Danish', no: 'Norwegian', sv: 'Swedish', fo: 'Faroese' };

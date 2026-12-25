@@ -28,7 +28,11 @@ export const allBenchmarks = benchmarks.map(benchmark =>
       : 'Archival handwriting, Fraktur books, newspapers and modern documents in Danish, Norwegian and Swedish.',
     sampleIds: [...danish, 'page-transcription/danish-fraktur',
       ...(benchmark.id === 'scandinavian' ? [...norwegian, ...swedish] : [])],
-  } : benchmark);
+  } : benchmark).concat([{
+    id: 'faroese', name: 'Faroese OCR', version: 'v1', languages: ['fo'],
+    description: 'Full pages from modern research articles and historical Faroese periodicals.',
+    sampleIds: ['page-transcription/faroese-modern-print', 'page-transcription/faroese-historical-print'],
+  }]);
 
 export const inputName = (task: string) => task === 'line-recognition' ? 'Cropped text line' : 'Whole document page';
 export const inputDescription = (task: string) => task === 'line-recognition'

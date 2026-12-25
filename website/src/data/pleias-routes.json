@@ -11,7 +11,9 @@
     "page-transcription/modern-danish": {"samples": 100, "activeSum": 1462548443, "graphUses": {"det": 100, "linenet": 64, "orient2_line": 99, "orient2_page": 100, "rec_base": 100, "rec_cjk": 1, "rec_hw_latin": 76, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
     "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 775898704, "graphUses": {"det": 100, "math_dec": 5, "math_enc": 5, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rec_rtl": 1, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
     "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 765450428, "graphUses": {"det": 100, "math_dec": 3, "math_enc": 3, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
-    "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 765450428, "graphUses": {"det": 100, "math_dec": 3, "math_enc": 3, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}}
+    "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 765450428, "graphUses": {"det": 100, "math_dec": 3, "math_enc": 3, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
+    "page-transcription/faroese-modern-print": {"samples": 24, "activeSum": 184994472, "graphUses": {"det": 24, "math_dec": 1, "math_enc": 1, "orient2_line": 24, "orient2_page": 24, "rec_base": 24, "rel2": 24, "route_v2_enc": 24, "route_v2_page": 24}},
+    "page-transcription/faroese-historical-print": {"samples": 23, "activeSum": 172883617, "graphUses": {"det": 23, "orient2_line": 23, "orient2_page": 23, "rec_base": 23, "rel2": 23, "route_v2_enc": 23, "route_v2_page": 23}}
   },
   "PleIAs/Pleias-OCR-Extended": {
     "line-recognition/danish-typewritten": {"samples": 1000, "activeSum": 3389217484, "graphUses": {"math_dec": 1, "math_enc": 1, "rec_base": 983, "rec_hw_latin": 17, "rec_rtl": 1, "rec_world": 16, "route_v2_enc": 1000, "route_v2_page": 1000}},
@@ -25,6 +27,8 @@
     "page-transcription/modern-danish": {"samples": 100, "activeSum": 1462548443, "graphUses": {"det": 100, "linenet": 64, "orient2_line": 99, "orient2_page": 100, "rec_base": 100, "rec_cjk": 1, "rec_hw_latin": 76, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
     "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 775898704, "graphUses": {"det": 100, "math_dec": 5, "math_enc": 5, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rec_rtl": 1, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
     "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 765450428, "graphUses": {"det": 100, "math_dec": 3, "math_enc": 3, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
-    "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 765450428, "graphUses": {"det": 100, "math_dec": 3, "math_enc": 3, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}}
+    "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 765450428, "graphUses": {"det": 100, "math_dec": 3, "math_enc": 3, "orient2_line": 100, "orient2_page": 100, "rec_base": 100, "rel2": 100, "route_v2_enc": 100, "route_v2_page": 100}},
+    "page-transcription/faroese-modern-print": {"samples": 24, "activeSum": 184994472, "graphUses": {"det": 24, "math_dec": 1, "math_enc": 1, "orient2_line": 24, "orient2_page": 24, "rec_base": 24, "rel2": 24, "route_v2_enc": 24, "route_v2_page": 24}},
+    "page-transcription/faroese-historical-print": {"samples": 23, "activeSum": 172883617, "graphUses": {"det": 23, "orient2_line": 23, "orient2_page": 23, "rec_base": 23, "rel2": 23, "route_v2_enc": 23, "route_v2_page": 23}}
   }
 }

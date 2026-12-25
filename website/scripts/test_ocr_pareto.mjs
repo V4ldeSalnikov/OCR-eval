@@ -76,10 +76,14 @@ test('Pleias pipelines appear overall and the standalone readers join on handwri
 
 test('published plot values match existing mean and per-task scores for every benchmark and metric', () => {
   const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
+  // The Faroese LiteParse runs saved predictions without per-image component traces.
+  const unprofiled = (id, sample) => ['llamaindex/OCRia-nano-1.0', 'llamaindex/OCRia-nano-1.5'].includes(id)
+    && sample.dataset_id.startsWith('faroese-');
   for (const axis of ['total', 'active']) for (const benchmark of benchmarks) {
     const selected = data.sample_sets.filter(s => benchmark.sampleIds.includes(s.id));
     for (const metric of ['cer', 'wer']) for (const tasks of [selected, ...selected.map(s => [s])]) {
-      const expected = rankModels(data, tasks, null, metric).filter(r => modelParameters[r.model.id]?.[axis]);
+      const expected = rankModels(data, tasks, null, metric).filter(r => modelParameters[r.model.id]?.[axis]
+        && !(axis === 'active' && tasks.some(s => unprofiled(r.model.id, s))));
       const points = paretoPoints(data, tasks, metric, modelParameters, axis);
       assert.equal(points.length, expected.length);
       for (const point of points) assert.equal(point.error, expected.find(r => r.model.id === point.model.id).metrics[metric]);
@@ -92,6 +96,10 @@ test('published plot values match existing mean and per-task scores for every be
       assert.ok(Number.isSafeInteger(count.active) && count.active > 0 && count.active <= count.total);
     } else {
       for (const sample of data.sample_sets) {
+        if (unprofiled(id, sample)) {
+          assert.equal(count.active[sample.id], undefined);
+          continue;
+        }
         const { samples, activeSum } = count.active[sample.id];
         assert.equal(samples, sample.selected_samples);
         assert.ok(Number.isSafeInteger(activeSum) && activeSum > 0 && activeSum <= samples * count.total);

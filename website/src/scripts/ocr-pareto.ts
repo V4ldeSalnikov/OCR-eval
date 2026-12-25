@@ -1,6 +1,6 @@
 import { formatParameters, type ParameterAxis, type ParetoPoint } from '../lib/ocr-pareto';
 import { errorScale, labelName, placeLabel, type Bounds, type Mark } from '../lib/ocr-pareto-layout';
-import type { Metric } from '../lib/ocr-results';
+import { percent, type Metric } from '../lib/ocr-results';
 
 const chart = document.getElementById('size-chart')!;
 const detail = document.getElementById('size-detail')!;
@@ -11,7 +11,6 @@ const measure = document.createElement('canvas').getContext('2d')!;
 let points: ParetoPoint[] = [], allPoints: ParetoPoint[] = [], selected: ParetoPoint | undefined;
 let metric: Metric = 'wer', overall = true, axis: ParameterAxis = 'total';
 const metricLabel = () => `${overall ? 'Mean ' : ''}${metric.toUpperCase()}`;
-const percent = (value: number) => `${(value * 100).toFixed(2)}%`;
 
 function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number>, text = '') {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
