@@ -32,7 +32,7 @@ PROVENANCE = {'batch_size', 'model_revision', 'started_at', 'finished_at', 'code
               'implementation_sha256', 'runtime_guards', 'failure_policy', 'gpu_memory',
               'runtime_settings', 'usage_info', 'estimated_cost_usd'}
 CASE_METADATA = {'doc_id', 'dpi', 'handle', 'lang', 'license', 'line_bbox', 'line_id',
-                 'page', 'page_id', 'page_type', 'pdf_id', 'publication_id', 'reference_tool',
+                 'page', 'page_id', 'page_type', 'pdf_id', 'printed_page', 'publication_id', 'reference_tool',
                  'reference_type', 'revision', 'sequence', 'source', 'source_pdf_sha256',
                  'source_row', 'split', 'title', 'url', 'year'}
 FRAKTUR_METADATA = {'id', 'book_id', 'book_title', 'author', 'scan_page', 'source_page',
@@ -162,7 +162,9 @@ def export(snapshot_path, output, ocr_root=ROOT):
             if item['inference_status'] == 'failed':
                 assert item['prediction'] == ''
             item['image_sha256'] = frozen['image_sha256']
-            if model in {'Yesianrohn/OpenOCRv2-CTC', 'Yesianrohn/OpenOCRv2-AR'}:
+            if model in {'Yesianrohn/OpenOCRv2-CTC', 'Yesianrohn/OpenOCRv2-AR'} and (
+                'active_parameters' in case or 'detected_regions' in case
+            ):
                 item['active_parameters'] = case['active_parameters']
                 if sample['task'] == 'page-transcription':
                     item['detected_regions'] = case['detected_regions']

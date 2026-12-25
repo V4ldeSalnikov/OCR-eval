@@ -10,5 +10,7 @@
   "page-transcription/modern-danish": {"samples": 100, "fine": 0, "activeSum": 38997837000},
   "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "fine": 5, "activeSum": 38808816840},
   "page-transcription/oj4ocrmt-danish": {"samples": 100, "fine": 60, "activeSum": 36729595080},
-  "page-transcription/oj4ocrmt-swedish": {"samples": 100, "fine": 58, "activeSum": 36805203144}
+  "page-transcription/oj4ocrmt-swedish": {"samples": 100, "fine": 58, "activeSum": 36805203144},
+  "page-transcription/faroese-modern-print": {"samples": 24, "fine": 20, "activeSum": 8603400240},
+  "page-transcription/faroese-historical-print": {"samples": 23, "fine": 0, "activeSum": 8969502510}
 }

@@ -565,12 +565,106 @@
           "case_id": "kierkegaard-1838-p019"
         }
       ]
+    },
+    {
+      "sample_set_id": "page-transcription/faroese-modern-print",
+      "dataset_id": "faroese-modern-print",
+      "task": "page-transcription",
+      "examples": [
+        {
+          "id": "3198f120bb07d35b10de",
+          "case_id": "frit-928-p152"
+        },
+        {
+          "id": "4d49beece4cd1a9f3e17",
+          "case_id": "frit-901-p100"
+        },
+        {
+          "id": "3daeb7d1491b30b75f72",
+          "case_id": "frit-923-p196"
+        },
+        {
+          "id": "d27db44b111f83438cb6",
+          "case_id": "frit-911-p176"
+        },
+        {
+          "id": "8770e4d8f8d7f7356c45",
+          "case_id": "frit-929-p171"
+        },
+        {
+          "id": "5867245661c88a939d98",
+          "case_id": "frit-902-p77"
+        },
+        {
+          "id": "c1cba289bb7926ca24fd",
+          "case_id": "frit-916-p251"
+        },
+        {
+          "id": "e10ca5b7348d8a93008e",
+          "case_id": "frit-902-p70"
+        },
+        {
+          "id": "1befa871fbed552c6f90",
+          "case_id": "frit-920-p106"
+        },
+        {
+          "id": "999ef253e53ee06cb8dd",
+          "case_id": "frit-929-p175"
+        }
+      ]
+    },
+    {
+      "sample_set_id": "page-transcription/faroese-historical-print",
+      "dataset_id": "faroese-historical-print",
+      "task": "page-transcription",
+      "examples": [
+        {
+          "id": "b69c8b91ba9e01d9facf",
+          "case_id": "varskot-1904-p03"
+        },
+        {
+          "id": "8ce3b4c4f3566a74615a",
+          "case_id": "dugvan-1941-p08"
+        },
+        {
+          "id": "1d18905d688371c11fe6",
+          "case_id": "dugvan-1941-p13"
+        },
+        {
+          "id": "79f8ae2e083f3a6407d8",
+          "case_id": "dugvan-1941-p06"
+        },
+        {
+          "id": "ee4c5dd0e444879b6871",
+          "case_id": "dugvan-1941-p09"
+        },
+        {
+          "id": "4ea41a1f46176065a29f",
+          "case_id": "dugvan-1941-p05"
+        },
+        {
+          "id": "c4f4eed28a79830a0c22",
+          "case_id": "varskot-1904-p02"
+        },
+        {
+          "id": "30f3e4360bd3112e6fcb",
+          "case_id": "dugvan-1941-p11"
+        },
+        {
+          "id": "af2bc6f09f112274ebaf",
+          "case_id": "dugvan-1941-p07"
+        },
+        {
+          "id": "899ccb258b2500246513",
+          "case_id": "dugvan-1941-p10"
+        }
+      ]
     }
   ],
   "not_published": [],
   "counts": {
-    "examples": 120,
-    "predictions": 5900,
-    "datasets": 10
+    "examples": 140,
+    "predictions": 6800,
+    "datasets": 12
   }
 }

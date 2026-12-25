@@ -1,4 +1,7 @@
 export type Metric = 'cer' | 'wer';
+export const percent = (value: number) => value > 0 && value < 0.0001
+  ? '<0.01%'
+  : `${(value * 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 export type Dataset = { id: string; label: string; language_codes: string[]; document_type: string; tasks: string[] };
 export type Model = { id: string; name: string; family: string; reference: string; supported_tasks: string[] };
 export type SampleSet = { id: string; dataset_id: string; task: string; selected_samples: number };

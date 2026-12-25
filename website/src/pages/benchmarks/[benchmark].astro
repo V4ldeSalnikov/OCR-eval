@@ -17,7 +17,7 @@ const numbers = new Intl.NumberFormat('en-GB');
       const dataset = snapshot.datasets.find(dataset => dataset.id === sample.dataset_id)!;
       const description = datasetDescriptions[dataset.id];
       return <li class="benchmark-task">
-        <div><h2>{description.name}</h2><p>{description.description}</p>{dataset.id === 'danish-fraktur' && <p>{description.note}</p>}<div class="entry-links"><a href={`/OCR-eval/datasets/#${dataset.id}`}>Dataset details ↗</a><a href={dataset.source_url}>Source ↗</a></div></div>
+        <div><h2>{description.name}</h2><p>{description.description}</p>{description.note && <p>{description.note}</p>}<div class="entry-links"><a href={`/OCR-eval/datasets/#${dataset.id}`}>Dataset details ↗</a><a href={dataset.source_url}>Source ↗</a></div></div>
         <div><span class="task-input">{inputName(sample.task)}</span><p>{inputDescription(sample.task)} {numbers.format(sample.selected_samples)} images.</p><div class="entry-links"><a href={`/OCR-eval/?benchmark=${benchmark.id}&sample=${encodeURIComponent(sample.id)}#leaderboard`}>Task scores →</a><a href={`/OCR-eval/compare/?view=examples&task=${sample.task}&dataset=${dataset.id}`}>See an example ↗</a></div></div>
       </li>;
     })}

@@ -1,4 +1,4 @@
-import { rankModels, type Snapshot, type Metric } from '../lib/ocr-results';
+import { percent, rankModels, type Snapshot, type Metric } from '../lib/ocr-results';
 import { DEFAULT_MODELS, validModels, wordDiff } from '../lib/ocr-compare';
 import { datasetDescriptions, languageNames } from '../data/ocr-datasets';
 import { allBenchmarks as benchmarks, inputName } from '../data/ocr-benchmarks';
@@ -19,7 +19,6 @@ let models: string[] = [], view = 'scores', metric: Metric = 'cer';
 let currentExample: Example | null = null, requestId = 0;
 const cache = new Map<string, Promise<Example>>();
 const expanded = new Set<string>();
-const percent = (value: number) => `${(100 * value).toFixed(2)}%`;
 const name = (id: string) => data.models.find(model => model.id === id)?.name.split('/').at(-1) || id;
 const datasetName = (id: string) => datasetDescriptions[id]?.name ?? id;
 const taskName = inputName;
@@ -80,11 +79,14 @@ function renderScores() {
     const values = models.map(id => data.results.find(result => result.model_id === id && result.sample_set_id === sample.id && result.status === 'completed')?.corpus_metrics?.[metric]);
     appendScores(row, values); return row;
   });
-  const benchmarkSamples = samples.filter(sample => benchmarks[0].sampleIds.includes(sample.id));
-  for (const task of new Set(benchmarkSamples.map(sample => sample.task))) {
-    const aggregates = rankModels(data, benchmarkSamples.filter(sample => sample.task === task), task, metric);
-    const row = node('tr', '', 'mean-row'); row.append(node('td', `Mean · ${taskName(task)} · ${benchmarks[0].version}`));
-    appendScores(row, models.map(id => aggregates.find(item => item.model.id === id)?.metrics[metric])); rows.push(row);
+  for (const benchmark of benchmarks.filter(b => b.id === 'scandinavian' || b.id === 'faroese')) {
+    const benchmarkSamples = samples.filter(sample => benchmark.sampleIds.includes(sample.id));
+    for (const task of new Set(benchmarkSamples.map(sample => sample.task))) {
+      const aggregates = rankModels(data, benchmarkSamples.filter(sample => sample.task === task), task, metric);
+      const row = node('tr', '', 'mean-row');
+      row.append(node('td', `Mean · ${benchmark.name} ${benchmark.version} · ${taskName(task)}`));
+      appendScores(row, models.map(id => aggregates.find(item => item.model.id === id)?.metrics[metric])); rows.push(row);
+    }
   }
   el('comparison-body').replaceChildren(...rows);
   el('score-summary').textContent = !models.length ? 'Choose models above to compare.' : `${models.length} models · ${data.datasets.length} datasets · ${metric.toUpperCase()} (%)`;

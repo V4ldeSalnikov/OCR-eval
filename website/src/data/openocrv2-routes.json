@@ -47,6 +47,14 @@
     "page-transcription/danish-fraktur": {
       "samples": 20,
       "activeSum": 626706220
+    },
+    "page-transcription/faroese-modern-print": {
+      "samples": 24,
+      "activeSum": 752047464
+    },
+    "page-transcription/faroese-historical-print": {
+      "samples": 23,
+      "activeSum": 720712153
     }
   },
   "Yesianrohn/OpenOCRv2-AR": {
@@ -97,6 +105,14 @@
     "page-transcription/danish-fraktur": {
       "samples": 20,
       "activeSum": 769165640
+    },
+    "page-transcription/faroese-modern-print": {
+      "samples": 24,
+      "activeSum": 922998768
+    },
+    "page-transcription/faroese-historical-print": {
+      "samples": 23,
+      "activeSum": 884540486
     }
   }
 }

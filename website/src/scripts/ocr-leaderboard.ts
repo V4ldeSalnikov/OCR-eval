@@ -1,4 +1,4 @@
-import { rankModels, type Metric, type SampleSet, type Snapshot } from '../lib/ocr-results';
+import { percent, rankModels, type Metric, type SampleSet, type Snapshot } from '../lib/ocr-results';
 import { matrixRows, type Aggregation, type MatrixRow } from '../lib/ocr-matrix';
 import { datasetDescriptions, languageNames } from '../data/ocr-datasets';
 import { allBenchmarks as benchmarks, inputDescription } from '../data/ocr-benchmarks';
@@ -21,7 +21,6 @@ let view: 'table' | 'size' = 'table', sizeTask = 'overall';
 let data: Snapshot, benchmark = benchmarks[0], metric: Metric = 'wer', aggregation: Aggregation = 'mean';
 let sortKey = 'overall', descending = false;
 const number = (value: number) => value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const percent = (value: number) => `${number(value * 100)}%`;
 const text = (id: string, value: string) => { element(id).textContent = value; };
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, value = '', className = '') {
   const item = document.createElement(tag); item.textContent = value; item.className = className; return item;
@@ -164,6 +163,7 @@ function render() {
   viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
   const groupEnds = new Set([...groups.values()].map(group => group[group.length - 1].id));
   const rows = matrixRows(data, benchmarkSamples, metric, aggregation);
+  element('benchmark-size').replaceChildren(`${rows.length} models `, node('span', '·'), ` ${groups.size} datasets`);
   const columns = Object.fromEntries(samples.map(sample => [sample.id, rows.map(row => row.scores[sample.id]).filter((value): value is number => value !== null)]));
   const value = (row: MatrixRow) => sortKey === 'overall' ? row.aggregate : row.scores[sortKey];
   rows.sort((a, b) => {

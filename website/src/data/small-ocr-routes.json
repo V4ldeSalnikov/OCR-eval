@@ -14,7 +14,9 @@
       "page-transcription/modern-danish": {"samples": 100, "activeSum": 400979672, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 10, "math_dec_step_kv": 10, "math_enc": 10, "mathcls": 100, "order": 96, "orient": 100, "rec": 91, "rec_cjk": 1, "rec_hw": 48, "rec_rtl": 10, "rec_world": 38, "script": 100, "tsr_refine": 2, "tsr_rel": 2, "tsr_split": 2}, "replayDifferences": 0},
       "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 304092950, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 1, "math_dec_step_kv": 1, "math_enc": 1, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 9, "rec_hw": 6, "rec_world": 8, "script": 100, "tsr_refine": 19, "tsr_rel": 19, "tsr_split": 19}, "replayDifferences": 0},
       "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 301528718, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 7, "math_dec_step_kv": 7, "math_enc": 7, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 3, "rec_hw": 6, "rec_world": 4, "script": 100, "tsr_refine": 9, "tsr_rel": 9, "tsr_split": 9}, "replayDifferences": 0},
-      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 298500038, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 7, "math_dec_step_kv": 7, "math_enc": 7, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 5, "rec_hw": 3, "rec_rtl": 1, "rec_world": 2, "script": 100, "tsr_refine": 7, "tsr_rel": 7, "tsr_split": 7}, "replayDifferences": 0}
+      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 298500038, "graphUses": {"det": 100, "hw": 100, "math_dec_init": 7, "math_dec_step_kv": 7, "math_enc": 7, "mathcls": 100, "order": 100, "orient": 100, "rec": 100, "rec_cjk": 5, "rec_hw": 3, "rec_rtl": 1, "rec_world": 2, "script": 100, "tsr_refine": 7, "tsr_rel": 7, "tsr_split": 7}, "replayDifferences": 0},
+      "page-transcription/faroese-modern-print": {"samples": 24, "activeSum": 58064750, "graphUses": {"det": 24, "hw": 24, "mathcls": 24, "order": 24, "orient": 24, "rec": 24, "rec_cjk": 1, "script": 24}, "replayDifferences": 0},
+      "page-transcription/faroese-historical-print": {"samples": 23, "activeSum": 82056671, "graphUses": {"det": 23, "hw": 23, "math_dec_init": 1, "math_dec_step_kv": 1, "math_enc": 1, "math_span_img": 2, "mathcls": 23, "order": 23, "orient": 23, "rec": 23, "rec_cjk": 5, "rec_hw": 4, "rec_world": 3, "script": 23, "tsr_refine": 1, "tsr_rel": 1, "tsr_split": 1}, "replayDifferences": 0}
     }
   },
   "llamaindex/OCRia-nano-1.0": {
@@ -68,7 +70,9 @@
       "page-transcription/modern-danish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 73},
       "page-transcription/nasjonalt-vitenarkiv": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 85},
       "page-transcription/oj4ocrmt-danish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 99},
-      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 98}
+      "page-transcription/oj4ocrmt-swedish": {"samples": 100, "activeSum": 8367954900, "graphUses": {"detector": 100, "recognizer": 100, "relational": 100}, "replayDifferences": 98},
+      "page-transcription/faroese-modern-print": {"samples": 24, "activeSum": 2008309176, "graphUses": {"detector": 24, "recognizer": 24, "relational": 24}, "replayDifferences": 22},
+      "page-transcription/faroese-historical-print": {"samples": 23, "activeSum": 1924629627, "graphUses": {"detector": 23, "recognizer": 23, "relational": 23}, "replayDifferences": 17}
     }
   }
 }
